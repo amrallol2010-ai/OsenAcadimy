@@ -495,12 +495,9 @@ footer{
 
 // رابط الـ Backend
 // سنضع الرابط الحقيقي بعد نشر السيرفر
-
 const API_BASE_URL = "PUT_YOUR_BACKEND_URL_HERE";
 
-
 // عناصر الصفحة
-
 const loginTab = document.getElementById("loginTab");
 const registerTab = document.getElementById("registerTab");
 
@@ -513,10 +510,8 @@ const registerNotice = document.getElementById("registerNotice");
 const loginButton = document.getElementById("loginButton");
 const registerButton = document.getElementById("registerButton");
 
-
 // التنقل بين تسجيل الدخول وإنشاء الحساب
-
-function showForm(login){
+function showForm(login) {
 
     loginForm.classList.toggle("hidden", !login);
     registerForm.classList.toggle("hidden", login);
@@ -535,12 +530,10 @@ loginTab.addEventListener("click", () => showForm(true));
 
 registerTab.addEventListener("click", () => showForm(false));
 
-
 // التحقق من إعداد رابط السيرفر
+function checkBackend() {
 
-function checkBackend(){
-
-    if(API_BASE_URL === "PUT_YOUR_BACKEND_URL_HERE"){
+    if (API_BASE_URL === "PUT_YOUR_BACKEND_URL_HERE") {
 
         throw new Error(
             "الـ Backend لم يتم نشره بعد. سنضيف رابط السيرفر بعد الاستضافة."
@@ -549,10 +542,8 @@ function checkBackend(){
     }
 }
 
-
 // حفظ بيانات المستخدم
-
-function saveUserData(data){
+function saveUserData(data) {
 
     localStorage.setItem("osenToken", data.token);
 
@@ -563,10 +554,72 @@ function saveUserData(data){
 
 }
 
+// التحقق التلقائي من جلسة المستخدم الحالية
+async function checkExistingSession() {
+
+    const token = localStorage.getItem("osenToken");
+
+    // لا يوجد توكن: اترك صفحة الحساب تظهر بشكل طبيعي
+    if (!token) {
+        return;
+    }
+
+    // لم يتم نشر الـ Backend بعد
+    if (API_BASE_URL === "PUT_YOUR_BACKEND_URL_HERE") {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`${API_BASE_URL}/api/auth/me`, {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+
+            // تحديث بيانات المستخدم من السيرفر
+            localStorage.setItem(
+                "osenUser",
+                JSON.stringify(data.user)
+            );
+
+            // التوجه إلى لوحة الطالب
+            window.location.replace("dashboard.html");
+
+            return;
+        }
+
+        // إذا كان التوكن غير صالح أو انتهت صلاحيته
+        if (response.status === 401 || response.status === 403) {
+
+            localStorage.removeItem("osenToken");
+            localStorage.removeItem("osenUser");
+
+            return;
+        }
+
+        loginNotice.textContent =
+            data.message || "تعذر التحقق من بيانات الحساب. حاول مرة أخرى.";
+
+        loginNotice.classList.add("error");
+
+    } catch (error) {
+
+        loginNotice.textContent =
+            "تعذر الاتصال بالسيرفر للتحقق من الجلسة.";
+
+        loginNotice.classList.add("error");
+
+    }
+}
 
 // تسجيل الدخول
-
-loginForm.addEventListener("submit", async function(e){
+loginForm.addEventListener("submit", async function(e) {
 
     e.preventDefault();
 
@@ -576,7 +629,7 @@ loginForm.addEventListener("submit", async function(e){
     loginButton.disabled = true;
     loginButton.textContent = "جارٍ تسجيل الدخول...";
 
-    try{
+    try {
 
         checkBackend();
 
@@ -602,7 +655,7 @@ loginForm.addEventListener("submit", async function(e){
 
         const data = await response.json();
 
-        if(!response.ok){
+        if (!response.ok) {
 
             throw new Error(data.message || "فشل تسجيل الدخول");
 
@@ -616,7 +669,7 @@ loginForm.addEventListener("submit", async function(e){
 
     }
 
-    catch(error){
+    catch(error) {
 
         loginNotice.textContent = error.message;
 
@@ -624,7 +677,7 @@ loginForm.addEventListener("submit", async function(e){
 
     }
 
-    finally{
+    finally {
 
         loginButton.disabled = false;
         loginButton.textContent = "تسجيل الدخول";
@@ -633,10 +686,8 @@ loginForm.addEventListener("submit", async function(e){
 
 });
 
-
 // إنشاء حساب جديد
-
-registerForm.addEventListener("submit", async function(e){
+registerForm.addEventListener("submit", async function(e) {
 
     e.preventDefault();
 
@@ -646,7 +697,7 @@ registerForm.addEventListener("submit", async function(e){
     registerButton.disabled = true;
     registerButton.textContent = "جارٍ إنشاء الحساب...";
 
-    try{
+    try {
 
         checkBackend();
 
@@ -659,7 +710,6 @@ registerForm.addEventListener("submit", async function(e){
         const email = document.getElementById("registerEmail").value.trim();
 
         const password = document.getElementById("registerPassword").value;
-
 
         const response = await fetch(
             `${API_BASE_URL}/api/auth/register`,
@@ -680,10 +730,9 @@ registerForm.addEventListener("submit", async function(e){
             }
         );
 
-
         const data = await response.json();
 
-        if(!response.ok){
+        if (!response.ok) {
 
             throw new Error(data.message || "فشل إنشاء الحساب");
 
@@ -697,7 +746,7 @@ registerForm.addEventListener("submit", async function(e){
 
     }
 
-    catch(error){
+    catch(error) {
 
         registerNotice.textContent = error.message;
 
@@ -705,7 +754,7 @@ registerForm.addEventListener("submit", async function(e){
 
     }
 
-    finally{
+    finally {
 
         registerButton.disabled = false;
         registerButton.textContent = "إنشاء الحساب";
@@ -713,6 +762,9 @@ registerForm.addEventListener("submit", async function(e){
     }
 
 });
+
+// فحص الجلسة بمجرد فتح صفحة الحساب
+checkExistingSession();
 
 </script>
 
