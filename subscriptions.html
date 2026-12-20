@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSEN | الاشتراكات والمدفوعات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--gold:#d6ad55;--gold2:#f0d58d;--bg:#090909;--panel:#151515;--line:#2c2c2c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:'Cairo',sans-serif}
+a{text-decoration:none;color:inherit}.topbar{height:74px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929;background:#101010}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:var(--gold)}.logo small{display:block;font-size:9px;letter-spacing:3px;color:#ddd;margin-top:-8px}
+.top-actions{display:flex;align-items:center;gap:15px;color:#ccc;font-size:12px}.admin{border:1px solid #4b3b20;border-radius:30px;padding:7px 13px;color:var(--gold)}
+.container{width:min(1150px,92%);margin:30px auto}.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.heading h1{font-size:25px;margin:0 0 5px}.heading p{font-size:12px;color:#999;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.stat span{display:block;color:#999;font-size:11px}.stat strong{display:block;color:var(--gold);font-size:23px;margin-top:5px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:17px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.panel h2{font-size:17px;margin:0}
+.filters{display:flex;gap:9px;flex-wrap:wrap}.filters input,.filters select{background:#0d0d0d;border:1px solid #393939;border-radius:8px;padding:9px 11px;color:#fff;font:inherit;font-size:11px;min-width:130px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:730px}th,td{text-align:right;padding:13px 10px;border-bottom:1px solid #292929;font-size:12px}th{color:var(--gold)}td{color:#ddd}
+.status{display:inline-block;border-radius:20px;padding:4px 9px;font-size:10px}.pending{background:#332817;color:#e3c47f}.paid{background:#1c3022;color:#8fd39e}.rejected{background:#351e1e;color:#f19b9b}
+.btn{font-family:inherit;border:1px solid #55462b;border-radius:7px;padding:6px 10px;background:#1d1912;color:var(--gold);font-size:10px;cursor:pointer}.btn.approve{background:#243426;border-color:#35583b;color:#9ce2a8}.btn.reject{background:#321e1e;border-color:#603434;color:#f3a0a0}
+.method{color:#aaa;font-size:11px}.empty{text-align:center;color:#999;padding:25px;display:none}
+.notice{color:#999;font-size:11px;line-height:1.8;border:1px dashed #444;border-radius:10px;padding:13px;margin-top:15px}
+footer{text-align:center;color:#666;font-size:11px;padding:25px;border-top:1px solid #222;margin-top:35px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.topbar{height:66px;padding:0 4%}.logo{font-size:23px}.top-actions{gap:7px;font-size:10px}.container{margin:22px auto}.heading h1{font-size:21px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="logo" href="index.html">OSEN<small>ENGLISH ACADEMY</small></a>
+<div class="top-actions"><span>لوحة تحكم المستر</span><span class="admin">مستر أسامة مصطفى</span><a href="admin.html">لوحة الإدارة ↗</a></div>
+</header>
+<main class="container">
+<section class="heading"><div><h1>الاشتراكات والمدفوعات</h1><p>راجع طلبات اشتراك الطلاب وتابع حالة المدفوعات.</p></div></section>
+<section class="stats">
+<div class="stat"><span>إجمالي طلبات الاشتراك</span><strong id="total">6</strong></div>
+<div class="stat"><span>طلبات قيد المراجعة</span><strong id="pendingCount">3</strong></div>
+<div class="stat"><span>اشتراكات مفعّلة</span><strong id="approvedCount">2</strong></div>
+<div class="stat"><span>إجمالي المبالغ المقبولة</span><strong id="revenue">700 ج</strong></div>
+</section>
+<section class="panel">
+<div class="panel-head"><h2>طلبات الاشتراك</h2><div class="filters">
+<input id="search" type="search" placeholder="ابحث باسم الطالب أو الكورس..." oninput="filterRows()">
+<select id="filter" onchange="filterRows()"><option value="all">كل الحالات</option><option value="pending">قيد المراجعة</option><option value="paid">مقبول</option><option value="rejected">مرفوض</option></select>
+</div></div>
+<div class="table-wrap"><table><thead><tr><th>الطالب</th><th>الكورس</th><th>المبلغ</th><th>طريقة الدفع</th><th>تاريخ الطلب</th><th>الحالة</th><th>الإجراء</th></tr></thead>
+<tbody id="rows">
+<tr data-status="pending"><td>أحمد محمد</td><td>Grammar Mastery</td><td>350 جنيه</td><td class="method">تحويل بنكي</td><td>20 ديسمبر 2026</td><td><span class="status pending">قيد المراجعة</span></td><td><button class="btn approve" onclick="setStatus(this,'paid')">قبول</button> <button class="btn reject" onclick="setStatus(this,'rejected')">رفض</button></td></tr>
+<tr data-status="pending"><td>سارة محمود</td><td>English Foundation</td><td>200 جنيه</td><td class="method">محفظة إلكترونية</td><td>19 ديسمبر 2026</td><td><span class="status pending">قيد المراجعة</span></td><td><button class="btn approve" onclick="setStatus(this,'paid')">قبول</button> <button class="btn reject" onclick="setStatus(this,'rejected')">رفض</button></td></tr>
+<tr data-status="paid" data-amount="350"><td>عمر علي</td><td>Grammar Mastery</td><td>350 جنيه</td><td class="method">تحويل بنكي</td><td>18 ديسمبر 2026</td><td><span class="status paid">مقبول</span></td><td><span class="method">تم التفعيل</span></td></tr>
+<tr data-status="pending"><td>مريم خالد</td><td>Junior English</td><td>150 جنيه</td><td class="method">محفظة إلكترونية</td><td>18 ديسمبر 2026</td><td><span class="status pending">قيد المراجعة</span></td><td><button class="btn approve" onclick="setStatus(this,'paid')">قبول</button> <button class="btn reject" onclick="setStatus(this,'rejected')">رفض</button></td></tr>
+<tr data-status="paid" data-amount="350"><td>يوسف محمود</td><td>Grammar Mastery</td><td>350 جنيه</td><td class="method">بطاقة بنكية</td><td>17 ديسمبر 2026</td><td><span class="status paid">مقبول</span></td><td><span class="method">تم التفعيل</span></td></tr>
+<tr data-status="rejected"><td>ندى أحمد</td><td>Junior English</td><td>150 جنيه</td><td class="method">محفظة إلكترونية</td><td>16 ديسمبر 2026</td><td><span class="status rejected">مرفوض</span></td><td><span class="method">تم الرفض</span></td></tr>
+</tbody></table></div><div class="empty" id="empty">لا توجد طلبات تطابق البحث.</div>
+</section>
+<div class="notice">تنبيه: بيانات الطلاب والطلبات المعروضة تجريبية. أزرار القبول والرفض تغيّر الحالة داخل الصفحة فقط، ولا تستقبل أموالًا أو تفعّل اشتراكًا حقيقيًا. يلزم ربط قاعدة البيانات وبوابة دفع آمنة والتحقق من الدفع قبل منح الطالب صلاحية الوصول للكورس.</div>
+</main>
+<footer>© 2026 OSEN English Academy — إدارة الاشتراكات</footer>
+<script>
+function setStatus(button,status){
+ const row=button.closest('tr');
+ if(!row || row.dataset.status!=='pending')return;
+ if(!confirm(status==='paid'?'هل تؤكد قبول طلب الاشتراك؟':'هل تؤكد رفض طلب الاشتراك؟'))return;
+ row.dataset.status=status;
+ row.dataset.amount=status==='paid'?(parseInt(row.cells[2].textContent,10)||0):0;
+ row.cells[5].innerHTML=status==='paid'?'<span class="status paid">مقبول</span>':'<span class="status rejected">مرفوض</span>';
+ row.cells[6].innerHTML=status==='paid'?'<span class="method">تم التفعيل تجريبيًا</span>':'<span class="method">تم الرفض</span>';
+ updateStats();filterRows();
+}
+function updateStats(){
+ const rows=[...document.querySelectorAll('#rows tr')];
+ const pending=rows.filter(r=>r.dataset.status==='pending').length;
+ const approved=rows.filter(r=>r.dataset.status==='paid').length;
+ const revenue=rows.filter(r=>r.dataset.status==='paid').reduce((sum,r)=>sum+(Number(r.dataset.amount)||0),0);
+ document.getElementById('total').textContent=rows.length;
+ document.getElementById('pendingCount').textContent=pending;
+ document.getElementById('approvedCount').textContent=approved;
+ document.getElementById('revenue').textContent=revenue+' ج';
+}
+function filterRows(){
+ const query=document.getElementById('search').value.trim().toLowerCase();
+ const status=document.getElementById('filter').value;
+ let visible=0;
+ document.querySelectorAll('#rows tr').forEach(row=>{
+  const matchesText=row.textContent.toLowerCase().includes(query);
+  const matchesStatus=status==='all'||row.dataset.status===status;
+  row.style.display=matchesText&&matchesStatus?'':'none';
+  if(matchesText&&matchesStatus)visible++;
+ });
+ document.getElementById('empty').style.display=visible?'none':'block';
+}
+updateStats();
+</script>
+</body>
+</html>

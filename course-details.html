@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل الكورس | OSEN English Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--gold:#d5ad58;--gold2:#f0d48d;--bg:#090909;--panel:#141414;--muted:#aaa;--line:#292929}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:'Cairo',sans-serif}
+    a{text-decoration:none;color:inherit}.container{width:min(1120px,92%);margin:auto}
+    header{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:#0d0d0d}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:var(--gold)}
+    .logo small{display:block;font-size:9px;letter-spacing:3px;color:#ddd;margin-top:-8px}
+    .links{display:flex;gap:26px;color:#ddd;font-size:14px}.links a:hover{color:var(--gold)}
+    .account{border:1px solid var(--gold);padding:8px 18px;border-radius:8px;color:var(--gold);font-size:14px}
+    .breadcrumb{color:#888;font-size:13px;margin:26px 0 18px}.breadcrumb a{color:var(--gold)}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;background:linear-gradient(120deg,#171717,#101010);border:1px solid var(--line);border-radius:18px;padding:28px}
+    .tag{display:inline-block;background:#2a2112;color:var(--gold2);border:1px solid #5b4724;padding:5px 13px;border-radius:30px;font-size:12px}
+    h1{font-size:34px;line-height:1.5;margin:12px 0;color:#fff}.desc{color:#bbb;line-height:2;margin:0 0 18px;font-size:14px}
+    .meta{display:flex;flex-wrap:wrap;gap:18px;color:#c7c7c7;font-size:13px;margin:18px 0}.meta span b{color:var(--gold);margin-left:5px}
+    .price-row{display:flex;align-items:center;gap:15px;margin-top:20px}.price{font-size:26px;font-weight:800;color:var(--gold2)}.old{color:#777;text-decoration:line-through;font-size:15px}
+    .btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),#b88935);color:#111;padding:12px 25px;border-radius:9px;font-weight:800;border:0;cursor:pointer;font-family:inherit}
+    .cover{height:290px;border-radius:14px;background:radial-gradient(circle at 70% 25%,#564321,#17130d 48%,#080808);border:1px solid #574522;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+    .cover:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #a98442;border-radius:50%;opacity:.35}
+    .cover-text{position:relative}.cover-text strong{font-size:64px;display:block;color:var(--gold);letter-spacing:5px}.cover-text small{letter-spacing:5px;color:#eee}
+    .layout{display:grid;grid-template-columns:1fr 320px;gap:24px;margin:28px 0 60px}
+    .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:20px}
+    h2{font-size:21px;margin:0 0 18px}h2:after{content:"";display:block;width:48px;height:3px;background:var(--gold);margin-top:8px;border-radius:4px}
+    .about{color:#bbb;line-height:2;font-size:14px}.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+    .feature{background:#1d1d1d;border-radius:9px;padding:12px;color:#ddd;font-size:13px}.feature b{color:var(--gold);margin-left:7px}
+    .unit{border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}.unit-title{padding:13px 16px;background:#1d1d1d;display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+    .lesson{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-top:1px solid var(--line);font-size:13px;color:#ccc;gap:12px}
+    .lesson-name{display:flex;align-items:center;gap:10px}.play{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#292216;color:var(--gold)}
+    .free{font-size:11px;color:#9dd5a4;background:#19301e;padding:3px 9px;border-radius:20px}.locked{font-size:11px;color:#aaa}
+    .side-card{position:sticky;top:20px}.side-price{font-size:30px;color:var(--gold2);font-weight:900}.side-card .btn{width:100%;margin:15px 0 8px}
+    .side-note{font-size:12px;color:#888;text-align:center}.teacher{display:flex;align-items:center;gap:14px}.avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#e1c078,#765321);display:grid;place-items:center;color:#17110a;font-size:22px;font-weight:900}.teacher p{margin:2px 0;color:#999;font-size:12px}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:#777;text-align:center;font-size:12px}
+    @media(max-width:800px){.hero,.layout{grid-template-columns:1fr}.cover{height:220px}.side-card{position:static}.links{gap:12px}.links a{font-size:12px}.account{padding:6px 10px}.hero{padding:20px}h1{font-size:27px}}
+    @media(max-width:480px){.links a:nth-child(2){display:none}.feature-list{grid-template-columns:1fr}.price-row{flex-wrap:wrap}.meta{gap:10px}}
+  </style>
+</head>
+<body>
+<header><div class="container nav">
+  <a class="logo" href="index.html">OSEN<small>ENGLISH ACADEMY</small></a>
+  <nav class="links"><a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="index.html#about">عن الأكاديمية</a></nav>
+  <a class="account" href="account.html">حسابي</a>
+</div></header>
+
+<main class="container">
+  <div class="breadcrumb"><a href="index.html">الرئيسية</a> / <a href="courses.html">الكورسات</a> / تفاصيل الكورس</div>
+
+  <section class="hero">
+    <div>
+      <span class="tag">الصف الثالث الثانوي · كورس مدفوع</span>
+      <h1>كورس تأسيس ومراجعة اللغة الإنجليزية</h1>
+      <p class="desc">ابدأ رحلتك في اللغة الإنجليزية من الأساسيات، وراجع أهم القواعد والكلمات والمهارات المطلوبة مع شرح مبسط وتدريبات عملية.</p>
+      <div class="meta">
+        <span><b>●</b> مستر أسامة مصطفى</span>
+        <span><b>▣</b> 8 وحدات</span>
+        <span><b>▶</b> 32 محاضرة</span>
+        <span><b>◷</b> مناسب للمراجعة طوال العام</span>
+      </div>
+      <div class="price-row"><span class="price">500 جنيه</span><span class="old">650 جنيه</span><a class="btn" href="account.html">اشترك في الكورس</a></div>
+    </div>
+    <div class="cover"><div class="cover-text"><strong>OSEN</strong><small>ENGLISH ACADEMY</small></div></div>
+  </section>
+
+  <div class="layout">
+    <div>
+      <section class="box">
+        <h2>عن الكورس</h2>
+        <p class="about">الكورس مصمم لمساعدتك على فهم منهج اللغة الإنجليزية بشكل منظم. ستتعلم القواعد خطوة بخطوة، وتكتسب حصيلة كلمات أقوى، وتتدرب على أنواع الأسئلة المختلفة. تابع المحاضرات بالترتيب وحل التدريبات بعد كل درس لتحقيق أفضل نتيجة.</p>
+        <div class="feature-list">
+          <div class="feature"><b>✓</b> شرح مبسط ومنظم</div><div class="feature"><b>✓</b> تدريبات بعد كل وحدة</div>
+          <div class="feature"><b>✓</b> مراجعات واختبارات</div><div class="feature"><b>✓</b> متابعة مستمرة للتقدم</div>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2>محتوى الكورس</h2>
+        <div class="unit">
+          <div class="unit-title"><span>الوحدة الأولى: أساسيات اللغة</span><span>4 دروس</span></div>
+          <div class="lesson"><span class="lesson-name"><i class="play">▶</i> مقدمة وخطة الكورس</span><span class="free">مجاني</span></div>
+          <div class="lesson"><span class="lesson-name"><i class="play">▶</i> مراجعة الأزمنة الأساسية</span><span class="locked">🔒 للمشتركين</span></div>
+          <div class="lesson"><span class="lesson-name"><i class="play">▶</i> تكوين الجملة</span><span class="locked">🔒 للمشتركين</span></div>
+          <div class="lesson"><span class="lesson-name"><i class="play">▶</i> تدريبات الوحدة الأولى</span><span class="locked">🔒 للمشتركين</span></div>
+        </div>
+        <div class="unit">
+          <div class="unit-title"><span>الوحدة الثانية: Grammar</span><span>4 دروس</span></div>
+          <div class="lesson"><span class="lesson-name"><i class="play">▶</i> شرح القواعد - الجزء الأول</span><span class="locked">🔒 للمشتركين</span></div>
+          <div class="lesson"><span class="lesson-name"><i class="play">▶</i> شرح القواعد - الجزء الثاني</span><span class="locked">🔒 للمشتركين</span></div>
+        </div>
+        <div class="unit">
+          <div class="unit-title"><span>الوحدة الثالثة: Vocabulary</span><span>4 دروس</span></div>
+          <div class="lesson"><span class="lesson-name"><i class="play">▶</i> أهم الكلمات والتعبيرات</span><span class="locked">🔒 للمشتركين</span></div>
+        </div>
+        <p class="about">باقي الوحدات ستظهر هنا عند إضافتها من لوحة تحكم المدرس.</p>
+      </section>
+    </div>
+
+    <aside>
+      <section class="box side-card">
+        <h2>الاشتراك في الكورس</h2>
+        <div class="side-price">500 جنيه</div>
+        <p class="about">احصل على وصول لمحتوى الكورس والمحاضرات والتدريبات.</p>
+        <a class="btn" href="account.html">اشترك الآن</a>
+        <div class="side-note">ستحتاج إلى تسجيل الدخول أولًا</div>
+      </section>
+      <section class="box">
+        <h2>مقدم الكورس</h2>
+        <div class="teacher"><div class="avatar">أ</div><div><strong>مستر أسامة مصطفى</strong><p>مدرس اللغة الإنجليزية</p></div></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer><div class="container">© 2026 OSEN English Academy. جميع الحقوق محفوظة.</div></footer>
+</body>
+</html>

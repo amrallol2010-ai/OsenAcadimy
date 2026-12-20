@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSEN | مشاهدة المحاضرة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--gold:#d6ad55;--gold2:#f0d58d;--bg:#090909;--panel:#151515;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:'Cairo',sans-serif}
+a{text-decoration:none;color:inherit}.topbar{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929;background:#101010}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:var(--gold)}.logo small{display:block;font-size:9px;letter-spacing:3px;color:#ddd;margin-top:-8px}
+.nav{display:flex;gap:25px;color:#ddd;font-size:14px}.nav a:hover{color:var(--gold)}
+.container{width:min(1200px,92%);margin:32px auto}.crumb{color:#aaa;font-size:13px;margin-bottom:20px}.crumb a{color:var(--gold)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.player{background:#000;border:1px solid #292929;border-radius:16px;overflow:hidden;box-shadow:0 15px 40px #0008}
+.screen{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;background:radial-gradient(ellipse at center,#242018 0%,#080808 70%);color:#cfcfcf;text-align:center;padding:20px}
+.play{width:76px;height:76px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:30px;background:#d6ad5518;cursor:pointer}
+.screen p{margin:0;font-size:14px}.screen span{color:var(--gold);font-size:12px}
+.video-controls{height:8px;background:#292929}.video-controls i{display:block;width:0;height:100%;background:var(--gold)}
+.lesson-info{padding:23px 3px}.eyebrow{color:var(--gold);font-size:12px;font-weight:700}.lesson-info h1{font-size:25px;margin:7px 0}.desc{color:#aaa;line-height:1.9;font-size:14px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:#aaa;font-size:12px;margin-top:15px}
+.actions{display:flex;gap:12px;margin-top:22px}.btn{border:1px solid #48423a;border-radius:9px;padding:10px 18px;background:#171717;color:#fff;font:inherit;font-size:13px;cursor:pointer}.btn.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#15110a;border:0;font-weight:800}
+.panel{background:var(--panel);border:1px solid #292929;border-radius:15px;overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid #292929}.panel-head h2{font-size:17px;margin:0}.panel-head p{color:#999;font-size:11px;margin:5px 0 0}
+.progress{height:5px;background:#333;border-radius:10px;margin-top:13px}.progress i{display:block;width:28%;height:100%;background:var(--gold);border-radius:10px}
+.unit{padding:15px 18px 8px;color:var(--gold);font-size:13px;font-weight:800}.lesson{display:flex;align-items:center;gap:11px;padding:12px 18px;border-top:1px solid #242424;font-size:12px;color:#ddd}.lesson.active{background:#292316;color:var(--gold);border-right:3px solid var(--gold)}.lesson .num{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#292929;color:#aaa;flex-shrink:0}.lesson.active .num{background:var(--gold);color:#111}.lesson small{display:block;color:#888;font-size:10px;margin-top:2px}.lesson .lock{margin-right:auto;color:#888}
+.notes{margin-top:20px;background:var(--panel);border:1px solid #292929;border-radius:14px;padding:20px}.notes h3{margin:0 0 8px;font-size:16px}.notes p{color:#aaa;font-size:13px;line-height:1.8;margin:0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.nav{gap:12px;font-size:12px}.topbar{padding:0 4%}.panel{order:2}}
+@media(max-width:480px){.topbar{height:66px}.logo{font-size:23px}.nav a:not(:last-child){display:none}.container{margin:22px auto}.lesson-info h1{font-size:21px}.actions{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html">OSEN<small>ENGLISH ACADEMY</small></a>
+  <nav class="nav"><a href="index.html">الرئيسية</a><a href="courses.html">الكورسات</a><a href="account.html">حسابي</a></nav>
+</header>
+<main class="container">
+  <div class="crumb"><a href="index.html">الرئيسية</a>　›　<a href="courses.html">الكورسات</a>　›　تفاصيل الكورس　›　المحاضرة</div>
+  <div class="layout">
+    <section>
+      <div class="player">
+        <div class="screen" id="screen">
+          <button class="play" aria-label="تشغيل الفيديو" onclick="playLesson()">▶</button>
+          <p>مكان عرض فيديو المحاضرة</p>
+          <span>أضف رابط الفيديو عند ربط المنصة بنظام إدارة المحتوى</span>
+        </div>
+        <div class="video-controls"><i id="progressBar"></i></div>
+      </div>
+      <div class="lesson-info">
+        <div class="eyebrow">الوحدة الأولى · الدرس الثالث</div>
+        <h1>Present Simple – المضارع البسيط</h1>
+        <p class="desc">في هذه المحاضرة سنتعرف على استخدامات زمن المضارع البسيط، وطريقة تكوين الجملة المثبتة والمنفية والسؤال، مع أمثلة وتدريبات تساعدك على فهم الدرس.</p>
+        <div class="meta"><span>◷ 35 دقيقة</span><span>◉ مستر أسامة مصطفى</span><span>✦ مستوى تأسيسي</span></div>
+        <div class="actions"><button class="btn primary" onclick="alert('سيتم تفعيل حفظ تقدمك بعد ربط قاعدة البيانات.')">✓ علّمت الدرس كمكتمل</button><button class="btn" onclick="alert('سيتم تفعيل تحميل الملزمة لاحقًا.')">↓ تحميل الملزمة</button></div>
+      </div>
+      <div class="notes"><h3>ملاحظات المحاضرة</h3><p>اكتب أهم النقاط التي تريد مراجعتها أثناء المذاكرة. سيتم حفظ الملاحظات تلقائيًا بعد ربط المنصة بالباك إند.</p></div>
+    </section>
+    <aside class="panel">
+      <div class="panel-head"><h2>محتوى الكورس</h2><p>3 من 11 درس مكتمل</p><div class="progress"><i></i></div></div>
+      <div class="unit">الوحدة الأولى: أساسيات اللغة</div>
+      <div class="lesson"><span class="num">✓</span><div>مقدمة في الكورس<small>12 دقيقة</small></div></div>
+      <div class="lesson"><span class="num">✓</span><div>تركيب الجملة الإنجليزية<small>28 دقيقة</small></div></div>
+      <div class="lesson active"><span class="num">3</span><div>Present Simple<small>35 دقيقة · تشاهد الآن</small></div></div>
+      <div class="lesson"><span class="num">4</span><div>Present Continuous<small>32 دقيقة</small></div><span class="lock">🔒</span></div>
+      <div class="lesson"><span class="num">5</span><div>تدريبات على الأزمنة<small>20 دقيقة</small></div><span class="lock">🔒</span></div>
+      <div class="unit">الوحدة الثانية: القواعد المتقدمة</div>
+      <div class="lesson"><span class="num">6</span><div>Past Simple<small>30 دقيقة</small></div><span class="lock">🔒</span></div>
+      <div class="lesson"><span class="num">7</span><div>Future Forms<small>26 دقيقة</small></div><span class="lock">🔒</span></div>
+      <div class="lesson"><span class="num">8</span><div>مراجعة شاملة<small>40 دقيقة</small></div><span class="lock">🔒</span></div>
+    </aside>
+  </div>
+</main>
+<script>
+function playLesson(){
+  alert('واجهة الفيديو جاهزة. أضف رابط ملف الفيديو أو رابط مشغل آمن داخل عنصر المشغل عند تجهيز الباك إند.');
+}
+</script>
+</body>
+</html>
