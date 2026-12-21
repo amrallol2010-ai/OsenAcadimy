@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>OSEN | لوحة الطالب</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--gold:#d6ad55;--gold2:#f0d58d;--bg:#090909;--panel:#151515;--muted:#aaa;--line:#2c2c2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:'Cairo',sans-serif}
+a{text-decoration:none;color:inherit}
+.topbar{min-height:74px;padding:10px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #292929;background:#101010}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#ddd;margin-top:-8px}
+.nav{display:flex;align-items:center;gap:24px;color:#ddd;font-size:14px}
+.nav a:hover{color:var(--gold)}
+.logout-btn{border:1px solid #72552a;background:#211b10;color:var(--gold2);font-family:inherit;font-size:12px;font-weight:700;padding:9px 15px;border-radius:8px;cursor:pointer}
+.logout-btn:hover{background:#392b15}
+.container{width:min(1150px,92%);margin:32px auto}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:25px}
+.welcome h1{font-size:27px;margin:0 0 5px}
+.welcome p{color:#999;margin:0;font-size:13px}
+.welcome strong{color:var(--gold)}
+.profile{display:flex;align-items:center;gap:12px;background:#151515;border:1px solid #303030;border-radius:13px;padding:10px 15px}
+.avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),#8b6425);color:#17120a;font-size:18px;font-weight:900}
+.profile b{font-size:13px}
+.profile small{display:block;color:#999;font-size:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:25px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}
+.stat span{display:block;color:#999;font-size:11px}
+.stat strong{display:block;color:var(--gold);font-size:25px;margin-top:4px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}
+.section-head h2{font-size:19px;margin:0}
+.section-head a{color:var(--gold);font-size:12px}
+.courses{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.course{display:flex;gap:15px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;align-items:center}
+.course-art{width:105px;min-width:105px;height:92px;border-radius:10px;background:linear-gradient(135deg,#47351b,#17120b);display:grid;place-items:center;color:var(--gold);font-size:25px;font-weight:900;overflow:hidden}
+.course-art img{width:100%;height:100%;object-fit:cover}
+.course h3{font-size:14px;margin:0 0 5px}
+.course p{font-size:11px;color:#999;margin:0 0 12px}
+.bar{height:5px;background:#333;border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:10px}
+.course small{display:block;color:#aaa;font-size:10px;margin-top:7px}
+.bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.box h3{font-size:16px;margin:0 0 15px}
+.exam-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #292929;font-size:12px}
+.exam-row span{color:#aaa}
+.mark{color:var(--gold);font-weight:800;direction:ltr}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick a{background:#211b10;border:1px solid #49391e;border-radius:9px;padding:13px;text-align:center;color:var(--gold);font-size:12px}
+.notice{color:#999;font-size:11px;line-height:1.8;margin-top:22px;padding:14px;border:1px dashed #444;border-radius:10px}
+.empty{grid-column:1/-1;text-align:center;padding:25px;color:#999;background:#111;border:1px dashed #383838;border-radius:12px;font-size:13px}
+.error{color:#ff9b9b}
+footer{text-align:center;color:#666;font-size:11px;padding:25px;border-top:1px solid #222;margin-top:35px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.courses{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.topbar{padding:10px 4%;min-height:66px}.logo{font-size:23px}.nav{gap:10px;font-size:11px}.nav a:not(:last-of-type){display:none}.logout-btn{padding:8px 10px;font-size:11px}.container{margin:22px auto}.welcome h1{font-size:22px}.course{padding:12px}.course-art{width:80px;min-width:80px;height:82px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html">OSEN<small>ENGLISH ACADEMY</small></a>
+  <nav class="nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="courses.html">الكورسات</a>
+    <a href="exams.html">الاختبارات</a>
+    <a href="account.html">حسابي</a>
+    <button class="logout-btn" id="logoutBtn" type="button">تسجيل الخروج</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="welcome">
+    <div><h1>أهلاً بيك في OSEN 👋</h1><p>تابع رحلتك التعليمية وكمّل من حيث توقفت.</p></div>
+    <div class="profile">
+      <div class="avatar" id="avatar">ط</div>
+      <div><b id="studentName">جارٍ تحميل بياناتك...</b><small id="studentGrade">المرحلة الدراسية · الصف الدراسي</small></div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span>الكورسات المشترك بها</span><strong id="coursesCount">—</strong></div>
+    <div class="stat"><span>المحاضرات المكتملة</span><strong id="lessonsCount">—</strong></div>
+    <div class="stat"><span>الاختبارات المنجزة</span><strong id="examsCount">—</strong></div>
+    <div class="stat"><span>متوسط الدرجات</span><strong id="averageScore">—</strong></div>
+  </section>
+
+  <div class="section-head"><h2>كورساتي</h2><a href="courses.html">استكشف كل الكورسات ←</a></div>
+  <section class="courses" id="coursesList"><div class="empty">جارٍ تحميل كورساتك...</div></section>
+
+  <div class="section-head"><h2>الاختبارات والنتائج</h2><a href="exams.html">كل الاختبارات ←</a></div>
+  <section class="bottom-grid">
+    <div class="box"><h3>آخر نتائجك</h3><div class="empty">سيتم عرض نتائجك هنا عند ربط سجل الاختبارات.</div></div>
+    <div class="box">
+      <h3>روابط سريعة</h3>
+      <div class="quick">
+        <a href="courses.html">📚 الكورسات</a><a href="exams.html">📝 الاختبارات</a>
+        <a href="account.html">👤 حسابي</a><a href="index.html">⌂ الرئيسية</a>
+      </div>
+    </div>
+  </section>
+  <div class="notice" id="dashboardNotice">يتم تحميل بيانات حسابك واشتراكاتك من قاعدة البيانات.</div>
+</main>
+
+<footer>© 2026 OSEN English Academy — جميع الحقوق محفوظة</footer>
+
+<script>
+const API_BASE_URL = "https://osen-backend.vercel.app";
+const token = localStorage.getItem("osenToken");
+
+document.getElementById("logoutBtn").addEventListener("click", function () {
+    localStorage.removeItem("osenToken");
+    localStorage.removeItem("osenUser");
+    window.location.replace("account.html");
+});
+
+function showError(message) {
+    document.getElementById("dashboardNotice").textContent = message;
+    document.getElementById("dashboardNotice").classList.add("error");
+}
+
+function getGrade(user) {
+    return user.grade || user.stage || user.level || "لم يتم تحديد الصف الدراسي";
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+}
+
+function renderCourses(enrollments) {
+    const list = document.getElementById("coursesList");
+    const approved = enrollments.filter(item => item.status === "approved");
+    document.getElementById("coursesCount").textContent = approved.length;
+
+    if (!enrollments.length) {
+        list.innerHTML = '<div class="empty">لسه مشتركش في أي كورس. تقدر تستكشف الكورسات المتاحة من <a href="courses.html" style="color:var(--gold)">هنا</a>.</div>';
+        return;
+    }
+
+    list.innerHTML = enrollments.map(item => {
+        const course = item.course && typeof item.course === "object" ? item.course : {};
+        const title = course.title || "كورس";
+        const grade = course.grade ? " · " + course.grade : "";
+        const status = item.status === "approved" ? "اشتراكك مفعل" : item.status === "rejected" ? "تم رفض الطلب" : "طلب الاشتراك قيد المراجعة";
+        const image = course.thumbnail
+            ? `<img src="${escapeHTML(course.thumbnail)}" alt="">`
+            : escapeHTML(title.slice(0, 4).toUpperCase());
+
+        return `<article class="course">
+            <div class="course-art">${image}</div>
+            <div style="flex:1;min-width:0">
+                <h3>${escapeHTML(title)}</h3>
+                <p>مستر أسامة مصطفى${escapeHTML(grade)}</p>
+                <div class="bar"><i style="width:0%"></i></div>
+                <small>${status} · لم يتم تسجيل تقدم الدروس بعد</small>
+            </div>
+        </article>`;
+    }).join("");
+}
+
+async function loadDashboard() {
+    if (!token) {
+        window.location.replace("account.html");
+        return;
+    }
+
+    try {
+        const headers = {"Authorization": `Bearer ${token}`};
+        const [userResponse, enrollmentResponse] = await Promise.all([
+            fetch(`${API_BASE_URL}/api/auth/me`, {headers}),
+            fetch(`${API_BASE_URL}/api/enrollments/my`, {headers})
+        ]);
+
+        if (userResponse.status === 401 || enrollmentResponse.status === 401) {
+            localStorage.removeItem("osenToken");
+            localStorage.removeItem("osenUser");
+            window.location.replace("account.html");
+            return;
+        }
+
+        if (!userResponse.ok) throw new Error("تعذر تحميل بيانات الطالب.");
+        if (!enrollmentResponse.ok) throw new Error("تعذر تحميل اشتراكاتك.");
+
+        const userData = await userResponse.json();
+        const enrollmentData = await enrollmentResponse.json();
+        const user = userData.user || userData;
+        const enrollments = Array.isArray(enrollmentData) ? enrollmentData : (enrollmentData.enrollments || []);
+
+        const name = user.name || "الطالب";
+        document.getElementById("studentName").textContent = name;
+        document.getElementById("studentGrade").textContent = getGrade(user);
+        document.getElementById("avatar").textContent = name.trim().charAt(0) || "ط";
+        document.getElementById("lessonsCount").textContent = "—";
+        document.getElementById("examsCount").textContent = "—";
+        document.getElementById("averageScore").textContent = "—";
+        renderCourses(enrollments);
+        document.getElementById("dashboardNotice").textContent = "تم تحميل بيانات حسابك واشتراكاتك بنجاح. ستظهر نسب التقدم ونتائج الاختبارات بعد ربط سجلات الدروس والاختبارات.";
+    } catch (error) {
+        console.error("Dashboard error:", error);
+        showError(error.message || "حدث خطأ أثناء تحميل بيانات لوحة الطالب.");
+        document.getElementById("coursesList").innerHTML = '<div class="empty">تعذر تحميل الكورسات حاليًا. حدّث الصفحة وحاول مرة أخرى.</div>';
+    }
+}
+
+loadDashboard();
+</script>
+</body>
+</html>
