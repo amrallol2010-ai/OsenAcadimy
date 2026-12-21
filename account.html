@@ -2,7 +2,7 @@
 
 <html lang="ar" dir="rtl"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <meta name="theme-color" content="#090909"> <title>حسابي | OSEN English Academy</title>
 
-<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)"> \<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin> \<link href="[https://fonts.googleapis.com/css2?family=Cairo\:wght@400;500;600;700;800&family=Playfair+Display\:wght@700;800&display=swap](https://fonts.googleapis.com/css2?family=Cairo\:wght@400;500;600;700;800\&family=Playfair+Display\:wght@700;800\&display=swap)" rel="stylesheet">
+<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)"> <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin> \<link href="[https://fonts.googleapis.com/css2?family=Cairo\:wght@400;500;600;700;800&family=Playfair+Display\:wght@700;800&display=swap](https://fonts.googleapis.com/css2?family=Cairo\:wght@400;500;600;700;800\&family=Playfair+Display\:wght@700;800\&display=swap)" rel="stylesheet">
 
 <style>
     :root 
@@ -257,7 +257,149 @@
 
 <footer>     © 2026 OSEN English Academy. جميع الحقوق محفوظة. \</footer>
 
-<script>  // رابط الباك إند الحقيقي const API_BASE_URL = "[https://osen-backend.vercel.app](https://osen-backend.vercel.app)";  // عناصر الصفحة const loginTab = document.getElementById("loginTab"); const registerTab = document.getElementById("registerTab");  const loginForm = document.getElementById("loginForm"); const registerForm = document.getElementById("registerForm");  const loginNotice = document.getElementById("loginNotice"); const registerNotice = document.getElementById("registerNotice");  const loginButton = document.getElementById("loginButton"); const registerButton = document.getElementById("registerButton");  // التنقل بين تسجيل الدخول وإنشاء الحساب function showForm(login) {      loginForm.classList.toggle("hidden", !login);     registerForm.classList.toggle("hidden", login);      loginTab.classList.toggle("active", login);     registerTab.classList.toggle("active", !login);      loginNotice.textContent = "";     registerNotice.textContent = "";      loginNotice.classList.remove("error");     registerNotice.classList.remove("error"); }  loginTab.addEventListener("click", () => showForm(true));  registerTab.addEventListener("click", () => showForm(false));  // إرسال الطلبات إلى الباك إند async function apiRequest(endpoint, options = {}) {      const response = await fetch(\`${API_BASE_URL}${endpoint}\`, {         ...options,         headers: {             "Content-Type": "application/json",             ...(options.headers || {})         }     });      const data = await response.json().catch(() => ({}));      if (!response.ok) {         throw new Error(             data.message || "حدث خطأ أثناء الاتصال بالسيرفر"         );     }      return data; }  // حفظ بيانات المستخدم function saveUserData(data) {      localStorage.setItem("osenToken", data.token);      localStorage.setItem(         "osenUser",         JSON.stringify(data.user)     ); }  // مسح بيانات الجلسة function clearUserData() {      localStorage.removeItem("osenToken");     localStorage.removeItem("osenUser"); }  // التحقق من جلسة المستخدم الحالية async function checkExistingSession() {      const token = localStorage.getItem("osenToken");      if (!token) {         return;     }      try {          const data = await apiRequest("/api/auth/me", {             method: "GET",             headers: {                 "Authorization": \`Bearer ${token}\`             }         });          localStorage.setItem(             "osenUser",             JSON.stringify(data.user)         );          window\.location.replace("dashboard.html");      } catch (error) {          // إذا انتهت صلاحية الجلسة         clearUserData();          loginNotice.textContent =             "انتهت جلسة الدخول. يرجى تسجيل الدخول مرة أخرى.";          loginNotice.classList.add("error");     } }  // تسجيل الدخول loginForm.addEventListener("submit", async function(e) {      e.preventDefault();      loginNotice.textContent = "";     loginNotice.classList.remove("error");      loginButton.disabled = true;     loginButton.textContent = "جارٍ تسجيل الدخول...";      try {          const email = document.getElementById("loginEmail").value.trim();          const password = document.getElementById("loginPassword").value;          const data = await apiRequest("/api/auth/login", {             method: "POST",              body: JSON.stringify({                 email,                 password             })         });          saveUserData(data);          loginNotice.textContent = "تم تسجيل الدخول بنجاح!";          window\.location.href = "dashboard.html";      } catch(error) {          loginNotice.textContent = error.message;         loginNotice.classList.add("error");      } finally {          loginButton.disabled = false;         loginButton.textContent = "تسجيل الدخول";      }  });  // إنشاء حساب جديد registerForm.addEventListener("submit", async function(e) {      e.preventDefault();      registerNotice.textContent = "";     registerNotice.classList.remove("error");      registerButton.disabled = true;     registerButton.textContent = "جارٍ إنشاء الحساب...";      try {          const name = document.getElementById("studentName").value.trim();          const phone = document.getElementById("studentPhone").value.trim();          const grade = document.getElementById("studentStage").value;          const email = document.getElementById("registerEmail").value.trim();          const password = document.getElementById("registerPassword").value;          const data = await apiRequest("/api/auth/register", {             method: "POST",              body: JSON.stringify({                 name,                 phone,                 grade,                 email,                 password             })         });          saveUserData(data);          registerNotice.textContent = "تم إنشاء الحساب بنجاح!";          window\.location.href = "dashboard.html";      } catch(error) {          registerNotice.textContent = error.message;         registerNotice.classList.add("error");      } finally {          registerButton.disabled = false;         registerButton.textContent = "إنشاء الحساب";      }  });  // فحص الجلسة عند فتح الصفحة checkExistingSession();  \</script>
+<script>  
+    // رابط الباك إند الحقيقي 
+    const API_BASE_URL = "[https://osen-backend.vercel.app](https://osen-backend.vercel.app)";  
+    // عناصر الصفحة 
+    const loginTab = document.getElementById("loginTab"); 
+    const registerTab = document.getElementById("registerTab");  
+    const loginForm = document.getElementById("loginForm"); 
+    const registerForm = document.getElementById("registerForm");  
+    const loginNotice = document.getElementById("loginNotice"); 
+    const registerNotice = document.getElementById("registerNotice");  
+    const loginButton = document.getElementById("loginButton"); 
+    const registerButton = document.getElementById("registerButton");  
+    // التنقل بين تسجيل الدخول وإنشاء الحساب 
+    function showForm(login) {      
+        loginForm.classList.toggle("hidden", !login);     
+        registerForm.classList.toggle("hidden", login);      
+        loginTab.classList.toggle("active", login);     
+        registerTab.classList.toggle("active", !login);      
+        loginNotice.textContent = "";     
+        registerNotice.textContent = "";      
+        loginNotice.classList.remove("error");     
+        registerNotice.classList.remove("error"); 
+    }  
+    loginTab.addEventListener("click", () => showForm(true));  registerTab.addEventListener("click", () => showForm(false));  
+    // إرسال الطلبات إلى الباك إند 
+    async function apiRequest(endpoint, options = {}) {      
+        const response = await fetch(`${API_BASE_URL}${endpoint}`, 
+        {         ...options,         
+                  headers: 
+                  {             
+                      "Content-Type": "application/json",             
+                      ...(options.headers || {})         
+                  }     
+        });      
+        const data = await response.json().catch(() => ({}));      
+        if (!response.ok) {         
+            throw new Error(             
+                data.message || "حدث خطأ أثناء الاتصال بالسيرفر"         
+            );     
+        }      
+        return data; 
+    }  
+    // حفظ بيانات المستخدم 
+    function saveUserData(data) {      
+        localStorage.setItem("osenToken", data.token);      
+        localStorage.setItem(         
+            "osenUser",         
+            JSON.stringify(data.user)     
+        ); 
+    }  // مسح بيانات الجلسة 
+    function clearUserData() {      
+        localStorage.removeItem("osenToken");     
+        localStorage.removeItem("osenUser"); 
+    }  // التحقق من جلسة المستخدم الحالية 
+    async function checkExistingSession() {      
+        const token = localStorage.getItem("osenToken");      
+        if (!token) {         
+            return;     
+        }      
+        try {          
+            const data = await apiRequest("/api/auth/me", {             
+                method: "GET",             
+                headers: {                 
+                    "Authorization": `Bearer ${token}`             
+                }         
+            });          
+            localStorage.setItem(             
+                "osenUser",             
+                JSON.stringify(data.user)         
+            );          
+            window.location.replace("dashboard.html");      
+        } 
+        catch (error) {          
+        // إذا انتهت صلاحية الجلسة      
+        clearUserData();          
+        loginNotice.textContent =             
+            "انتهت جلسة الدخول. يرجى تسجيل الدخول مرة أخرى.";          
+            loginNotice.classList.add("error");     
+        } 
+    }  
+    // تسجيل الدخول 
+    loginForm.addEventListener("submit", async function(e) {      
+        e.preventDefault();      
+        loginNotice.textContent = "";     
+        loginNotice.classList.remove("error");      
+        loginButton.disabled = true;     
+        loginButton.textContent = "جارٍ تسجيل الدخول...";      
+        try {          
+            const email = document.getElementById("loginEmail").value.trim();          
+            const password = document.getElementById("loginPassword").value;          
+            const data = await apiRequest("/api/auth/login", {             
+                method: "POST",              
+                body: JSON.stringify({                 
+                    email,                 
+                    password             
+                })         
+            });          
+            saveUserData(data);          
+            loginNotice.textContent = "تم تسجيل الدخول بنجاح!";          
+            window.location.href = "dashboard.html";      
+        } catch(error) {          
+            loginNotice.textContent = error.message;         
+            loginNotice.classList.add("error");      
+        } finally {          
+            loginButton.disabled = false;         
+            loginButton.textContent = "تسجيل الدخول";      
+        }  
+    });  
+        // إنشاء حساب جديد 
+        registerForm.addEventListener("submit", async function(e) {      
+            e.preventDefault();      
+            registerNotice.textContent = "";     
+            registerNotice.classList.remove("error");      
+            registerButton.disabled = true;     
+            registerButton.textContent = "جارٍ إنشاء الحساب...";      
+            try {          
+                const name = document.getElementById("studentName").value.trim();          
+                const phone = document.getElementById("studentPhone").value.trim();          
+                const grade = document.getElementById("studentStage").value;          
+                const email = document.getElementById("registerEmail").value.trim();         
+                const password = document.getElementById("registerPassword").value;          
+                const data = await apiRequest("/api/auth/register", {             
+                    method: "POST",              
+                    body: JSON.stringify({                 
+                        name,                 
+                        phone,                 
+                        grade,                 
+                        email,                 
+                        password             
+                    })         
+                });          
+                saveUserData(data);          
+                registerNotice.textContent = "تم إنشاء الحساب بنجاح!";          
+                window.location.href = "dashboard.html";      
+            } catch(error) {          
+                registerNotice.textContent = error.message;         
+                registerNotice.classList.add("error");      
+            } finally {          
+                registerButton.disabled = false;         
+                registerButton.textContent = "إنشاء الحساب";      }  });
+    // فحص الجلسة عند فتح الصفحة 
+    checkExistingSession();  
+</script>
 
 </body> 
 </html>
