@@ -26,7 +26,14 @@ body{background:var(--bg);color:var(--text);font-family:Cairo,sans-serif;line-he
 a{text-decoration:none;color:inherit}
 button,input,select{font:inherit}
 .container{width:min(1160px,calc(100% - 40px));margin:auto}
-header{height:78px;position:sticky;top:0;z-index:10;background:rgba(9,9,9,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header {
+    height:82px;
+    position:sticky;
+    top:0;z-index:10;
+    background:rgba(9,9,9,.94);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line)
+}
 .header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:flex;flex-direction:column;line-height:1}
 .brand strong{font:800 30px "Playfair Display",serif;letter-spacing:3px;color:var(--gold)}
