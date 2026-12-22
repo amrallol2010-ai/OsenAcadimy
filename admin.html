@@ -447,6 +447,68 @@ footer{
     flex-wrap:wrap;
     margin-top:14px;
 }
+    .attempt-detail{
+    background:#111;
+    border:1px solid #333;
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:12px;
+    line-height:1.9;
+}
+
+.attempt-meta{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    color:#aaa;
+    font-size:12px;
+    margin-bottom:15px;
+}
+
+.attempt-answer{
+    background:#171717;
+    border:1px solid #383838;
+    border-radius:9px;
+    padding:14px;
+    margin-top:12px;
+}
+
+.attempt-answer h3{
+    color:var(--gold);
+    font-size:13px;
+    margin:0 0 10px;
+}
+
+.attempt-answer p{
+    font-size:12px;
+    line-height:1.9;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.attempt-answer textarea,
+.attempt-answer input{
+    width:100%;
+    background:#090909;
+    border:1px solid #444;
+    border-radius:7px;
+    padding:10px;
+    color:#fff;
+    font:inherit;
+    margin-top:8px;
+}
+
+.attempt-answer textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.attempt-answer label{
+    display:block;
+    color:var(--gold);
+    font-size:11px;
+    margin-top:12px;
+}
 
 @media(max-width:850px){
     .stats{grid-template-columns:repeat(2,1fr)}
@@ -965,6 +1027,70 @@ footer{
 
     <div class="notice">
         يمكنك حاليًا إنشاء الاختبارات وإضافة الأسئلة ونشرها. تصحيح إجابات الطلاب وحفظ المحاولات والدرجات وعرض تقارير النتائج يحتاج إلى استكمال مسارات إضافية في الباك إند.
+    </div>
+
+</section>
+    <!-- تصحيح الامتحانات -->
+
+<section class="content" id="attempts">
+
+    <div class="panel">
+
+        <h2>محاولات الطلاب</h2>
+
+        <p class="muted" style="font-size:11px">
+            استعرض محاولات الطلاب وصحح إجابات الأسئلة المقالية.
+        </p>
+
+        <div id="attemptsMessage" class="message"></div>
+
+        <div class="field" style="max-width:300px;margin-bottom:18px">
+
+            <label>تصفية المحاولات</label>
+
+            <select id="attemptStatusFilter">
+                <option value="all">كل المحاولات</option>
+                <option value="pending_review">تحتاج إلى تصحيح</option>
+                <option value="graded">تم تصحيحها</option>
+            </select>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>الطالب</th>
+                        <th>الاختبار</th>
+                        <th>تاريخ التسليم</th>
+                        <th>الحالة</th>
+                        <th>الدرجة</th>
+                        <th>الإجراء</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attemptsTable">
+                    <tr>
+                        <td colspan="6" class="empty">
+                            جاري تحميل المحاولات...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="panel" id="attemptDetailsPanel" style="display:none">
+
+        <h2>تفاصيل محاولة الطالب</h2>
+
+        <div id="attemptDetails"></div>
+
     </div>
 
 </section>
