@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشاهدة المحاضرة | OSEN English Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{--gold:#d6ad5c;--gold2:#f0d28e;--bg:#090909;--panel:#141414;--text:#f5f2eb;--muted:#aaa49a;--line:#2b2925}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif}
+a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
+header{height:76px;background:#101010;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10}
+.logo{font:800 27px 'Playfair Display',serif;letter-spacing:2px;color:var(--gold)}.logo span{color:#fff}
+.header-left{display:flex;align-items:center;gap:22px}.back-link{color:var(--muted);font-size:14px}.back-link:hover{color:var(--gold)}
+.user{width:39px;height:39px;border:1px solid #55472d;border-radius:50%;display:grid;place-items:center;color:var(--gold)}
+.page{width:min(1440px,94%);margin:28px auto 60px}.crumb{font-size:13px;color:var(--muted);margin-bottom:18px}.crumb a{color:var(--gold)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.video-box{background:#000;border:1px solid #292929;border-radius:15px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;position:relative}
+.video-box video{width:100%;height:100%;object-fit:contain;background:#000}
+.video-placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#aaa;padding:20px;background:#000}
+.video-placeholder i{font-size:56px;color:var(--gold);margin-bottom:12px}.video-placeholder p{margin:8px 0;font-size:14px}.video-placeholder small{color:#777}
+.lesson-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin:22px 0 12px}
+.lesson-heading h1{font-size:23px;margin:0 0 7px}.lesson-heading p{color:var(--muted);font-size:13px;margin:0}
+.tag{background:#282115;color:var(--gold2);padding:6px 13px;border-radius:30px;font-size:12px;white-space:nowrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.action{border:1px solid var(--line);background:var(--panel);color:#ddd;padding:10px 16px;border-radius:9px;font-size:13px}
+.action:hover{border-color:var(--gold);color:var(--gold)}.action.primary{background:var(--gold);color:#17120a;border-color:var(--gold);font-weight:800}
+.info-card,.notes{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+.info-card h2,.notes h3{font-size:17px;margin:0 0 10px;color:var(--gold2)}.info-card p{font-size:14px;line-height:2;color:#c5c0b7;margin:0;white-space:pre-wrap}
+.notes textarea{width:100%;min-height:100px;resize:vertical;background:#0d0d0d;border:1px solid var(--line);border-radius:9px;padding:12px;color:white;font:14px Cairo;outline:none}
+.notes textarea:focus{border-color:var(--gold)}.notes button{margin-top:9px;background:transparent;color:var(--gold);border:1px solid #6b542c;border-radius:8px;padding:7px 14px;font-size:12px}
+.playlist{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.playlist-top{padding:20px;border-bottom:1px solid var(--line)}.playlist-top h2{font-size:18px;margin:0 0 5px}.playlist-top p{font-size:12px;color:var(--muted);margin:0}
+.progress{height:5px;background:#333;border-radius:10px;margin-top:15px;overflow:hidden}.progress span{display:block;width:0;height:100%;background:var(--gold);transition:width .2s}
+.progress-text{margin-top:8px!important}
+.list-heading{padding:12px 17px 4px;color:var(--gold2);font-size:12px;font-weight:800}
+.lesson-list{padding:8px;max-height:390px;overflow:auto}
+.lesson-item{width:100%;display:flex;align-items:center;gap:12px;padding:13px 11px;border-radius:10px;border:1px solid transparent;margin:4px 0;transition:.2s;cursor:pointer;text-align:right;background:transparent;color:inherit}
+.lesson-item:hover{background:#202020}.lesson-item.active{background:#282115;border-color:#705a30}
+.lesson-num{width:32px;height:32px;flex-shrink:0;border-radius:9px;background:#292929;display:grid;place-items:center;color:var(--gold);font-size:12px}
+.lesson-item.active .lesson-num{background:var(--gold);color:#17120a}
+.lesson-text{flex:1;min-width:0}.lesson-text strong{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lesson-text small{color:var(--muted);font-size:11px}.lesson-state{font-size:12px;color:#777}.lesson-item.active .lesson-state{color:var(--gold)}
+.exam-item{display:flex;align-items:center;gap:10px;padding:12px;margin:5px 8px;border:1px solid #383024;border-radius:9px;background:#19160f}
+.exam-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:#302516;color:var(--gold);flex-shrink:0}
+.exam-info{flex:1;min-width:0}.exam-info strong{font-size:12px;display:block}.exam-info small{font-size:10px;color:#aaa}
+.exam-open{border:1px solid #66512b;background:#211b10;color:var(--gold2);border-radius:7px;padding:6px 9px;font-size:10px;white-space:nowrap}
+.empty{color:#888;text-align:center;padding:20px;font-size:12px;line-height:1.8}
+.message{padding:13px;border-radius:9px;margin:10px 0;font-size:13px;line-height:1.8;display:none}
+.message.error{display:block;background:#351b1b;color:#ffbaba;border:1px solid #633333}
+.message.info{display:block;background:#302516;color:var(--gold2);border:1px solid #705a30}
+footer{text-align:center;color:#777;border-top:1px solid var(--line);padding:22px;font-size:12px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.playlist{order:2}.lesson-list{max-height:390px}.page{width:92%}}
+@media(max-width:550px){header{height:65px;padding:0 4%}.logo{font-size:23px}.header-left{gap:12px}.back-link{font-size:12px}.page{margin-top:18px}.lesson-heading{display:block}.lesson-heading h1{font-size:19px}.tag{display:inline-block;margin-top:10px}.actions .action{flex:1;text-align:center;padding:9px 8px;font-size:12px}.video-box{border-radius:10px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">OSEN<span>.</span></a>
+  <div class="header-left">
+    <a class="back-link" id="backCourse" href="courses.html"><i class="fa-solid fa-arrow-right"></i> العودة للكورس</a>
+    <a class="user" href="account.html" aria-label="حسابي"><i class="fa-regular fa-user"></i></a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="crumb"><a href="index.html">الرئيسية</a> / <a href="courses.html">الكورسات</a> / <span id="crumbCourse">مشاهدة المحاضرة</span></div>
+  <div id="pageMessage" class="message info">جاري تحميل محتوى الكورس...</div>
+
+  <div class="layout" id="watchLayout" style="display:none">
+    <section>
+      <div class="video-box">
+        <video id="courseVideo" controls controlsList="nodownload" playsinline></video>
+        <div class="video-placeholder" id="videoPlaceholder">
+          <i class="fa-solid fa-circle-play"></i>
+          <p>اختر محاضرة من القائمة لبدء المشاهدة</p>
+          <small>سيظهر الفيديو هنا عند اختيار المحاضرة</small>
+        </div>
+      </div>
+
+      <div class="lesson-heading">
+        <div>
+          <h1 id="lessonTitle">اختر محاضرة</h1>
+          <p id="lessonMeta">جاري تحميل بيانات الكورس...</p>
+        </div>
+        <span class="tag"><i class="fa-solid fa-lock-open"></i> محتوى الكورس</span>
+      </div>
+
+      <div class="actions">
+        <button class="action primary" id="completeBtn" type="button"><i class="fa-solid fa-check"></i> تحديد كمكتمل</button>
+        <button class="action" id="prevBtn" type="button"><i class="fa-solid fa-chevron-right"></i> المحاضرة السابقة</button>
+        <button class="action" id="nextBtn" type="button">المحاضرة التالية <i class="fa-solid fa-chevron-left"></i></button>
+      </div>
+
+      <div class="info-card">
+        <h2><i class="fa-solid fa-circle-info"></i> عن المحاضرة</h2>
+        <p id="lessonDescription">اختر محاضرة لعرض وصفها.</p>
+      </div>
+
+      <div class="notes">
+        <h3><i class="fa-regular fa-note-sticky" style="color:var(--gold)"></i> ملاحظاتي على المحاضرة</h3>
+        <textarea id="notesArea" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+        <button id="saveNotes" type="button"><i class="fa-solid fa-floppy-disk"></i> حفظ الملاحظات على هذا الجهاز</button>
+      </div>
+    </section>
+
+    <aside class="playlist">
+      <div class="playlist-top">
+        <h2 id="courseTitle">محتوى الكورس</h2>
+        <p id="courseMeta">المحاضرات والاختبارات</p>
+        <div class="progress"><span id="progressBar"></span></div>
+        <p class="progress-text" id="progressText">0 محاضرة مكتملة</p>
+      </div>
+      <div class="list-heading"><i class="fa-solid fa-play"></i> المحاضرات</div>
+      <div class="lesson-list" id="lessonList"><div class="empty">جاري تحميل المحاضرات...</div></div>
+      <div class="list-heading"><i class="fa-solid fa-clipboard-question"></i> اختبارات الكورس</div>
+      <div id="examList"><div class="empty">جاري تحميل الاختبارات...</div></div>
+    </aside>
+  </div>
+</main>
+
+<footer>© 2026 OSEN English Academy · جميع الحقوق محفوظة</footer>
+
+<script>
+const API_BASE_URL = "https://osen-backend.vercel.app";
+const params = new URLSearchParams(window.location.search);
+const courseId = params.get("courseId") || params.get("id");
+const requestedLessonId = params.get("lessonId");
+const token = localStorage.getItem("osenToken");
+
+const pageMessage = document.getElementById("pageMessage");
+const watchLayout = document.getElementById("watchLayout");
+const video = document.getElementById("courseVideo");
+const placeholder = document.getElementById("videoPlaceholder");
+
+let course = null;
+let lessons = [];
+let exams = [];
+let currentIndex = -1;
+let completed = new Set();
+
+function esc(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[c]));
+}
+function showMessage(message,type="info"){
+  pageMessage.className = "message " + type;
+  pageMessage.textContent = message;
+  pageMessage.style.display = "block";
+}
+function hideMessage(){pageMessage.style.display="none";}
+async function api(endpoint){
+  const response = await fetch(API_BASE_URL + endpoint,{
+    headers: token ? {Authorization:"Bearer " + token} : {}
+  });
+  const data = await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.message || "تعذر تحميل البيانات من السيرفر.");
+  return data;
+}
+function idOf(value){
+  if(value && typeof value === "object") return value._id || value.id || "";
+  return value || "";
+}
+async function verifyEnrollment(){
+  if(!token){location.href="account.html";return false;}
+  const enrollments = await api("/api/enrollments/my");
+  const found = Array.isArray(enrollments) && enrollments.some(item =>
+    String(idOf(item.course)) === String(courseId) && item.status === "approved"
+  );
+  if(!found) throw new Error("لا يوجد اشتراك مُفعّل لهذا الكورس. اشترك أولًا حتى تتمكن من مشاهدة المحاضرات.");
+  return true;
+}
+function updateProgress(){
+  const count = completed.size;
+  const percent = lessons.length ? count / lessons.length * 100 : 0;
+  document.getElementById("progressBar").style.width = percent + "%";
+  document.getElementById("progressText").textContent = `${count} من ${lessons.length} محاضرة مكتملة`;
+}
+function notesKey(){
+  const lesson = lessons[currentIndex];
+  return "osen-notes-" + courseId + "-" + (lesson?._id:"none");
+}
+function loadNotes(){
+  document.getElementById("notesArea").value = currentIndex >= 0 ? localStorage.getItem(notesKey()) || "" : "";
+}
+function selectLesson(index,autoplay=false){
+  if(index < 0 || index >= lessons.length) return;
+  currentIndex = index;
+  const lesson = lessons[index];
+  document.querySelectorAll(".lesson-item").forEach((item,i)=>item.classList.toggle("active",i===index));
+  document.getElementById("lessonTitle").textContent = lesson.title || `محاضرة ${index+1}`;
+  document.getElementById("lessonMeta").textContent =
+    `${course?.title || "الكورس"} · ${lesson.duration || "محاضرة"} · مستر أسامة مصطفى`;
+  document.getElementById("lessonDescription").textContent = lesson.description || "لا يوجد وصف لهذه المحاضرة.";
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+  const videoUrl = lesson.videoUrl || lesson.video || lesson.url || "";
+  if(videoUrl){
+    video.src = videoUrl;
+    video.load();
+    placeholder.style.display = "none";
+    if(autoplay) video.play().catch(()=>{});
+  }else{
+    placeholder.style.display = "grid";
+    placeholder.innerHTML = '<i class="fa-solid fa-video-slash"></i><p>لم يتم إضافة رابط فيديو لهذه المحاضرة بعد</p><small>يرجى التواصل مع إدارة الأكاديمية</small>';
+  }
+  loadNotes();
+  history.replaceState(null,"",`watch.html?courseId=${encodeURIComponent(courseId)}&lessonId=${encodeURIComponent(lesson._id)}`);
+  document.getElementById("prevBtn").disabled = index === 0;
+  document.getElementById("nextBtn").disabled = index === lessons.length-1;
+}
+function renderLessons(){
+  const list = document.getElementById("lessonList");
+  if(!lessons.length){
+    list.innerHTML='<div class="empty">لا توجد محاضرات منشورة في هذا الكورس حتى الآن.</div>';
+    return;
+  }
+  list.innerHTML = lessons.map((lesson,index)=>`
+    <button class="lesson-item" type="button" data-index="${index}">
+      <span class="lesson-num">${String(index+1).padStart(2,"0")}</span>
+      <span class="lesson-text">
+        <strong>${esc(lesson.title || `محاضرة ${index+1}`)}</strong>
+        <small>${esc(lesson.duration || "محاضرة")}</small>
+      </span>
+      <i class="fa-solid fa-play lesson-state"></i>
+    </button>
+  `).join("");
+  list.querySelectorAll(".lesson-item").forEach(button=>{
+    button.addEventListener("click",()=>selectLesson(Number(button.dataset.index),false));
+  });
+}
+function renderExams(){
+  const list = document.getElementById("examList");
+  if(!exams.length){
+    list.innerHTML='<div class="empty">لا توجد اختبارات منشورة لهذا الكورس حاليًا.</div>';
+    return;
+  }
+  list.innerHTML = exams.map((exam,index)=>`
+    <div class="exam-item">
+      <span class="exam-icon"><i class="fa-solid fa-file-pen"></i></span>
+      <span class="exam-info">
+        <strong>${esc(exam.title || `اختبار ${index+1}`)}</strong>
+        <small>${exam.duration ? esc(exam.duration)+" دقيقة" : "اختبار الكورس"}</small>
+      </span>
+      <a class="exam-open" href="exam.html?id=${encodeURIComponent(exam._id)}&courseId=${encodeURIComponent(courseId)}">ابدأ الاختبار</a>
+    </div>
+  `).join("");
+}
+async function loadPage(){
+  if(!courseId){showMessage("رابط الصفحة لا يحتوي على معرف الكورس.", "error");return;}
+  if(!token){location.href="account.html";return;}
+  try{
+    await verifyEnrollment();
+    const results = await Promise.all([
+      api(`/api/courses/${encodeURIComponent(courseId)}`),
+      api(`/api/lessons/course/${encodeURIComponent(courseId)}`),
+      api(`/api/exams/course/${encodeURIComponent(courseId)}`)
+    ]);
+    course = results[0];
+    lessons = Array.isArray(results[1]) ? results[1] : (results[1].lessons || []);
+    exams = Array.isArray(results[2]) ? results[2] : (results[2].exams || []);
+    lessons = lessons.filter(item=>item.isPublished !== false)
+      .sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+    exams = exams.filter(item=>item.isPublished !== false);
+    document.title = `${course.title || "الكورس"} | مشاهدة المحاضرة`;
+    document.getElementById("courseTitle").textContent = course.title || "محتوى الكورس";
+    document.getElementById("courseMeta").textContent = `${lessons.length} محاضرة · ${exams.length} اختبار`;
+    document.getElementById("crumbCourse").textContent = course.title || "مشاهدة المحاضرة";
+    document.getElementById("backCourse").href = `course-content.html?id=${encodeURIComponent(courseId)}`;
+    renderLessons();
+    renderExams();
+    watchLayout.style.display = "grid";
+    hideMessage();
+    let initialIndex = lessons.findIndex(item=>String(item._id)===String(requestedLessonId));
+    if(initialIndex < 0) initialIndex = lessons.length ? 0 : -1;
+    if(initialIndex >= 0) selectLesson(initialIndex);
+    else{
+      document.getElementById("lessonTitle").textContent = "لا توجد محاضرات";
+      document.getElementById("lessonMeta").textContent = course.title || "";
+      document.getElementById("lessonDescription").textContent = "لم تتم إضافة محاضرات منشورة لهذا الكورس بعد.";
+    }
+    updateProgress();
+  }catch(error){
+    console.error(error);
+    showMessage(error.message || "حدث خطأ أثناء تحميل صفحة المشاهدة.","error");
+  }
+}
+document.getElementById("prevBtn").addEventListener("click",()=>selectLesson(currentIndex-1,true));
+document.getElementById("nextBtn").addEventListener("click",()=>selectLesson(currentIndex+1,true));
+document.getElementById("completeBtn").addEventListener("click",()=>{
+  if(currentIndex<0)return;
+  completed.add(String(lessons[currentIndex]._id));
+  updateProgress();
+  const active = document.querySelector(".lesson-item.active .lesson-state");
+  if(active) active.className = "fa-solid fa-circle-check lesson-state";
+});
+document.getElementById("saveNotes").addEventListener("click",()=>{
+  if(currentIndex<0)return;
+  localStorage.setItem(notesKey(),document.getElementById("notesArea").value);
+  alert("تم حفظ ملاحظاتك على هذا الجهاز.");
+});
+loadPage();
+</script>
+</body>
+</html>
