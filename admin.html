@@ -1388,6 +1388,7 @@ function showTab(id,button){
     if(id === "courses") loadCourses();
     if(id === "lessons") loadLessonsForSelectedCourse();
     if(id === "students") loadEnrollments();
+    
 
 }
 
@@ -1397,6 +1398,7 @@ function logout(){
     localStorage.removeItem("osenUser");
 
     window.location.replace("account.html");
+    if(id === "attempts") loadAttempts();
 
 }
 
