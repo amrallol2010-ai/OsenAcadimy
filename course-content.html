@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محتوى الكورس | OSEN English Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --gold:#d5ad58;
+    --gold-light:#f0d48d;
+    --bg:#090909;
+    --panel:#141414;
+    --panel2:#1b1b1b;
+    --line:#2b2b2b;
+    --muted:#aaa;
+    --green:#9dd5a4;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:#fff;
+    font-family:'Cairo',sans-serif;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.container{width:min(1120px,92%);margin:auto}
+
+header{
+    min-height:78px;
+    border-bottom:1px solid var(--line);
+    background:#0d0d0d;
+    display:flex;
+    align-items:center;
+}
+.nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+.logo{
+    color:var(--gold);
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+.logo small{
+    display:block;
+    color:#ddd;
+    font-size:9px;
+    letter-spacing:3px;
+    margin-top:-8px;
+}
+.nav-links{display:flex;gap:24px;color:#ddd;font-size:14px}
+.nav-links a:hover{color:var(--gold)}
+.account{
+    border:1px solid var(--gold);
+    color:var(--gold);
+    border-radius:8px;
+    padding:7px 16px;
+    font-size:13px;
+}
+.breadcrumb{margin:25px 0;color:#888;font-size:13px}
+.breadcrumb a{color:var(--gold)}
+
+.page-heading{
+    background:linear-gradient(120deg,#191919,#101010);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:25px;
+    margin-bottom:24px;
+}
+.tag{
+    display:inline-block;
+    padding:4px 12px;
+    border:1px solid #5b4724;
+    border-radius:30px;
+    color:var(--gold-light);
+    background:#2a2112;
+    font-size:11px;
+}
+h1{font-size:30px;margin:10px 0 5px}
+.course-description{color:#aaa;font-size:13px;line-height:2;margin:0}
+.course-meta{display:flex;flex-wrap:wrap;gap:18px;color:#bbb;font-size:12px;margin-top:14px}
+.course-meta b{color:var(--gold);margin-left:5px}
+
+.tabs{
+    display:flex;
+    gap:10px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:20px;
+    overflow-x:auto;
+}
+.tab{
+    flex-shrink:0;
+    background:transparent;
+    border:0;
+    color:#aaa;
+    padding:12px 18px;
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+    font-weight:700;
+}
+.tab.active{color:var(--gold-light);border-bottom-color:var(--gold)}
+.section{display:none}
+.section.active{display:block}
+
+.content-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 300px;
+    gap:22px;
+    align-items:start;
+}
+.panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px;
+    margin-bottom:18px;
+}
+.panel h2{font-size:19px;margin:0 0 16px}
+.panel h2:after{
+    content:"";
+    display:block;
+    width:45px;
+    height:3px;
+    border-radius:5px;
+    background:var(--gold);
+    margin-top:8px;
+}
+.item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    padding:14px;
+    background:#191919;
+    border:1px solid #303030;
+    border-radius:10px;
+    margin:10px 0;
+}
+.item-main{display:flex;align-items:center;gap:12px;min-width:0}
+.item-icon{
+    width:39px;height:39px;flex-shrink:0;
+    display:grid;place-items:center;
+    background:#302719;color:var(--gold);
+    border-radius:10px;font-size:16px;
+}
+.item-title{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.item-sub{color:#888;font-size:11px;margin-top:3px}
+.item-action{
+    flex-shrink:0;
+    border:1px solid #765b2c;
+    background:#2a2112;
+    color:var(--gold-light);
+    border-radius:8px;
+    padding:7px 12px;
+    cursor:pointer;
+    font-size:12px;
+}
+.item-action:hover{background:#3a2d17}
+.item-action:disabled{opacity:.5;cursor:not-allowed}
+.empty{
+    color:#888;
+    text-align:center;
+    padding:28px 10px;
+    font-size:13px;
+}
+.loading{color:var(--gold);text-align:center;padding:35px 10px;font-size:13px}
+.error-box,.notice{
+    display:none;
+    padding:13px 15px;
+    border-radius:9px;
+    margin:14px 0;
+    font-size:13px;
+    line-height:1.9;
+}
+.error-box{
+    display:block;
+    color:#ffb2b2;
+    background:#301717;
+    border:1px solid #633030;
+}
+.notice.info{
+    display:block;
+    color:var(--gold-light);
+    background:#2a2112;
+    border:1px solid #5b4724;
+}
+.notice.success{
+    display:block;
+    color:var(--green);
+    background:#14291a;
+    border:1px solid #285b34;
+}
+.side-info{position:sticky;top:18px}
+.side-line{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:10px 0;
+    border-bottom:1px solid var(--line);
+    color:#aaa;
+    font-size:12px;
+}
+.side-line strong{color:#eee}
+.back-btn{
+    display:block;
+    text-align:center;
+    padding:11px;
+    border:1px solid var(--gold);
+    border-radius:8px;
+    color:var(--gold);
+    margin-top:17px;
+    font-size:13px;
+}
+.video-player{
+    display:none;
+    margin-top:14px;
+    background:#050505;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:10px;
+}
+.video-player.open{display:block}
+.video-player video{
+    display:block;
+    width:100%;
+    max-height:520px;
+    background:#000;
+    border-radius:8px;
+}
+.video-title{font-size:14px;font-weight:700;margin:0 0 10px}
+.video-description{font-size:12px;line-height:1.9;color:#aaa;margin:10px 0 0}
+footer{
+    margin-top:45px;
+    border-top:1px solid var(--line);
+    padding:24px 0;
+    text-align:center;
+    color:#777;
+    font-size:12px;
+}
+
+@media(max-width:800px){
+    .content-grid{grid-template-columns:1fr}
+    .side-info{position:static}
+    .nav-links{gap:12px}
+    .nav-links a{font-size:12px}
+    h1{font-size:25px}
+}
+@media(max-width:480px){
+    .nav-links a:nth-child(2){display:none}
+    .page-heading{padding:19px}
+    .panel{padding:16px}
+    .item{align-items:flex-start}
+    .item-action{padding:7px 9px}
+}
+</style>
+</head>
+
+<body>
+<header>
+    <div class="container nav">
+        <a class="logo" href="index.html">OSEN<small>ENGLISH ACADEMY</small></a>
+        <nav class="nav-links">
+            <a href="index.html">الرئيسية</a>
+            <a href="courses.html">الكورسات</a>
+            <a href="index.html#about">عن الأكاديمية</a>
+        </nav>
+        <a class="account" href="account.html">حسابي</a>
+    </div>
+</header>
+
+<main class="container">
+    <div class="breadcrumb">
+        <a href="index.html">الرئيسية</a> /
+        <a href="courses.html">الكورسات</a> /
+        محتوى الكورس
+    </div>
+
+    <div id="loadingState" class="loading">جاري التحقق من الاشتراك وتحميل الكورس...</div>
+    <div id="errorState" style="display:none"></div>
+
+    <div id="pageContent" style="display:none">
+        <section class="page-heading">
+            <span class="tag">منطقة الطالب</span>
+            <h1 id="courseTitle">محتوى الكورس</h1>
+            <p class="course-description" id="courseDescription"></p>
+            <div class="course-meta">
+                <span><b>المدرس:</b><span id="teacherName"></span></span>
+                <span><b>المرحلة:</b><span id="gradeName"></span></span>
+            </div>
+        </section>
+
+        <div class="tabs">
+            <button class="tab active" data-target="lessonsSection" type="button">المحاضرات</button>
+            <button class="tab" data-target="examsSection" type="button">الاختبارات</button>
+        </div>
+
+        <div class="content-grid">
+            <div>
+                <section class="section active" id="lessonsSection">
+                    <div class="panel">
+                        <h2>محاضرات الكورس</h2>
+                        <div id="lessonsList">
+                            <div class="loading">جاري تحميل المحاضرات...</div>
+                        </div>
+                        <div class="video-player" id="videoPlayer">
+                            <p class="video-title" id="videoTitle"></p>
+                            <video id="lessonVideo" controls playsinline preload="metadata"></video>
+                            <p class="video-description" id="videoDescription"></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section" id="examsSection">
+                    <div class="panel">
+                        <h2>اختبارات الكورس</h2>
+                        <div id="examsList">
+                            <div class="loading">جاري تحميل الاختبارات...</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <aside>
+                <div class="panel side-info">
+                    <h2>ملخص الكورس</h2>
+                    <div class="side-line"><span>عدد المحاضرات</span><strong id="lessonsCount">—</strong></div>
+                    <div class="side-line"><span>عدد الاختبارات</span><strong id="examsCount">—</strong></div>
+                    <div class="side-line"><span>حالة الاشتراك</span><strong style="color:var(--green)">مفعل</strong></div>
+                    <a class="back-btn" id="backToCourse" href="courses.html">العودة إلى تفاصيل الكورس</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">© 2026 OSEN English Academy. جميع الحقوق محفوظة</div>
+</footer>
+
+<script>
+const API_BASE_URL = "https://osen-backend.vercel.app";
+const params = new URLSearchParams(window.location.search);
+const courseId = params.get("id");
+const token = localStorage.getItem("osenToken");
+
+let currentCourse = null;
+let lessonsData = [];
+let examsData = [];
+
+const loadingState = document.getElementById("loadingState");
+const errorState = document.getElementById("errorState");
+const pageContent = document.getElementById("pageContent");
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    }[char]));
+}
+
+async function apiRequest(endpoint){
+    const response = await fetch(API_BASE_URL + endpoint,{
+        headers: token ? {Authorization:`Bearer ${token}`} : {}
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if(!response.ok){
+        throw new Error(data.message || "حدث خطأ أثناء الاتصال بالسيرفر.");
+    }
+
+    return data;
+}
+
+function showError(message){
+    loadingState.style.display = "none";
+    pageContent.style.display = "none";
+    errorState.style.display = "block";
+    errorState.className = "error-box";
+    errorState.textContent = message;
+}
+
+function getCourseId(enrollment){
+    const course = enrollment.course;
+    return course && typeof course === "object" ? course._id : course;
+}
+
+async function verifyEnrollment(){
+    if(!token){
+        window.location.replace("account.html");
+        return false;
+    }
+
+    const enrollments = await apiRequest("/api/enrollments/my");
+
+    if(!Array.isArray(enrollments)){
+        throw new Error("تعذر قراءة بيانات الاشتراك.");
+    }
+
+    const enrollment = enrollments.find(item =>
+        String(getCourseId(item)) === String(courseId)
+    );
+
+    if(!enrollment || enrollment.status !== "approved"){
+        showError("هذا الكورس غير متاح لحسابك حاليًا. تأكد من تفعيل اشتراكك أولًا.");
+        return false;
+    }
+
+    return true;
+}
+
+async function loadPage(){
+    if(!courseId){
+        showError("لم يتم تحديد الكورس المطلوب.");
+        return;
+    }
+
+    try{
+        const allowed = await verifyEnrollment();
+        if(!allowed) return;
+
+        const course = await apiRequest(
+            `/api/courses/${encodeURIComponent(courseId)}`
+        );
+
+        currentCourse = course;
+        renderCourse();
+
+        const results = await Promise.allSettled([
+            apiRequest(`/api/lessons/course/${encodeURIComponent(courseId)}`),
+            apiRequest(`/api/exams/course/${encodeURIComponent(courseId)}`)
+        ]);
+
+        if(results[0].status === "fulfilled" && Array.isArray(results[0].value)){
+            lessonsData = results[0].value.filter(lesson => lesson.isPublished !== false);
+        }else{
+            lessonsData = [];
+            console.error("Lessons Error:", results[0].reason);
+        }
+
+        if(results[1].status === "fulfilled" && Array.isArray(results[1].value)){
+            examsData = results[1].value;
+        }else{
+            examsData = [];
+            console.error("Exams Error:", results[1].reason);
+        }
+
+        renderLessons();
+        renderExams();
+
+        document.getElementById("lessonsCount").textContent = lessonsData.length;
+        document.getElementById("examsCount").textContent = examsData.length;
+
+        document.getElementById("backToCourse").href =
+            `course-details.html?id=${encodeURIComponent(courseId)}`;
+
+        loadingState.style.display = "none";
+        pageContent.style.display = "block";
+
+    }catch(error){
+        console.error("Course Content Error:", error);
+        showError(error.message || "تعذر تحميل محتوى الكورس.");
+    }
+}
+
+function renderCourse(){
+    document.title = `${currentCourse.title || "محتوى الكورس"} | OSEN English Academy`;
+    document.getElementById("courseTitle").textContent =
+        currentCourse.title || "محتوى الكورس";
+    document.getElementById("courseDescription").textContent =
+        currentCourse.description || "أهلاً بك في محتوى الكورس.";
+    document.getElementById("teacherName").textContent =
+        currentCourse.teacher || "أسامة مصطفى";
+    document.getElementById("gradeName").textContent =
+        currentCourse.grade || "جميع المراحل";
+}
+
+function renderLessons(){
+    const container = document.getElementById("lessonsList");
+
+    if(!lessonsData.length){
+        container.innerHTML = '<div class="empty">لم تتم إضافة محاضرات منشورة لهذا الكورس بعد.</div>';
+        return;
+    }
+
+    lessonsData.sort((a,b) => Number(a.order || 0) - Number(b.order || 0));
+
+    container.innerHTML = lessonsData.map((lesson,index) => `
+        <div class="item">
+            <div class="item-main">
+                <div class="item-icon">▶</div>
+                <div>
+                    <div class="item-title">${escapeHTML(lesson.title || `محاضرة ${index+1}`)}</div>
+                    <div class="item-sub">
+                        ${lesson.duration ? escapeHTML(lesson.duration) : "محاضرة تعليمية"}
+                    </div>
+                </div>
+            </div>
+            <button class="item-action" type="button"
+                data-lesson-id="${escapeHTML(lesson._id)}">
+                مشاهدة المحاضرة
+            </button>
+        </div>
+    `).join("");
+
+    container.querySelectorAll("[data-lesson-id]").forEach(button => {
+        button.addEventListener("click",() => {
+            const lesson = lessonsData.find(item =>
+                String(item._id) === String(button.dataset.lessonId)
+            );
+            if(lesson) playLesson(lesson);
+        });
+    });
+}
+
+function playLesson(lesson){
+    const playerBox = document.getElementById("videoPlayer");
+    const video = document.getElementById("lessonVideo");
+
+    if(!lesson.videoUrl){
+        alert("رابط فيديو هذه المحاضرة غير متاح.");
+        return;
+    }
+
+    document.getElementById("videoTitle").textContent = lesson.title || "المحاضرة";
+    document.getElementById("videoDescription").textContent =
+        lesson.description || "";
+
+    video.pause();
+    video.src = lesson.videoUrl;
+    video.load();
+
+    playerBox.classList.add("open");
+    playerBox.scrollIntoView({behavior:"smooth",block:"center"});
+
+    video.play().catch(() => {
+        // قد يحتاج المتصفح إلى ضغطة من الطالب لبدء التشغيل.
+    });
+}
+
+function renderExams(){
+    const container = document.getElementById("examsList");
+
+    if(!examsData.length){
+        container.innerHTML = '<div class="empty">لا توجد اختبارات منشورة لهذا الكورس حاليًا.</div>';
+        return;
+    }
+
+    container.innerHTML = examsData.map(exam => `
+        <div class="item">
+            <div class="item-main">
+                <div class="item-icon">✎</div>
+                <div>
+                    <div class="item-title">${escapeHTML(exam.title || "اختبار")}</div>
+                    <div class="item-sub">
+                        ${exam.duration ? `المدة: ${escapeHTML(exam.duration)} دقيقة` : "اختبار الكورس"}
+                        ${exam.passingMarks != null ? ` · درجة النجاح: ${escapeHTML(exam.passingMarks)}` : ""}
+                    </div>
+                </div>
+            </div>
+            <button class="item-action" type="button"
+                data-exam-id="${escapeHTML(exam._id)}">
+                ابدأ الاختبار
+            </button>
+        </div>
+    `).join("");
+
+    container.querySelectorAll("[data-exam-id]").forEach(button => {
+        button.addEventListener("click",() => {
+            const examId = button.dataset.examId;
+            window.location.href =
+                `exam.html?id=${encodeURIComponent(examId)}&courseId=${encodeURIComponent(courseId)}`;
+        });
+    });
+}
+
+document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click",() => {
+        document.querySelectorAll(".tab").forEach(item => item.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(item => item.classList.remove("active"));
+
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.target).classList.add("active");
+    });
+});
+
+loadPage();
+</script>
+</body>
+</html>
