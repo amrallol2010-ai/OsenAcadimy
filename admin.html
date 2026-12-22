@@ -1166,6 +1166,8 @@ let lessonsData = [];
 let enrollmentsData = [];
 let activeExam = null;
 let activeExamQuestions = [];
+let attemptsData = [];
+let activeAttempt = null;
 
 function authHeaders(){
     return {
@@ -1389,7 +1391,7 @@ function showTab(id,button){
     if(id === "courses") loadCourses();
     if(id === "lessons") loadLessonsForSelectedCourse();
     if(id === "students") loadEnrollments();
-    
+    if(id === "students") loadEnrollments();
 
 }
 
@@ -1399,7 +1401,6 @@ function logout(){
     localStorage.removeItem("osenUser");
 
     window.location.replace("account.html");
-    if(id === "attempts") loadAttempts();
 
 }
 
@@ -2618,7 +2619,430 @@ async function updateEnrollment(id,status){
 }
 
 verifyAdmin();
+// ==================== تصحيح الامتحانات ====================
 
+function attemptStatusLabel(status){
+
+    if(status === "graded"){
+        return '<span class="status">تم التصحيح</span>';
+    }
+
+    return '<span class="status pending">تحتاج إلى تصحيح</span>';
+
+}
+
+function formatAttemptDate(date){
+
+    if(!date) return "غير متاح";
+
+    return new Date(date).toLocaleString("ar-EG");
+
+}
+
+async function loadAttempts(){
+
+    const table = document.getElementById("attemptsTable");
+
+    table.innerHTML = `
+        <tr>
+            <td colspan="6" class="empty">جاري تحميل المحاولات...</td>
+        </tr>
+    `;
+
+    try{
+
+        const data = await apiRequest("/api/exam-attempts/admin/all");
+
+        attemptsData = Array.isArray(data.attempts)
+            ? data.attempts
+            : [];
+
+        renderAttempts();
+
+    }catch(error){
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+
+    }
+
+}
+
+function renderAttempts(){
+
+    const table = document.getElementById("attemptsTable");
+
+    const filter = document.getElementById("attemptStatusFilter").value;
+
+    let attempts = [...attemptsData];
+
+    if(filter !== "all"){
+        attempts = attempts.filter(attempt => attempt.status === filter);
+    }
+
+    if(attempts.length === 0){
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    لا توجد محاولات امتحانات.
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    table.innerHTML = attempts.map(attempt => {
+
+        const studentName = attempt.student?.name || "طالب";
+        const studentEmail = attempt.student?.email || "";
+        const examTitle = attempt.exam?.title || "امتحان";
+
+        const score = attempt.totalScore ?? attempt.autoScore ?? 0;
+
+        return `
+            <tr>
+
+                <td>
+                    ${escapeHTML(studentName)}
+                    <br>
+                    <small>${escapeHTML(studentEmail)}</small>
+                </td>
+
+                <td>${escapeHTML(examTitle)}</td>
+
+                <td>${formatAttemptDate(attempt.submittedAt)}</td>
+
+                <td>${attemptStatusLabel(attempt.status)}</td>
+
+                <td>
+                    ${score} / ${attempt.maxScore || 0}
+                </td>
+
+                <td>
+                    <button
+                        class="btn primary"
+                        onclick="openAttempt('${attempt._id}')">
+                        عرض / تصحيح
+                    </button>
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
+
+}
+
+document.getElementById("attemptStatusFilter").addEventListener(
+    "change",
+    renderAttempts
+);
+    async function openAttempt(id){
+
+    try{
+
+        const data = await apiRequest(
+            "/api/exam-attempts/admin/" + encodeURIComponent(id)
+        );
+
+        activeAttempt = data.attempt;
+
+        if(!activeAttempt){
+            throw new Error("لم يتم العثور على المحاولة");
+        }
+
+        renderAttemptDetails();
+
+        document.getElementById("attemptDetailsPanel").style.display = "block";
+
+        document.getElementById("attemptDetailsPanel").scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+
+    }catch(error){
+
+        showMessage("attemptsMessage", error.message, "error");
+
+    }
+
+}
+
+function renderAttemptDetails(){
+
+    const container = document.getElementById("attemptDetails");
+
+    const attempt = activeAttempt;
+
+    const student = attempt.student || {};
+    const exam = attempt.exam || {};
+
+    const answers = Array.isArray(attempt.answers)
+        ? attempt.answers
+        : [];
+
+    let html = `
+        <div class="attempt-detail">
+
+            <div class="attempt-meta">
+                <span>الطالب: ${escapeHTML(student.name || "غير معروف")}</span>
+                <span>البريد: ${escapeHTML(student.email || "")}</span>
+                <span>الامتحان: ${escapeHTML(exam.title || "غير معروف")}</span>
+            </div>
+
+            <div class="attempt-meta">
+                <span>الدرجة التلقائية: ${attempt.autoScore || 0}</span>
+                <span>الدرجة النهائية: ${attempt.totalScore ?? "لم تحدد بعد"}</span>
+                <span>الدرجة الكلية: ${attempt.maxScore || 0}</span>
+            </div>
+
+            <div class="attempt-meta">
+                <span>الحالة: ${attemptStatusLabel(attempt.status)}</span>
+                <span>تاريخ التسليم: ${formatAttemptDate(attempt.submittedAt)}</span>
+            </div>
+
+        </div>
+    `;
+
+    answers.forEach((answer, index) => {
+
+        const question = answer.question;
+
+        if(!question){
+
+            html += `
+                <div class="attempt-answer">
+                    <p>السؤال رقم ${index + 1}: تعذر تحميل بيانات السؤال.</p>
+                </div>
+            `;
+
+            return;
+
+        }
+
+        html += `
+            <div class="attempt-answer">
+
+                <h3>
+                    السؤال ${index + 1}
+                    (${question.type === "essay" ? "مقالي" : "اختيار من متعدد"})
+                </h3>
+
+                <p>${escapeHTML(question.questionText || "")}</p>
+        `;
+
+        if(question.type === "multiple_choice"){
+
+            let selected = "لم يختر إجابة";
+
+            if(answer.selectedOption !== undefined && answer.selectedOption !== null){
+
+                const option = question.options?.[answer.selectedOption];
+
+                selected = option !== undefined
+                    ? option
+                    : answer.selectedOption;
+
+            }
+
+            html += `
+                <p>
+                    <strong>إجابة الطالب:</strong>
+                    ${escapeHTML(String(selected))}
+                </p>
+
+                <p>
+                    <strong>الدرجة:</strong>
+                    ${answer.marksAwarded ?? 0} / ${question.marks || 0}
+                </p>
+            `;
+
+        }else{
+
+            html += `
+                <p>
+                    <strong>إجابة الطالب:</strong>
+                    <br>
+                    ${escapeHTML(answer.textAnswer || "لم يكتب إجابة")}
+                </p>
+
+                <p>
+                    <strong>الإجابة النموذجية:</strong>
+                    <br>
+                    ${escapeHTML(question.modelAnswer || "لم يتم تحديد إجابة نموذجية")}
+                </p>
+
+                <p>
+                    <strong>الدرجة الكلية للسؤال:</strong>
+                    ${question.marks || 0}
+                </p>
+            `;
+
+            if(answer.isGraded){
+
+                html += `
+                    <p>
+                        <strong>درجة الطالب:</strong>
+                        ${answer.marksAwarded || 0} / ${question.marks || 0}
+                    </p>
+                `;
+
+            }else{
+
+                html += `
+                    <label>درجة الطالب</label>
+
+                    <input
+                        type="number"
+                        class="essay-grade-input"
+                        data-answer-id="${answer._id}"
+                        data-max-marks="${question.marks || 0}"
+                        min="0"
+                        max="${question.marks || 0}"
+                        step="0.5"
+                        value="${answer.marksAwarded || 0}"
+                    >
+                `;
+
+            }
+
+        }
+
+        html += `</div>`;
+
+    });
+
+    const ungradedEssays = answers.filter(answer =>
+        answer.question &&
+        answer.question.type === "essay" &&
+        !answer.isGraded
+    );
+
+    if(ungradedEssays.length > 0){
+
+        html += `
+            <button
+                class="btn primary"
+                onclick="submitAttemptGrades()">
+                اعتماد التصحيح وإعلان النتيجة
+            </button>
+        `;
+
+    }else if(attempt.status === "graded"){
+
+        html += `
+            <div class="message success">
+                تم تصحيح الامتحان وإعلان النتيجة.
+            </div>
+        `;
+
+    }
+
+    container.innerHTML = html;
+
+}
+    // ==================== اعتماد تصحيح الامتحان ====================
+
+async function submitAttemptGrades(){
+
+    if(!activeAttempt) return;
+
+    const attemptId = activeAttempt._id;
+
+    const inputs = document.querySelectorAll(".essay-grade-input");
+
+    const answers = [];
+
+    for(const input of inputs){
+
+        const grade = Number(input.value);
+        const maxMarks = Number(input.dataset.maxMarks);
+
+        if(
+            input.value.trim() === "" ||
+            !Number.isFinite(grade) ||
+            grade < 0 ||
+            grade > maxMarks
+        ){
+            showMessage(
+                "attemptsMessage",
+                "تأكد من إدخال درجة صحيحة لكل سؤال مقالي.",
+                "error"
+            );
+
+            input.focus();
+            return;
+        }
+
+        answers.push({
+            answerId: input.dataset.answerId,
+            marksAwarded: grade
+        });
+
+    }
+
+    if(answers.length === 0){
+        showMessage(
+            "attemptsMessage",
+            "لا توجد إجابات مقالية تحتاج إلى تصحيح.",
+            "error"
+        );
+        return;
+    }
+
+    const button = document.querySelector(
+        "#attemptDetailsPanel button"
+    );
+
+    if(button){
+        button.disabled = true;
+        button.textContent = "جاري اعتماد التصحيح...";
+    }
+
+    try{
+
+        await apiRequest(
+            `/api/exam-attempts/${encodeURIComponent(attemptId)}/grade`,
+            {
+                method:"PATCH",
+                body:JSON.stringify({answers})
+            }
+        );
+
+        showMessage(
+            "attemptsMessage",
+            "تم تصحيح الامتحان وإعلان النتيجة بنجاح.",
+            "success"
+        );
+
+        await loadAttempts();
+
+        await openAttempt(attemptId);
+
+    }catch(error){
+
+        showMessage(
+            "attemptsMessage",
+            error.message,
+            "error"
+        );
+
+        if(button){
+            button.disabled = false;
+            button.textContent = "اعتماد التصحيح وإعلان النتيجة";
+        }
+
+    }
+
+}
 </script>
 
 </body>
