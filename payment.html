@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--bg:#090909;--gold:#d6b45b;--gold2:#f1d88d;--text:#f7f4ec;--muted:#aaa69a;--line:rgba(214,180,91,.22)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -73,12 +75,19 @@ footer{text-align:center;color:#777;font-size:11px;padding:20px}
 @media(max-width:550px){main{margin:30px auto}.card{padding:20px 16px}.methods{grid-template-columns:1fr}.course-image{width:85px;height:75px}.course-info h2{font-size:14px}h1{font-size:25px}.transfer-number{font-size:21px}}
 </style>
 </head>
+
 <body>
 <div class="top-line"></div>
-<header><div class="header-inner">
-<a class="brand" href="index.html"><strong>OSEN</strong><small>ENGLISH ACADEMY</small></a>
+
+<header>
+<div class="header-inner">
+<a class="brand" href="index.html">
+<strong>OSEN</strong>
+<small>ENGLISH ACADEMY</small>
+</a>
 <a class="back" href="courses.html">العودة للكورسات ←</a>
-</div></header>
+</div>
+</header>
 
 <main>
 <div class="page-heading">
@@ -88,6 +97,7 @@ footer{text-align:center;color:#777;font-size:11px;padding:20px}
 </div>
 
 <div id="paymentContent">
+
 <section class="card">
 <h2 class="section-title">تفاصيل الكورس</h2>
 <div class="course-box">
@@ -102,12 +112,41 @@ footer{text-align:center;color:#777;font-size:11px;padding:20px}
 
 <section class="card">
 <h2 class="section-title">اختر طريقة الدفع</h2>
+
 <div class="methods">
-<div class="method"><input type="radio" name="paymentMethod" id="vodafone" value="vodafone_cash"><label for="vodafone"><span class="method-icon">VF</span><span class="method-name">فودافون كاش<span class="method-hint">Vodafone Cash</span></span></label></div>
-<div class="method"><input type="radio" name="paymentMethod" id="etisalat" value="etisalat_cash"><label for="etisalat"><span class="method-icon">ET</span><span class="method-name">اتصالات كاش<span class="method-hint">Etisalat Cash</span></span></label></div>
-<div class="method"><input type="radio" name="paymentMethod" id="orange" value="orange_cash"><label for="orange"><span class="method-icon">OR</span><span class="method-name">أورانج كاش<span class="method-hint">Orange Cash</span></span></label></div>
-<div class="method"><input type="radio" name="paymentMethod" id="instapay" value="instapay"><label for="instapay"><span class="method-icon">IP</span><span class="method-name">إنستاباي<span class="method-hint">InstaPay</span></span></label></div>
+<div class="method">
+<input type="radio" name="paymentMethod" id="vodafone" value="vodafone_cash">
+<label for="vodafone">
+<span class="method-icon">VF</span>
+<span class="method-name">فودافون كاش<span class="method-hint">Vodafone Cash</span></span>
+</label>
 </div>
+
+<div class="method">
+<input type="radio" name="paymentMethod" id="etisalat" value="etisalat_cash">
+<label for="etisalat">
+<span class="method-icon">ET</span>
+<span class="method-name">اتصالات كاش<span class="method-hint">Etisalat Cash</span></span>
+</label>
+</div>
+
+<div class="method">
+<input type="radio" name="paymentMethod" id="orange" value="orange_cash">
+<label for="orange">
+<span class="method-icon">OR</span>
+<span class="method-name">أورانج كاش<span class="method-hint">Orange Cash</span></span>
+</label>
+</div>
+
+<div class="method">
+<input type="radio" name="paymentMethod" id="instapay" value="instapay">
+<label for="instapay">
+<span class="method-icon">IP</span>
+<span class="method-name">إنستاباي<span class="method-hint">InstaPay</span></span>
+</label>
+</div>
+</div>
+
 <div class="transfer-box">
 <p>حوّل قيمة الكورس إلى الرقم التالي</p>
 <div class="transfer-number">01140728073</div>
@@ -118,14 +157,12 @@ footer{text-align:center;color:#777;font-size:11px;padding:20px}
 
 <section class="card">
 <h2 class="section-title">بيانات التحويل</h2>
+
 <div class="field">
 <label for="senderPhone">رقم الهاتف أو المحفظة المُرسل منها</label>
 <input id="senderPhone" type="tel" inputmode="numeric" placeholder="مثال: 01012345678" maxlength="20" autocomplete="tel" required>
 </div>
-<div class="field">
-<label for="transactionReference">رقم العملية / مرجع التحويل</label>
-<input id="transactionReference" type="text" placeholder="اكتب رقم العملية كما يظهر في الإيصال" maxlength="100" required>
-</div>
+
 <div class="field">
 <label>صورة إيصال الدفع</label>
 <label class="upload-area" for="receiptFile">
@@ -133,15 +170,25 @@ footer{text-align:center;color:#777;font-size:11px;padding:20px}
 <span>JPG أو PNG أو WEBP — الحد الأقصى 5MB</span>
 <input id="receiptFile" type="file" accept="image/jpeg,image/png,image/webp">
 </label>
+
 <div class="preview" id="preview">
 <img id="previewImage" alt="معاينة الإيصال">
 <div class="file-name" id="fileName"></div>
 </div>
-<div class="progress" id="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="progress" id="progress">
+<div class="progress-bar" id="progressBar"></div>
 </div>
+</div>
+
 <button class="submit" id="submitButton" type="button">إرسال طلب الاشتراك</button>
 <div class="notice" id="notice" aria-live="polite"></div>
-<p class="warning">• بعد إرسال الطلب، ستقوم الإدارة بمراجعة بيانات التحويل.<br>• لن يتم فتح الكورس إلا بعد موافقة الإدارة.<br>• لا ترسل طلبًا قبل إتمام التحويل فعليًا.</p>
+
+<p class="warning">
+• بعد إرسال الطلب، ستقوم الإدارة بمراجعة بيانات التحويل.<br>
+• لن يتم فتح الكورس إلا بعد موافقة الإدارة.<br>
+• لا ترسل طلبًا قبل إتمام التحويل فعليًا.
+</p>
 </section>
 </div>
 
@@ -188,10 +235,13 @@ async function apiRequest(endpoint, options = {}) {
             Authorization: `Bearer ${token}`
         }
     });
+
     const data = await response.json().catch(() => ({}));
+
     if (!response.ok) {
         throw new Error(data.message || data.error || "حدث خطأ أثناء الاتصال بالسيرفر");
     }
+
     return data;
 }
 
@@ -200,7 +250,10 @@ async function loadCourse() {
 
     const response = await fetch(`${API_BASE_URL}/api/courses/${encodeURIComponent(courseId)}`);
     const course = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(course.message || "تعذر تحميل بيانات الكورس.");
+
+    if (!response.ok) {
+        throw new Error(course.message || "تعذر تحميل بيانات الكورس.");
+    }
 
     currentCourse = course;
     courseTitle.textContent = course.title || "الكورس";
@@ -208,6 +261,7 @@ async function loadCourse() {
 
     const price = Number(course.price || 0);
     const isFree = course.isFree === true || price === 0;
+
     coursePrice.textContent = isFree ? "مجاني" : `${price.toLocaleString("en-US")} جنيه`;
 
     if (course.thumbnail) {
@@ -216,7 +270,10 @@ async function loadCourse() {
         courseImage.style.display = "none";
     }
 
-    if (isFree) throw new Error("هذا الكورس مجاني ولا يحتاج إلى صفحة دفع.");
+    if (isFree) {
+        throw new Error("هذا الكورس مجاني ولا يحتاج إلى صفحة دفع.");
+    }
+
     await checkEnrollment();
 }
 
@@ -226,24 +283,31 @@ async function checkEnrollment() {
 
     const existing = enrollments.find(item => {
         const enrolledCourse = item.course;
-        const enrolledId = enrolledCourse && enrolledCourse._id ? enrolledCourse._id : enrolledCourse;
+        const enrolledId = enrolledCourse && enrolledCourse._id
+            ? enrolledCourse._id
+            : enrolledCourse;
+
         return String(enrolledId) === String(courseId);
     });
 
     if (existing && existing.status === "approved") {
         throw new Error("أنت مشترك بالفعل في هذا الكورس.");
     }
+
     if (existing && existing.status === "pending") {
         throw new Error("طلب اشتراكك قيد المراجعة بالفعل.");
     }
 }
 
 async function getPaymentSignature() {
-    return await apiRequest("/api/upload/payment-signature", { method: "POST" });
+    return await apiRequest("/api/upload/payment-signature", {
+        method: "POST"
+    });
 }
 
 async function uploadReceipt(file) {
     const signatureData = await getPaymentSignature();
+
     const formData = new FormData();
     formData.append("file", file);
     formData.append("api_key", signatureData.apiKey);
@@ -254,31 +318,40 @@ async function uploadReceipt(file) {
 
     const uploadResponse = await fetch(
         `https://api.cloudinary.com/v1_1/${signatureData.cloudName}/image/upload`,
-        { method: "POST", body: formData }
+        {
+            method: "POST",
+            body: formData
+        }
     );
+
     const uploadData = await uploadResponse.json().catch(() => ({}));
 
     if (!uploadResponse.ok || !uploadData.secure_url) {
         throw new Error(uploadData.error?.message || "فشل رفع صورة الإيصال.");
     }
+
     return uploadData.secure_url;
 }
 
 receiptFile.addEventListener("change", function() {
     uploadedReceiptUrl = "";
+
     const file = this.files[0];
+
     if (!file) {
         preview.style.display = "none";
         return;
     }
 
     const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
     if (!allowedTypes.includes(file.type)) {
         this.value = "";
         preview.style.display = "none";
         showNotice("اختر صورة JPG أو PNG أو WEBP فقط.", true);
         return;
     }
+
     if (file.size > CLOUDINARY_UPLOAD_LIMIT) {
         this.value = "";
         preview.style.display = "none";
@@ -303,24 +376,44 @@ document.getElementById("copyNumber").addEventListener("click", async function()
 
 submitButton.addEventListener("click", async function() {
     showNotice("");
+
     const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked');
     const senderPhone = document.getElementById("senderPhone").value.trim();
-    const transactionReference = document.getElementById("transactionReference").value.trim();
     const file = receiptFile.files[0];
 
-    if (!currentCourse) return showNotice("بيانات الكورس لم تكتمل بعد.", true);
-    if (!selectedMethod) return showNotice("اختر طريقة الدفع أولًا.", true);
-    if (!senderPhone) return showNotice("اكتب رقم الهاتف أو المحفظة التي أرسلت منها.", true);
-    if (!/^01[0125][0-9]{8}$/.test(senderPhone)) return showNotice("اكتب رقم هاتف مصري صحيحًا مكوّنًا من 11 رقمًا.", true);
-    if (!transactionReference) return showNotice("اكتب رقم العملية.", true);
-    if (!file) return showNotice("ارفع صورة إيصال الدفع.", true);
-    if (file.size > CLOUDINARY_UPLOAD_LIMIT) return showNotice("حجم الصورة يجب ألا يتجاوز 5MB.", true);
+    if (!currentCourse) {
+        return showNotice("بيانات الكورس لم تكتمل بعد.", true);
+    }
+
+    if (!selectedMethod) {
+        return showNotice("اختر طريقة الدفع أولًا.", true);
+    }
+
+    if (!senderPhone) {
+        return showNotice("اكتب رقم الهاتف أو المحفظة التي أرسلت منها.", true);
+    }
+
+    if (!/^01[0125][0-9]{8}$/.test(senderPhone)) {
+        return showNotice("اكتب رقم هاتف مصري صحيحًا مكوّنًا من 11 رقمًا.", true);
+    }
+
+    if (!file) {
+        return showNotice("ارفع صورة إيصال الدفع.", true);
+    }
+
+    if (file.size > CLOUDINARY_UPLOAD_LIMIT) {
+        return showNotice("حجم الصورة يجب ألا يتجاوز 5MB.", true);
+    }
 
     const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
-    if (!allowedTypes.includes(file.type)) return showNotice("نوع الصورة غير مسموح به.", true);
+
+    if (!allowedTypes.includes(file.type)) {
+        return showNotice("نوع الصورة غير مسموح به.", true);
+    }
 
     this.disabled = true;
     this.textContent = "جارٍ تجهيز الطلب...";
+
     const progress = document.getElementById("progress");
     const progressBar = document.getElementById("progressBar");
 
@@ -331,28 +424,34 @@ submitButton.addEventListener("click", async function() {
 
         const receiptUrl = await uploadReceipt(file);
         uploadedReceiptUrl = receiptUrl;
+
         progressBar.style.width = "75%";
         showNotice("تم رفع الإيصال، جارٍ إرسال الطلب...");
 
         await apiRequest("/api/enrollments/payment-request", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json"
+            },
             body: JSON.stringify({
                 course: courseId,
                 paymentMethod: selectedMethod.value,
-                senderPhone,
-                transactionReference,
+                senderPhone: senderPhone,
                 paymentProof: uploadedReceiptUrl
             })
         });
 
         progressBar.style.width = "100%";
+
         document.getElementById("paymentContent").style.display = "none";
         document.getElementById("successBox").style.display = "block";
+
     } catch (error) {
         showNotice(error.message, true);
+
         this.disabled = false;
         this.textContent = "إرسال طلب الاشتراك";
+
         progress.style.display = "none";
         progressBar.style.width = "0%";
     }
@@ -363,6 +462,7 @@ async function initializePage() {
         window.location.replace("account.html");
         return;
     }
+
     try {
         await loadCourse();
     } catch (error) {
