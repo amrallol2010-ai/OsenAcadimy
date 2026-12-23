@@ -246,7 +246,7 @@ function updateProgress(){
 
 function notesKey(){
   const lesson = lessons[currentIndex];
-  return "osen-notes-" + courseId + "-" + (lesson?._id:"none");
+  return "osen-notes-" + courseId + "-" + (lesson ? lesson._id : "none");
 }
 function loadNotes(){
   document.getElementById("notesArea").value = currentIndex >= 0 ? localStorage.getItem(notesKey()) || "" : "";
