@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSEN | الاختبارات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--gold:#d6ad55;--gold2:#f0d58d;--bg:#090909;--panel:#151515;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:'Cairo',sans-serif}
+a{text-decoration:none;color:inherit}
+.topbar{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929;background:#101010}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#ddd;margin-top:-8px}
+.nav{display:flex;gap:25px;color:#ddd;font-size:14px}
+.nav a:hover{color:var(--gold)}
+.container{width:min(1100px,92%);margin:38px auto}
+.crumb{color:#999;font-size:13px;margin-bottom:20px}
+.crumb a{color:var(--gold)}
+.hero{padding:30px;border:1px solid #3a3020;border-radius:18px;background:radial-gradient(circle at 90% 10%,#332819 0,transparent 40%),linear-gradient(120deg,#17130d,#111);margin-bottom:28px}
+.tag{display:inline-block;color:var(--gold);font-size:12px;font-weight:800;border:1px solid #66512d;border-radius:30px;padding:5px 12px}
+.hero h1{font-size:30px;margin:12px 0 5px}
+.hero p{color:#aaa;font-size:14px;line-height:1.8;margin:0;max-width:650px}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px;color:#ccc;font-size:12px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 16px}
+.section-title h2{font-size:20px;margin:0}
+.section-title span{font-size:12px;color:#999}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid #292929;border-radius:15px;padding:22px;transition:.2s}
+.card:hover{border-color:#806638;transform:translateY(-3px)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.icon{width:48px;height:48px;border-radius:13px;background:#302617;color:var(--gold);display:grid;place-items:center;font-size:22px}
+.badge{font-size:10px;color:#d9bd7b;background:#332918;padding:5px 10px;border-radius:20px}
+.card h3{font-size:17px;margin:16px 0 6px}
+.card p{font-size:12px;color:#999;line-height:1.8;margin:0}
+.details{display:flex;gap:16px;flex-wrap:wrap;color:#aaa;font-size:11px;margin:16px 0}
+.card-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #2b2b2b;padding-top:14px;gap:10px}
+.card-foot strong{color:var(--gold);font-size:12px}
+.btn{background:linear-gradient(135deg,var(--gold2),var(--gold));border:0;border-radius:8px;padding:9px 16px;color:#17120a;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.note{margin-top:25px;padding:17px 20px;border:1px solid #333;border-radius:12px;color:#aaa;font-size:12px;line-height:1.8;background:#111}
+.notice{margin:20px 0;padding:16px 18px;border:1px solid #5b4826;border-radius:12px;color:#e5d2a4;background:#211b10;font-size:13px;line-height:1.9}
+.notice.error{border-color:#713b3b;background:#241313;color:#ffb6b6}
+.empty{grid-column:1/-1;text-align:center;padding:35px 20px;border:1px dashed #454545;border-radius:14px;color:#aaa;line-height:2;background:#111}
+.loading{grid-column:1/-1;text-align:center;padding:35px;color:#d9bd7b}
+.course-name{color:#aaa;font-size:11px;margin-top:9px}
+footer{text-align:center;padding:30px;color:#777;font-size:11px;border-top:1px solid #222;margin-top:45px}
+@media(max-width:650px){
+ .topbar{padding:0 4%;height:68px}.logo{font-size:23px}.nav{gap:12px;font-size:12px}
+ .nav a:not(:last-child){display:none}.container{margin:24px auto}.hero{padding:22px}
+ .hero h1{font-size:24px}.grid{grid-template-columns:1fr}.section-title h2{font-size:18px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="logo" href="index.html">OSEN<small>ENGLISH ACADEMY</small></a>
+<nav class="nav">
+<a href="index.html">الرئيسية</a>
+<a href="courses.html">الكورسات</a>
+<a href="account.html">حسابي</a>
+</nav>
+</header>
+
+<main class="container">
+<div class="crumb"><a href="index.html">الرئيسية</a>　›　<a href="courses.html">الكورسات</a>　›　الاختبارات</div>
+
+<section class="hero">
+<span class="tag">اختبر مستواك</span>
+<h1>الاختبارات والامتحانات</h1>
+<p>تدرّب على ما تعلمته، واختبر فهمك للقواعد والمفردات. اختر الاختبار المناسب وابدأ الحل، وستظهر نتيجتك بعد تسليم الإجابات.</p>
+<div class="stats">
+<span>✦ اختبارات منشورة من المدرس</span>
+<span>◷ بوقت محدد</span>
+<span>✓ حفظ النتيجة وسجل المحاولات</span>
+</div>
+</section>
+
+<div class="section-title">
+<h2>الاختبارات المتاحة</h2>
+<span id="examCount">جاري تحميل الاختبارات...</span>
+</div>
+
+<div id="pageNotice" class="notice" style="display:none" aria-live="polite"></div>
+<section class="grid" id="examsGrid">
+<div class="loading">جاري تحميل الاختبارات المنشورة...</div>
+</section>
+
+<div class="note">
+تظهر هنا الاختبارات المنشورة التابعة للكورسات المسجل فيها حسابك. يمكنك إعادة المحاولة أكثر من مرة، وسيتم حفظ كل محاولة بشكل مستقل.
+</div>
+</main>
+
+<footer>© 2026 OSEN English Academy — جميع الحقوق محفوظة</footer>
+
+<script>
+const API_BASE_URL = "https://osen-backend.vercel.app";
+const token = localStorage.getItem("osenToken") || localStorage.getItem("token");
+
+const examsGrid = document.getElementById("examsGrid");
+const pageNotice = document.getElementById("pageNotice");
+const examCount = document.getElementById("examCount");
+
+function showNotice(message, isError = false) {
+    pageNotice.textContent = message;
+    pageNotice.classList.toggle("error", isError);
+    pageNotice.style.display = "block";
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+function getCourseId(enrollment) {
+    const course = enrollment && enrollment.course;
+    if (course && typeof course === "object") return course._id || course.id || null;
+    return course || enrollment.courseId || null;
+}
+
+function getCourseTitle(enrollment) {
+    const course = enrollment && enrollment.course;
+    return course && typeof course === "object" ? (course.title || "الكورس") : "الكورس";
+}
+
+function formatDuration(minutes) {
+    const duration = Number(minutes);
+    return Number.isFinite(duration) && duration > 0 ? `${duration} دقيقة` : "بدون وقت محدد";
+}
+
+function renderExams(exams) {
+    examCount.textContent = `${exams.length} اختبار`;
+
+    if (!exams.length) {
+        examsGrid.innerHTML = `
+            <div class="empty">
+                لا توجد اختبارات منشورة متاحة حاليًا في الكورسات المسجل فيها حسابك.<br>
+                عندما ينشر المدرس اختبارًا جديدًا سيظهر هنا تلقائيًا.
+            </div>`;
+        return;
+    }
+
+    examsGrid.innerHTML = exams.map((item, index) => {
+        const exam = item.exam;
+        const title = escapeHTML(exam.title || "اختبار");
+        const description = escapeHTML(exam.description || "اختبار لقياس مدى فهمك لمحتوى الكورس.");
+        const courseTitle = escapeHTML(item.courseTitle || "الكورس");
+        const questionCount = Array.isArray(exam.questions)
+            ? exam.questions.length
+            : Number(exam.questionCount || 0);
+        const duration = formatDuration(exam.duration);
+        const marks = Number(exam.totalMarks || 0);
+
+        return `
+        <article class="card">
+            <div class="card-top">
+                <div class="icon">${index % 2 === 0 ? "✎" : "A+"}</div>
+                <span class="badge">اختبار منشور</span>
+            </div>
+            <h3>${title}</h3>
+            <p>${description}</p>
+            <div class="course-name">📚 ${courseTitle}</div>
+            <div class="details">
+                <span>◉ ${questionCount} سؤال</span>
+                <span>◷ ${escapeHTML(duration)}</span>
+                ${marks > 0 ? `<span>الدرجة: ${marks}</span>` : ""}
+            </div>
+            <div class="card-foot">
+                <strong>متاح للبدء</strong>
+                <button class="btn" type="button" onclick="startQuiz('${encodeURIComponent(String(exam._id))}')">
+                    ابدأ الاختبار ←
+                </button>
+            </div>
+        </article>`;
+    }).join("");
+}
+
+function startQuiz(encodedExamId) {
+    const examId = decodeURIComponent(encodedExamId || "");
+    if (!examId) {
+        showNotice("معرف الاختبار غير موجود. حدّث الصفحة وحاول مرة أخرى.", true);
+        return;
+    }
+
+    if (!token) {
+        showNotice("سجّل الدخول أولًا حتى تتمكن من حل الاختبار وحفظ نتيجتك.");
+        setTimeout(() => {
+            window.location.href = "account.html";
+        }, 1200);
+        return;
+    }
+
+    window.location.href = `quiz.html?examId=${encodeURIComponent(examId)}`;
+}
+
+async function loadExams() {
+    if (!token) {
+        examsGrid.innerHTML = `
+            <div class="empty">
+                يجب تسجيل الدخول أولًا لعرض اختبارات الكورسات المسجل فيها حسابك.<br>
+                <a href="account.html" style="color:var(--gold);font-weight:800">تسجيل الدخول ←</a>
+            </div>`;
+        examCount.textContent = "تسجيل الدخول مطلوب";
+        return;
+    }
+
+    try {
+        const enrollmentResponse = await fetch(`${API_BASE_URL}/api/enrollments/my`, {
+            headers: { "Authorization": `Bearer ${token}` }
+        });
+
+        const enrollmentData = await enrollmentResponse.json().catch(() => ({}));
+        if (!enrollmentResponse.ok) {
+            throw new Error(enrollmentData.message || "تعذر تحميل الكورسات المسجل فيها حسابك.");
+        }
+
+        const enrollments = Array.isArray(enrollmentData)
+            ? enrollmentData
+            : (enrollmentData.enrollments || []);
+
+        const approvedEnrollments = enrollments.filter(item => item && item.status === "approved");
+        const courseMap = new Map();
+
+        approvedEnrollments.forEach(item => {
+            const courseId = getCourseId(item);
+            if (courseId) {
+                courseMap.set(String(courseId), getCourseTitle(item));
+            }
+        });
+
+        if (!courseMap.size) {
+            examsGrid.innerHTML = `
+                <div class="empty">
+                    لا يوجد لديك كورس باشتراك مفعل حاليًا.<br>
+                    اشترك في أحد الكورسات أولًا، وستظهر اختباراته المنشورة هنا.
+                    <br><a href="courses.html" style="color:var(--gold);font-weight:800">استكشف الكورسات ←</a>
+                </div>`;
+            examCount.textContent = "لا توجد كورسات مفعلة";
+            return;
+        }
+
+        const examRequests = Array.from(courseMap.entries()).map(async ([courseId, courseTitle]) => {
+            const response = await fetch(
+                `${API_BASE_URL}/api/exams/course/${encodeURIComponent(courseId)}`
+            );
+            const data = await response.json().catch(() => []);
+            if (!response.ok) {
+                throw new Error(data.message || `تعذر تحميل اختبارات ${courseTitle}`);
+            }
+
+            const exams = Array.isArray(data) ? data : (data.exams || []);
+            return exams.map(exam => ({ exam, courseTitle }));
+        });
+
+        const results = await Promise.all(examRequests);
+        const allExams = results.flat();
+
+        // إزالة أي اختبار مكرر إذا كان الكورس مكررًا في بيانات الاشتراك.
+        const uniqueExams = Array.from(
+            new Map(allExams.map(item => [String(item.exam._id), item])).values()
+        );
+
+        renderExams(uniqueExams);
+
+    } catch (error) {
+        examsGrid.innerHTML = `
+            <div class="empty">
+                تعذر تحميل الاختبارات.<br>
+                ${escapeHTML(error.message)}<br>
+                <button class="btn" style="margin-top:14px" onclick="loadExams()">إعادة المحاولة</button>
+            </div>`;
+        examCount.textContent = "حدث خطأ";
+        showNotice("تأكد من اتصال الإنترنت وأن خدمة المنصة تعمل بشكل طبيعي.", true);
+    }
+}
+
+loadExams();
+</script>
+</body>
+</html>
