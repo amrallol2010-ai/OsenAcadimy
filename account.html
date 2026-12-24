@@ -9,11 +9,37 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#090909;--gold:#d6b45b;--gold2:#f1d88d;--text:#f7f4ec;--muted:#aaa69a;--line:rgba(214,180,91,.22)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:radial-gradient(circle at 15% 20%,rgba(140,105,35,.14),transparent 30%),#090909;color:var(--text);font-family:Cairo,sans-serif;display:flex;flex-direction:column}
-a{text-decoration:none;color:inherit}.top-line{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-header{height:78px;border-bottom:1px solid var(--line);background:#090909}
+:root{
+ --bg:#090909;
+ --gold:#d6b45b;
+ --gold2:#f1d88d;
+ --text:#f7f4ec;
+ --muted:#aaa69a;
+ --line:rgba(214,180,91,.22)
+}
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0
+}
+body{
+ min-height:100vh;
+ background:radial-gradient(circle at 15% 20%,rgba(140,105,35,.14),transparent 30%),#090909;
+ color:var(--text);
+ font-family:Cairo,sans-serif;
+ display:flex;
+ flex-direction:column
+}
+a{
+ text-decoration:none;
+ color:inherit
+}
+ .top-line{
+  height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)
+ }
+header
+ {height:78px;border-bottom:1px solid var(--line);background:#090909}
 .header-inner{width:min(1120px,calc(100% - 36px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;flex-direction:column;line-height:1}.brand strong{font:800 30px "Playfair Display",serif;letter-spacing:3px;color:var(--gold)}
 .brand small{font-size:9px;letter-spacing:3px;color:#eee;margin-top:6px;direction:ltr}.back{font-size:13px;color:var(--gold2)}
