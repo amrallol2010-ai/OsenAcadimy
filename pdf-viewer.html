@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عرض ملف PDF | OSEN English Academy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--gold:#d6b45b;--gold2:#f1d88d;--bg:#090909;--panel:#141414;--line:#30291d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:'Cairo',sans-serif}
+header{height:76px;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#101010;border-bottom:1px solid var(--line)}
+.logo{font-weight:900;color:var(--gold);font-size:23px;letter-spacing:1px}
+.logo small{display:block;color:#ddd;font-size:9px;letter-spacing:2px;margin-top:-5px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{display:inline-block;padding:9px 14px;border:1px solid #55462b;border-radius:8px;color:var(--gold2);background:#1b1812;text-decoration:none;font-size:12px;font-weight:700}
+main{width:min(1200px,94%);margin:24px auto}
+h1{font-size:19px;margin:0 0 15px;color:var(--gold2)}
+.viewer{height:calc(100vh - 190px);min-height:480px;background:#1b1b1b;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.note{color:#999;font-size:11px;line-height:1.8;margin-top:12px}
+.error{padding:30px;text-align:center;color:#ffbaba}
+@media(max-width:600px){header{height:auto;align-items:flex-start;flex-direction:column}.viewer{height:calc(100vh - 220px);min-height:420px}h1{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html" style="text-decoration:none">OSEN<small>ENGLISH ACADEMY</small></a>
+<div class="actions">
+<a class="btn" id="backButton" href="index.html">العودة للكورس</a>
+<a class="btn" id="downloadButton" href="#" target="_blank" rel="noopener">تحميل الملف</a>
+</div>
+</header>
+<main>
+<h1 id="fileTitle">ملف PDF</h1>
+<div class="viewer" id="viewerBox">
+<iframe id="pdfFrame" title="عارض ملفات PDF" allow="fullscreen"></iframe>
+</div>
+<p class="note">يتم عرض الملف داخل صفحة OSEN التعليمية. إذا لم يظهر بسبب إعدادات المتصفح، استخدم زر «تحميل الملف» بالأعلى.</p>
+</main>
+<script>
+(function(){
+    const params = new URLSearchParams(window.location.search);
+    const rawUrl = params.get("url") || "";
+    const title = params.get("title") || "ملف PDF";
+    const courseId = params.get("courseId") || "";
+    const frame = document.getElementById("pdfFrame");
+    const download = document.getElementById("downloadButton");
+
+    let parsed;
+    try {
+        parsed = new URL(rawUrl);
+        if (parsed.protocol !== "https:" || parsed.hostname !== "res.cloudinary.com") {
+            throw new Error("Invalid URL");
+        }
+    } catch (error) {
+        document.getElementById("viewerBox").innerHTML =
+            '<div class="error">رابط ملف PDF غير صالح. ارجع إلى صفحة الكورس وحاول مرة أخرى.</div>';
+        download.style.display = "none";
+        return;
+    }
+
+    document.title = title + " | OSEN English Academy";
+    document.getElementById("fileTitle").textContent = title;
+
+    // رابط image/upload لملف PDF يعرض الملف الأصلي داخل iframe مباشرة.
+    frame.src = parsed.href;
+    download.href = parsed.href;
+    download.target = "_blank";
+
+    if (courseId) {
+        document.getElementById("backButton").href =
+            "course-content.html?id=" + encodeURIComponent(courseId);
+    }
+})();
+</script>
+</body>
+</html>
