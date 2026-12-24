@@ -742,19 +742,23 @@ function startTimer() {
     if (demoMode) {
         remaining = examDuration * 60;
     } else {
-        // حساب نهاية الاختبار من وقت بدء المحاولة والمدة المحددة بالدقائق.
-        // لا نعتمد على expiresAt القديم لأنه قد يحتوي على تاريخ غير صحيح.
         const deadline = Number(attemptEndsAt);
 
         if (!Number.isFinite(deadline) || deadline <= 0) {
             console.error("Invalid exam deadline", {
                 startedAt: currentAttempt?.startedAt,
+                expiresAt,
                 examDuration
             });
+
+            document.getElementById("timer").textContent = "--:--";
             return;
         }
 
-        remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        remaining = Math.max(
+            0,
+            Math.ceil((deadline - Date.now()) / 1000)
+        );
     }
 
     showTime();
@@ -801,13 +805,43 @@ async function startOrResumeAttempt(restart = false) {
     currentAttempt = data.attempt;
     expiresAt = data.attempt.expiresAt;
 
+    // قراءة مدة المحاولة المحفوظة من السيرفر.
+    const savedDuration = Number(data.attempt.duration);
+
+    if (
+        Number.isFinite(savedDuration) &&
+        savedDuration > 0
+    ) {
+        examDuration = savedDuration;
+    }
+
+    // تحديث المدة الظاهرة للطالب.
+    document.getElementById("durationInfo").textContent =
+        `◷ ${examDuration} دقيقة`;
+
+    // الاعتماد على موعد انتهاء المحاولة المحفوظ في قاعدة البيانات.
+    const storedExpiry = new Date(data.attempt.expiresAt).getTime();
+
     const startedAtTime = new Date(data.attempt.startedAt).getTime();
-    if (Number.isFinite(startedAtTime) && startedAtTime > 0) {
-        attemptEndsAt = startedAtTime + examDuration * 60 * 1000;
+
+    if (
+        Number.isFinite(storedExpiry) &&
+        storedExpiry > 0
+    ) {
+        attemptEndsAt = storedExpiry;
+
+    } else if (
+        Number.isFinite(startedAtTime) &&
+        startedAtTime > 0 &&
+        Number.isFinite(examDuration) &&
+        examDuration > 0
+    ) {
+        // احتياط للمحاولات التي لا تحتوي على expiresAt صالح.
+        attemptEndsAt =
+            startedAtTime + examDuration * 60 * 1000;
+
     } else {
-        // احتياط للمحاولات القديمة التي لا تحتوي على startedAt صالح.
-        const storedExpiry = new Date(data.attempt.expiresAt).getTime();
-        attemptEndsAt = Number.isFinite(storedExpiry) ? storedExpiry : null;
+        attemptEndsAt = null;
     }
 
     return data;
@@ -1262,7 +1296,7 @@ async function resetQuiz() {
         alert("تعذر بدء محاولة جديدة: " + error.message);
 
         // إعادة تشغيل المؤقت إذا فشلت عملية إنشاء المحاولة الجديدة.
-        if (!finished && expiresAt) {
+        if (!finished && attemptEndsAt) {
             startTimer();
         }
     }
