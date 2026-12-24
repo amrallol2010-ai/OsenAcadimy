@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>ملفي الشخصي | OSEN English Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d6b45b;--gold2:#f1d88d;--bg:#090909;--panel:#11110f;--panel2:#171612;--muted:#aaa69a;--line:rgba(214,180,91,.18);--text:#f7f4ec;--max:1050px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 10%,rgba(132,98,30,.12),transparent 35%),var(--bg);color:var(--text);font-family:'Cairo',sans-serif;line-height:1.7}a{color:inherit;text-decoration:none}button,input,select{font-family:inherit}
+.topbar{min-height:80px;padding:10px max(24px,calc((100% - var(--max))/2));display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);background:rgba(9,9,9,.92);backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+.logo{display:flex;flex-direction:column;font:800 31px/1 'Playfair Display',serif;letter-spacing:3px;color:var(--gold)}.logo small{font:600 9px/1 'Cairo',sans-serif;letter-spacing:3px;color:#ddd8ca;margin-top:7px;direction:ltr}
+.back-link{color:var(--gold2);font-size:12px;font-weight:700;padding:9px 15px;border:1px solid var(--line);border-radius:7px;transition:.2s}.back-link:hover{background:rgba(214,180,91,.1);border-color:var(--gold)}
+.container{width:min(var(--max),calc(100% - 36px));margin:45px auto 60px}.page-heading{margin-bottom:27px}.page-heading h1{font-size:27px;font-weight:900;margin:0 0 5px}.page-heading p{color:var(--muted);font-size:13px;margin:0}
+.profile-layout{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}.side-card,.form-card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px}.side-card{padding:27px 20px;text-align:center}
+.avatar{width:88px;height:88px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),#9b742d);color:#17130a;font-size:35px;font-weight:900;box-shadow:0 8px 25px rgba(214,180,91,.14)}.side-card h2{font-size:17px;margin:0 0 4px;overflow-wrap:anywhere}.side-card p{color:var(--muted);font-size:11px;margin:0;overflow-wrap:anywhere}
+.side-divider{height:1px;background:rgba(214,180,91,.13);margin:22px 0}.account-info{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right;margin:12px 0;font-size:11px}.account-info span{color:var(--muted)}.account-info strong{color:var(--gold2);font-weight:700}.side-note{margin-top:20px;padding:12px;border:1px dashed rgba(214,180,91,.2);border-radius:8px;color:var(--muted);font-size:10px;line-height:1.9;text-align:right}
+.form-card{padding:27px}.form-heading{margin-bottom:25px;padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,.07)}.form-heading h2{font-size:18px;margin:0 0 5px}.form-heading p{color:var(--muted);font-size:11px;margin:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px 15px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:8px;color:#e9e3d5}.field input,.field select{width:100%;height:48px;padding:0 14px;background:#0b0b0a;border:1px solid rgba(214,180,91,.2);border-radius:8px;color:var(--text);outline:none;font-size:12px;transition:.2s}.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,180,91,.07)}.field input:disabled{opacity:.65;cursor:not-allowed;background:#10100e}.field select{cursor:pointer}.field select option{background:#171612;color:white}.field small{display:block;color:#777469;font-size:9px;margin-top:6px}
+.form-actions{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}.save-btn{min-width:155px;height:46px;padding:0 23px;border:0;border-radius:8px;background:linear-gradient(135deg,var(--gold2),#b68b39);color:#17130a;font-size:12px;font-weight:900;cursor:pointer;transition:.2s}.save-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.save-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}.cancel-btn{height:46px;padding:0 20px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#ddd8ca;font-size:12px;font-weight:700}
+.message{display:none;margin-top:18px;padding:12px 14px;border-radius:8px;font-size:11px;line-height:1.8}.message.success{display:block;color:#a9e5b5;background:rgba(64,180,95,.09);border:1px solid rgba(64,180,95,.2)}.message.error{display:block;color:#ffaaa3;background:rgba(220,70,70,.08);border:1px solid rgba(220,70,70,.2)}.loading{text-align:center;padding:45px 15px;color:var(--gold2);font-size:13px}footer{text-align:center;color:#777469;font-size:10px;padding:22px 15px;border-top:1px solid rgba(214,180,91,.1)}
+@media(max-width:800px){.profile-layout{grid-template-columns:1fr}.side-card{display:grid;grid-template-columns:75px 1fr;text-align:right;align-items:center;column-gap:15px;padding:18px}.avatar{width:70px;height:70px;font-size:28px;grid-row:span 2;margin:0}.side-divider,.account-info,.side-note{display:none}}
+@media(max-width:550px){.topbar{min-height:70px;padding:10px 15px}.logo{font-size:25px}.container{width:calc(100% - 26px);margin:28px auto 40px}.page-heading h1{font-size:22px}.form-card{padding:19px 15px}.form-grid{grid-template-columns:1fr;gap:15px}.field.full{grid-column:auto}.form-actions{flex-direction:column;align-items:stretch}.save-btn,.cancel-btn{width:100%}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="logo" href="index.html">OSEN<small>ENGLISH ACADEMY</small></a><a class="back-link" href="dashboard.html">← العودة للوحة الطالب</a></header>
+<main class="container">
+<section class="page-heading"><h1>ملفي الشخصي</h1><p>راجع بيانات حسابك وحدّث معلوماتك الشخصية.</p></section>
+<section class="profile-layout">
+<aside class="side-card"><div class="avatar" id="avatar">ط</div><div><h2 id="sideName">جارٍ تحميل البيانات...</h2><p id="sideEmail">—</p></div><div class="side-divider"></div><div class="account-info"><span>نوع الحساب</span><strong>طالب</strong></div><div class="account-info"><span>الصف الدراسي</span><strong id="sideGrade">—</strong></div><div class="side-note">بياناتك الشخصية تساعدنا على تقديم المحتوى التعليمي المناسب لصفك الدراسي.</div></aside>
+<section class="form-card"><div id="loading" class="loading">جارٍ تحميل بيانات حسابك...</div>
+<form id="profileForm" hidden>
+<div class="form-heading"><h2>تعديل البيانات</h2><p>يمكنك تعديل بياناتك ثم الضغط على حفظ التغييرات.</p></div>
+<div class="form-grid">
+<div class="field"><label for="name">الاسم بالكامل</label><input type="text" id="name" name="name" placeholder="اكتب اسمك بالكامل" required minlength="2" maxlength="100"></div>
+<div class="field"><label for="phone">رقم الهاتف</label><input type="tel" id="phone" name="phone" placeholder="رقم الهاتف" required maxlength="20"></div>
+<div class="field full"><label for="email">البريد الإلكتروني</label><input type="email" id="email" name="email" disabled><small>لا يمكن تغيير البريد الإلكتروني من هذه الصفحة.</small></div>
+<div class="field full"><label for="grade">الصف الدراسي</label><select id="grade" name="grade" required><option value="">اختر الصف الدراسي</option><option value="الأول الثانوي">الأول الثانوي</option><option value="الثاني الثانوي">الثاني الثانوي</option><option value="الثالث الثانوي">الثالث الثانوي</option><option value="الثاني بكالوريا">الثاني بكالوريا</option></select></div>
+</div>
+<div class="form-actions"><button class="save-btn" id="saveBtn" type="submit">حفظ التغييرات</button><a class="cancel-btn" href="dashboard.html">إلغاء</a></div><div class="message" id="message" role="status"></div>
+</form></section></section></main>
+<footer>© 2026 OSEN English Academy — جميع الحقوق محفوظة</footer>
+<script>
+const API_BASE_URL = "https://osen-backend.vercel.app";
+const token = localStorage.getItem("osenToken");
+const form = document.getElementById("profileForm");
+const loading = document.getElementById("loading");
+const messageBox = document.getElementById("message");
+const saveBtn = document.getElementById("saveBtn");
+let currentUser = null;
+
+function showMessage(text, type){messageBox.textContent=text;messageBox.className="message "+type;}
+function getGrade(user){return user.grade || user.stage || user.level || "";}
+function updatePreview(user){
+    const name=user.name || "الطالب";
+    document.getElementById("sideName").textContent=name;
+    document.getElementById("sideEmail").textContent=user.email || "";
+    document.getElementById("sideGrade").textContent=getGrade(user) || "غير محدد";
+    document.getElementById("avatar").textContent=name.trim().charAt(0) || "ط";
+}
+function saveLocalUser(user){
+    try{
+        const old=JSON.parse(localStorage.getItem("osenUser") || "{}");
+        localStorage.setItem("osenUser",JSON.stringify({...old,...user}));
+    }catch(error){localStorage.setItem("osenUser",JSON.stringify(user));}
+}
+async function loadProfile(){
+    if(!token){window.location.replace("account.html");return;}
+    try{
+        const response=await fetch(`${API_BASE_URL}/api/auth/me`,{headers:{Authorization:`Bearer ${token}`}});
+        if(response.status===401){localStorage.removeItem("osenToken");localStorage.removeItem("osenUser");window.location.replace("account.html");return;}
+        const data=await response.json();
+        if(!response.ok)throw new Error(data.message || "تعذر تحميل بيانات الحساب.");
+        currentUser=data.user || data;
+        document.getElementById("name").value=currentUser.name || "";
+        document.getElementById("phone").value=currentUser.phone || "";
+        document.getElementById("email").value=currentUser.email || "";
+        document.getElementById("grade").value=getGrade(currentUser);
+        updatePreview(currentUser);
+        saveLocalUser(currentUser);
+        loading.hidden=true;form.hidden=false;
+    }catch(error){loading.textContent=error.message || "حدث خطأ أثناء تحميل بياناتك.";}
+}
+form.addEventListener("submit",async function(event){
+    event.preventDefault();
+    messageBox.className="message";
+    const payload={name:document.getElementById("name").value.trim(),phone:document.getElementById("phone").value.trim(),grade:document.getElementById("grade").value};
+    if(payload.name.length<2 || !payload.phone || !payload.grade){showMessage("من فضلك أكمل الاسم ورقم الهاتف والصف الدراسي.","error");return;}
+    saveBtn.disabled=true;saveBtn.textContent="جارٍ الحفظ...";
+    try{
+        const response=await fetch(`${API_BASE_URL}/api/auth/profile`,{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:`Bearer ${token}`},body:JSON.stringify(payload)});
+        const data=await response.json();
+        if(response.status===401){localStorage.removeItem("osenToken");localStorage.removeItem("osenUser");window.location.replace("account.html");return;}
+        if(!response.ok)throw new Error(data.message || "تعذر حفظ التغييرات.");
+        currentUser=data.user || {...currentUser,...payload};
+        updatePreview(currentUser);saveLocalUser(currentUser);
+        showMessage(data.message || "تم حفظ بياناتك بنجاح.","success");
+    }catch(error){showMessage(error.message || "حدث خطأ أثناء حفظ البيانات.","error");}
+    finally{saveBtn.disabled=false;saveBtn.textContent="حفظ التغييرات";}
+});
+loadProfile();
+</script>
+</body>
+</html>

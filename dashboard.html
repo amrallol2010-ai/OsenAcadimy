@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>OSEN | لوحة الطالب</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root{
+    --gold:#d6b45b;
+    --gold2:#f1d88d;
+    --bg:#090909;
+    --panel:#11110f;
+    --panel2:#171612;
+    --muted:#aaa69a;
+    --line:rgba(214,180,91,.18);
+    --text:#f7f4ec;
+    --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    min-height:100vh;
+    background:
+        radial-gradient(ellipse at 12% 10%,rgba(132,98,30,.10),transparent 34%),
+        var(--bg);
+    color:var(--text);
+    font-family:'Cairo',sans-serif;
+    line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.topbar{
+    min-height:82px;
+    padding:10px max(24px,calc((100% - var(--max))/2));
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    border-bottom:1px solid var(--line);
+    background:rgba(9,9,9,.92);
+    backdrop-filter:blur(14px);
+    position:sticky;
+    top:0;
+    z-index:50;
+}
+.logo{
+    display:flex;
+    flex-direction:column;
+    font:800 31px/1 'Playfair Display',serif;
+    letter-spacing:3px;
+    color:var(--gold);
+    flex-shrink:0;
+}
+.logo small{
+    display:block;
+    font:600 9px/1 'Cairo',sans-serif;
+    letter-spacing:3px;
+    color:#ddd8ca;
+    margin-top:7px;
+    direction:ltr;
+}
+.nav{display:flex;align-items:center;gap:25px;color:#ddd8ca;font-size:13px}
+.nav a{transition:color .2s}
+.nav a:hover{color:var(--gold2)}
+.logout-btn{
+    border:1px solid rgba(214,180,91,.45);
+    background:rgba(214,180,91,.09);
+    color:var(--gold2);
+    font-family:inherit;
+    font-size:12px;
+    font-weight:800;
+    padding:9px 16px;
+    border-radius:7px;
+    cursor:pointer;
+    transition:.2s;
+}
+.logout-btn:hover{background:var(--gold);color:#17130a}
+.container{width:min(var(--max),calc(100% - 48px));margin:38px auto 0}
+.welcome{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:27px;
+}
+.welcome h1{font-size:27px;line-height:1.4;margin:0 0 5px;font-weight:900}
+.welcome p{color:var(--muted);margin:0;font-size:13px}
+.welcome strong{color:var(--gold)}
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:linear-gradient(145deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:11px 16px;
+    min-width:220px;
+}
+.avatar{
+    width:45px;height:45px;flex-shrink:0;
+    border-radius:50%;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--gold2),#9b742d);
+    color:#17130a;font-size:18px;font-weight:900;
+    box-shadow:0 5px 18px rgba(214,180,91,.13);
+}
+.profile b{font-size:13px}
+.profile small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.profile-hint{color:var(--gold2)!important;font-size:9px!important;margin-top:5px!important}
+a.profile{cursor:pointer;transition:.2s}
+a.profile:hover{border-color:var(--gold);transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}
+.stat{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(145deg,#171612,#10100e);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:19px 18px;
+}
+.stat:after{
+    content:"";
+    position:absolute;
+    width:80px;height:80px;
+    border:1px solid rgba(214,180,91,.10);
+    border-radius:50%;
+    left:-38px;bottom:-48px;
+}
+.stat span{display:block;color:var(--muted);font-size:11px}
+.stat strong{display:block;color:var(--gold2);font:800 27px 'Playfair Display',serif;margin-top:5px}
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    margin:31px 0 15px;
+}
+.section-head h2{font-size:19px;margin:0;font-weight:800}
+.section-head a{color:var(--gold2);font-size:12px;font-weight:700;transition:.2s}
+.section-head a:hover{color:#fff}
+.courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.course{
+    display:flex;
+    gap:16px;
+    background:linear-gradient(145deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);
+    border-radius:13px;
+    padding:16px;
+    align-items:center;
+    min-width:0;
+    transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.course:hover{transform:translateY(-2px);border-color:rgba(214,180,91,.4);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.course-art{
+    width:108px;min-width:108px;height:94px;
+    border-radius:9px;
+    background:linear-gradient(135deg,#47391f,#17130b);
+    display:grid;place-items:center;
+    color:var(--gold2);
+    font:800 22px 'Playfair Display',serif;
+    overflow:hidden;
+    direction:ltr;
+}
+.course-art img{width:100%;height:100%;object-fit:cover;display:block}
+.course h3{font-size:14px;margin:0 0 5px;font-weight:800}
+.course p{font-size:11px;color:var(--muted);margin:0 0 12px}
+.bar{height:5px;background:#302e28;border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#b58a38,var(--gold2));border-radius:10px}
+.course small{display:block;color:#bdb7a8;font-size:10px;margin-top:7px;line-height:1.7}
+.bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.box{
+    background:linear-gradient(145deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);
+    border-radius:13px;
+    padding:20px;
+    min-width:0;
+}
+.box h3{font-size:16px;margin:0 0 15px;font-weight:800}
+.exam-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07);font-size:12px}
+.exam-row span{color:var(--muted)}
+.mark{color:var(--gold2);font-weight:800;direction:ltr}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick a{
+    background:rgba(214,180,91,.075);
+    border:1px solid rgba(214,180,91,.22);
+    border-radius:8px;
+    padding:13px 10px;
+    text-align:center;
+    color:var(--gold2);
+    font-size:12px;
+    font-weight:700;
+    transition:.2s;
+}
+.quick a:hover{background:rgba(214,180,91,.16);border-color:rgba(214,180,91,.5)}
+.notice{
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.9;
+    margin-top:22px;
+    padding:14px 16px;
+    background:rgba(255,255,255,.018);
+    border:1px dashed rgba(214,180,91,.2);
+    border-radius:9px;
+}
+.empty{
+    grid-column:1/-1;
+    text-align:center;
+    padding:25px 18px;
+    color:var(--muted);
+    background:#11110f;
+    border:1px dashed rgba(214,180,91,.22);
+    border-radius:11px;
+    font-size:12px;
+    line-height:1.9;
+}
+.empty a{color:var(--gold2)!important}
+.error{color:#ff9b9b}
+footer{
+    text-align:center;
+    color:#777469;
+    font-size:11px;
+    padding:24px 18px;
+    border-top:1px solid rgba(214,180,91,.1);
+    margin-top:38px;
+}
+@media(max-width:850px){
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .courses{grid-template-columns:1fr}
+    .bottom-grid{grid-template-columns:1fr}
+    .topbar{padding-inline:24px}
+}
+@media(max-width:560px){
+    .topbar{padding:10px 16px;min-height:70px;gap:10px}
+    .logo{font-size:26px}
+    .logo small{font-size:8px;letter-spacing:2.5px}
+    .nav{gap:12px;font-size:11px}
+    .nav a:not(:first-child){display:none}
+    .logout-btn{padding:8px 10px;font-size:10px;white-space:nowrap}
+    .container{width:calc(100% - 30px);margin:25px auto 0}
+    .welcome{align-items:flex-start}
+    .welcome h1{font-size:21px}
+    .welcome p{font-size:11px}
+    .profile{width:100%;min-width:0}
+    .stats{gap:9px}
+    .stat{padding:14px 12px;border-radius:10px}
+    .stat span{font-size:10px}
+    .stat strong{font-size:23px}
+    .section-head{margin-top:27px}
+    .section-head h2{font-size:17px}
+    .section-head a{font-size:10px}
+    .course{padding:12px;gap:12px}
+    .course-art{width:78px;min-width:78px;height:82px;font-size:18px}
+    .course h3{font-size:13px}
+    .course p{font-size:10px}
+    .course small{font-size:9px}
+    .box{padding:16px}
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html">OSEN<small>ENGLISH ACADEMY</small></a>
+  <nav class="nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="courses.html">الكورسات</a>
+    <a href="exams.html">دعم العملاء</a>
+    <button class="logout-btn" id="logoutBtn" type="button">تسجيل الخروج</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="welcome">
+    <div><h1>أهلاً بيك في OSEN 👋</h1><p>تابع رحلتك التعليمية وكمّل من حيث توقفت.</p></div>
+    <a class="profile" href="profile.html" aria-label="عرض وتعديل الملف الشخصي">
+      <div class="avatar" id="avatar">ط</div>
+      <div><b id="studentName">جارٍ تحميل بياناتك...</b><small id="studentGrade">المرحلة الدراسية · الصف الدراسي</small><small class="profile-hint">عرض وتعديل الملف الشخصي ←</small></div>
+    </a>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span>الكورسات المشترك بها</span><strong id="coursesCount">—</strong></div>
+    <div class="stat"><span>المحاضرات المكتملة</span><strong id="lessonsCount">—</strong></div>
+    <div class="stat"><span>الاختبارات المنجزة</span><strong id="examsCount">—</strong></div>
+    <div class="stat"><span>متوسط الدرجات</span><strong id="averageScore">—</strong></div>
+  </section>
+
+  <div class="section-head"><h2>كورساتي</h2><a href="courses.html">استكشف كل الكورسات ←</a></div>
+  <section class="courses" id="coursesList"><div class="empty">جارٍ تحميل كورساتك...</div></section>
+
+  <div class="section-head"><h2>الاختبارات والنتائج</h2><a href="exams.html">كل الاختبارات ←</a></div>
+  <section class="bottom-grid">
+    <div class="box"><h3>آخر نتائجك</h3><div class="empty">سيتم عرض نتائجك هنا عند ربط سجل الاختبارات.</div></div>
+    <div class="box">
+      <h3>روابط سريعة</h3>
+      <div class="quick">
+        <a href="courses.html">📚 الكورسات</a>
+        <a href="profile.html">👤 ملفي الشخصي</a>
+        <a href="index.html">⌂ الرئيسية</a>
+      </div>
+    </div>
+  </section>
+  <div class="notice" id="dashboardNotice">يتم تحميل بيانات حسابك واشتراكاتك من قاعدة البيانات.</div>
+</main>
+
+<footer>© 2026 OSEN English Academy — جميع الحقوق محفوظة</footer>
+
+<script>
+const API_BASE_URL = "https://osen-backend.vercel.app";
+const token = localStorage.getItem("osenToken");
+
+document.getElementById("logoutBtn").addEventListener("click", function () {
+    localStorage.removeItem("osenToken");
+    localStorage.removeItem("osenUser");
+    window.location.replace("account.html");
+});
+
+function showError(message) {
+    document.getElementById("dashboardNotice").textContent = message;
+    document.getElementById("dashboardNotice").classList.add("error");
+}
+
+function getGrade(user) {
+    return user.grade || user.stage || user.level || "لم يتم تحديد الصف الدراسي";
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+}
+
+function renderCourses(enrollments) {
+    const list = document.getElementById("coursesList");
+    const approved = enrollments.filter(item => item.status === "approved");
+    document.getElementById("coursesCount").textContent = approved.length;
+
+    if (!enrollments.length) {
+        list.innerHTML = '<div class="empty">لسه مشتركش في أي كورس. تقدر تستكشف الكورسات المتاحة من <a href="courses.html" style="color:var(--gold)">هنا</a>.</div>';
+        return;
+    }
+
+    list.innerHTML = enrollments.map(item => {
+        const course = item.course && typeof item.course === "object" ? item.course : {};
+        const title = course.title || "كورس";
+        const grade = course.grade ? " · " + course.grade : "";
+        const status = item.status === "approved" ? "اشتراكك مفعل" : item.status === "rejected" ? "تم رفض الطلب" : "طلب الاشتراك قيد المراجعة";
+        const image = course.thumbnail
+            ? `<img src="${escapeHTML(course.thumbnail)}" alt="">`
+            : escapeHTML(title.slice(0, 4).toUpperCase());
+
+        return `<article class="course">
+            <div class="course-art">${image}</div>
+            <div style="flex:1;min-width:0">
+                <h3>${escapeHTML(title)}</h3>
+                <p>مستر أسامة مصطفى${escapeHTML(grade)}</p>
+                <div class="bar"><i style="width:0%"></i></div>
+                <small>${status} · لم يتم تسجيل تقدم الدروس بعد</small>
+            </div>
+        </article>`;
+    }).join("");
+}
+
+async function loadDashboard() {
+    if (!token) {
+        window.location.replace("account.html");
+        return;
+    }
+
+    try {
+        const headers = {"Authorization": `Bearer ${token}`};
+        const [userResponse, enrollmentResponse] = await Promise.all([
+            fetch(`${API_BASE_URL}/api/auth/me`, {headers}),
+            fetch(`${API_BASE_URL}/api/enrollments/my`, {headers})
+        ]);
+
+        if (userResponse.status === 401 || enrollmentResponse.status === 401) {
+            localStorage.removeItem("osenToken");
+            localStorage.removeItem("osenUser");
+            window.location.replace("account.html");
+            return;
+        }
+
+        if (!userResponse.ok) throw new Error("تعذر تحميل بيانات الطالب.");
+        if (!enrollmentResponse.ok) throw new Error("تعذر تحميل اشتراكاتك.");
+
+        const userData = await userResponse.json();
+        const enrollmentData = await enrollmentResponse.json();
+        const user = userData.user || userData;
+        const enrollments = Array.isArray(enrollmentData) ? enrollmentData : (enrollmentData.enrollments || []);
+
+        const name = user.name || "الطالب";
+        document.getElementById("studentName").textContent = name;
+        document.getElementById("studentGrade").textContent = getGrade(user);
+        document.getElementById("avatar").textContent = name.trim().charAt(0) || "ط";
+        document.getElementById("lessonsCount").textContent = "—";
+        document.getElementById("examsCount").textContent = "—";
+        document.getElementById("averageScore").textContent = "—";
+        renderCourses(enrollments);
+        document.getElementById("dashboardNotice").textContent = "تم تحميل بيانات حسابك واشتراكاتك بنجاح. ستظهر نسب التقدم ونتائج الاختبارات بعد ربط سجلات الدروس والاختبارات.";
+    } catch (error) {
+        console.error("Dashboard error:", error);
+        showError(error.message || "حدث خطأ أثناء تحميل بيانات لوحة الطالب.");
+        document.getElementById("coursesList").innerHTML = '<div class="empty">تعذر تحميل الكورسات حاليًا. حدّث الصفحة وحاول مرة أخرى.</div>';
+    }
+}
+
+loadDashboard();
+</script>
+</body>
+</html>
