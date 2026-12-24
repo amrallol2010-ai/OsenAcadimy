@@ -8,64 +8,344 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
 
-:root{--gold:#d6ad55;--gold2:#f0d58d;--bg:#090909;--panel:#151515;--muted:#aaa;--line:#2c2c2c}
+:root{
+    --gold:#d6ad55;
+    --gold2:#f0d58d;
+    --bg:#090909;
+    --panel:#151515;
+    --muted:#aaa;
+    --line:#2c2c2c;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:'Cairo',sans-serif}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:#fff;
+    font-family:'Cairo',sans-serif;
+}
+
 a{text-decoration:none;color:inherit}
-.topbar{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929;background:#101010}
-.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:var(--gold)}
-.logo small{display:block;font-size:9px;letter-spacing:3px;color:#ddd;margin-top:-8px}
-.nav{display:flex;gap:24px;color:#ddd;font-size:14px}
+
+.topbar{
+    height:82px;
+    padding:0 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid #292929;
+    background:#101010;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:2px;
+    color:var(--gold);
+}
+
+.logo small{
+    display:block;
+    font-size:9px;
+    letter-spacing:3px;
+    color:#ddd;
+    margin-top:-8px;
+}
+
+.nav{
+    display:flex;
+    gap:24px;
+    color:#ddd;
+    font-size:14px;
+}
+
 .nav a:hover{color:var(--gold)}
-.container{width:min(900px,92%);margin:32px auto}
-.crumb{color:#999;font-size:12px;margin-bottom:20px}
+
+.container{
+    width:min(900px,92%);
+    margin:32px auto;
+}
+
+.crumb{
+    color:#999;
+    font-size:12px;
+    margin-bottom:20px;
+}
+
 .crumb a{color:var(--gold)}
-.quiz-head{background:linear-gradient(120deg,#211a10,#111);border:1px solid #4b3b20;border-radius:16px;padding:23px;margin-bottom:20px}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.timer{background:#0d0d0d;border:1px solid #554426;border-radius:10px;padding:9px 15px;color:var(--gold);font-weight:800;direction:ltr}
-.quiz-head h1{font-size:25px;margin:12px 0 5px}
-.quiz-head p{font-size:12px;color:#aaa;margin:0}
-.stats{display:flex;gap:20px;flex-wrap:wrap;color:#ccc;font-size:11px;margin-top:17px}
+
+.quiz-head{
+    background:linear-gradient(120deg,#211a10,#111);
+    border:1px solid #4b3b20;
+    border-radius:16px;
+    padding:23px;
+    margin-bottom:20px;
+}
+
+.topline{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.timer{
+    background:#0d0d0d;
+    border:1px solid #554426;
+    border-radius:10px;
+    padding:9px 15px;
+    color:var(--gold);
+    font-weight:800;
+    direction:ltr;
+}
+
+.quiz-head h1{
+    font-size:25px;
+    margin:12px 0 5px;
+}
+
+.quiz-head p{
+    font-size:12px;
+    color:#aaa;
+    margin:0;
+}
+
+.stats{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    color:#ccc;
+    font-size:11px;
+    margin-top:17px;
+}
+
 .progress-wrap{margin:18px 0 22px}
-.progress-label{display:flex;justify-content:space-between;color:#aaa;font-size:11px;margin-bottom:8px}
-.progress{height:6px;background:#292929;border-radius:10px;overflow:hidden}
-.progress i{display:block;width:0;height:100%;background:var(--gold);transition:.2s}
-.question{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:15px}
-.qtop{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--gold);font-size:11px;font-weight:800}
-.question h2{font-size:17px;line-height:1.8;margin:12px 0 17px;direction:ltr;text-align:left}
+
+.progress-label{
+    display:flex;
+    justify-content:space-between;
+    color:#aaa;
+    font-size:11px;
+    margin-bottom:8px;
+}
+
+.progress{
+    height:6px;
+    background:#292929;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.progress i{
+    display:block;
+    width:0;
+    height:100%;
+    background:var(--gold);
+    transition:.2s;
+}
+
+.question{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px;
+    margin-bottom:15px;
+}
+
+.qtop{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    align-items:center;
+    color:var(--gold);
+    font-size:11px;
+    font-weight:800;
+}
+
+.question h2{
+    font-size:17px;
+    line-height:1.8;
+    margin:12px 0 17px;
+    direction:ltr;
+    text-align:left;
+}
+
 .options{display:grid;gap:9px}
-.essay-answer{width:100%;min-height:150px;resize:vertical;background:#0d0d0d;color:#fff;border:1px solid #51452e;border-radius:10px;padding:14px;font:inherit;font-size:14px;line-height:1.9;outline:none}
+
+.essay-answer{
+    width:100%;
+    min-height:150px;
+    resize:vertical;
+    background:#0d0d0d;
+    color:#fff;
+    border:1px solid #51452e;
+    border-radius:10px;
+    padding:14px;
+    font:inherit;
+    font-size:14px;
+    line-height:1.9;
+    outline:none;
+}
+
 .essay-answer:focus{border-color:var(--gold)}
-.question-type{font-size:10px;color:#d9c18b;background:#292114;border:1px solid #554426;border-radius:20px;padding:4px 9px}
-.option{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid #353535;border-radius:9px;color:#ddd;font-size:13px;cursor:pointer;transition:.15s}
-.option:hover{border-color:#8b6d37;background:#211c13}
-.option input{accent-color:var(--gold);width:16px;height:16px;flex-shrink:0}
-.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0;flex-wrap:wrap}
-.btn{font-family:inherit;border:1px solid #51452e;border-radius:9px;padding:11px 20px;background:#171717;color:#fff;font-size:13px;cursor:pointer}
-.btn.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17120a;border:0;font-weight:900}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.result{display:none;background:#151515;border:1px solid #6b542c;border-radius:16px;padding:25px;text-align:center;margin:25px 0}
-.score{font-size:46px;font-weight:900;color:var(--gold);direction:ltr}
+
+.question-type{
+    font-size:10px;
+    color:#d9c18b;
+    background:#292114;
+    border:1px solid #554426;
+    border-radius:20px;
+    padding:4px 9px;
+}
+
+.option{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:12px 14px;
+    border:1px solid #353535;
+    border-radius:9px;
+    color:#ddd;
+    font-size:13px;
+    cursor:pointer;
+    transition:.15s;
+}
+
+.option:hover{
+    border-color:#8b6d37;
+    background:#211c13;
+}
+
+.option input{
+    accent-color:var(--gold);
+    width:16px;
+    height:16px;
+    flex-shrink:0;
+}
+
+.actions{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin:22px 0;
+    flex-wrap:wrap;
+}
+
+.btn{
+    font-family:inherit;
+    border:1px solid #51452e;
+    border-radius:9px;
+    padding:11px 20px;
+    background:#171717;
+    color:#fff;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.btn.primary{
+    background:linear-gradient(135deg,var(--gold2),var(--gold));
+    color:#17120a;
+    border:0;
+    font-weight:900;
+}
+
+.btn:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.result{
+    display:none;
+    background:#151515;
+    border:1px solid #6b542c;
+    border-radius:16px;
+    padding:25px;
+    text-align:center;
+    margin:25px 0;
+}
+
+.score{
+    font-size:46px;
+    font-weight:900;
+    color:var(--gold);
+    direction:ltr;
+}
+
 .result h2{margin:5px}
-.result p{color:#aaa;font-size:13px}
-.review{text-align:right;margin-top:22px}
-.review-item{border:1px solid #333;border-radius:12px;padding:15px;margin:12px 0;font-size:13px;line-height:2;background:#101010}
+
+.result p{
+    color:#aaa;
+    font-size:13px;
+}
+
+.review{
+    text-align:right;
+    margin-top:22px;
+}
+
+.review-item{
+    border:1px solid #333;
+    border-radius:12px;
+    padding:15px;
+    margin:12px 0;
+    font-size:13px;
+    line-height:2;
+    background:#101010;
+}
+
 .correct{color:#8ed5a0!important}
 .wrong{color:#ff8d8d!important}
 .pending{color:#f0d58d!important}
+
+.review-option{
+    display:block;
+    padding:8px 11px;
+    margin:6px 0;
+    border:1px solid #333;
+    border-radius:8px;
+    color:#ccc;
+}
+
+.review-status{
+    display:inline-block;
+    border-radius:20px;
+    padding:3px 10px;
+    margin-top:8px;
+    font-size:11px;
+}
+
+.review-status.pending{background:#332914}
+
+.save-status{
+    color:#aaa;
+    font-size:11px;
+    margin-top:12px;
+}
+
 #submitBtn{min-width:150px}
-#saveStatus{font-size:11px;color:#aaa;margin-inline-start:auto}
-footer{text-align:center;color:#666;font-size:11px;padding:25px;border-top:1px solid #222;margin-top:35px}
+
+footer{
+    text-align:center;
+    color:#666;
+    font-size:11px;
+    padding:25px;
+    border-top:1px solid #222;
+    margin-top:35px;
+}
+
 @media(max-width:600px){
-.topbar{height:66px;padding:0 4%}
-.logo{font-size:23px}
-.nav{gap:12px;font-size:12px}
-.nav a:not(:last-child){display:none}
-.container{margin:22px auto}
-.quiz-head{padding:18px}
-.quiz-head h1{font-size:21px}
-.question{padding:17px}
-.question h2{font-size:15px}
+    .topbar{height:66px;padding:0 4%}
+    .logo{font-size:23px}
+    .nav{gap:12px;font-size:12px}
+    .nav a:not(:last-child){display:none}
+    .container{margin:22px auto}
+    .quiz-head{padding:18px}
+    .quiz-head h1{font-size:21px}
+    .question{padding:17px}
+    .question h2{font-size:15px}
 }
 </style>
 </head>
@@ -73,70 +353,95 @@ footer{text-align:center;color:#666;font-size:11px;padding:25px;border-top:1px s
 <body>
 
 <header class="topbar">
-<a class="logo" href="index.html">OSEN<small>ENGLISH ACADEMY</small></a>
-<nav class="nav">
-<a href="index.html">الرئيسية</a>
-<a href="courses.html">الكورسات</a>
-<a href="account.html">حسابي</a>
-</nav>
+    <a class="logo" href="index.html">
+        OSEN
+        <small>ENGLISH ACADEMY</small>
+    </a>
+
+    <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="courses.html">الكورسات</a>
+        <a href="account.html">حسابي</a>
+    </nav>
 </header>
 
 <main class="container">
 
-<div class="crumb">
-<a href="index.html">الرئيسية</a>　›　
-<a href="exams.html">الاختبارات</a>　›　حل الاختبار
-</div>
+    <div class="crumb">
+        <a href="index.html">الرئيسية</a>
+       　›　
+        <a href="exams.html">الاختبارات</a>
+       　›　حل الاختبار
+    </div>
 
-<section class="quiz-head">
-<div class="topline">
-<div class="timer" id="timer">15:00</div>
-</div>
+    <section class="quiz-head">
+        <div class="topline">
+            <div class="timer" id="timer">15:00</div>
+        </div>
 
-<h1>اختبار أساسيات اللغة الإنجليزية</h1>
+        <h1>اختبار أساسيات اللغة الإنجليزية</h1>
 
-<p id="examDescription">
-اقرأ الأسئلة جيدًا، وأجب عن كل سؤال حسب نوعه، ثم اضغط على تسليم الاختبار.
-</p>
+        <p id="examDescription">
+            اقرأ الأسئلة جيدًا، وأجب عن كل سؤال حسب نوعه، ثم اضغط على تسليم الاختبار.
+        </p>
 
-<div class="stats">
-<span id="questionCount">◉ جاري تحميل الأسئلة...</span>
-<span id="durationInfo">◷ —</span>
-<span id="marksInfo">✦ —</span>
-</div>
-</section>
+        <div class="stats">
+            <span id="questionCount">◉ جاري تحميل الأسئلة...</span>
+            <span id="durationInfo">◷ —</span>
+            <span id="marksInfo">✦ —</span>
+        </div>
+    </section>
 
-<div class="progress-wrap">
-<div class="progress-label">
-<span>تقدمك في الاختبار</span>
-<span id="answered">0 من 0 تمت الإجابة</span>
-</div>
-<div class="progress">
-<i id="progressBar"></i>
-</div>
-</div>
+    <div class="progress-wrap">
+        <div class="progress-label">
+            <span>تقدمك في الاختبار</span>
+            <span id="answered">0 من 0 تمت الإجابة</span>
+        </div>
 
-<form id="quizForm">
-<div id="questions"></div>
+        <div class="progress">
+            <i id="progressBar"></i>
+        </div>
+    </div>
 
-<div class="actions">
-<button type="button" class="btn" id="restartBtn" onclick="resetQuiz()">إعادة المحاولة</button>
-<span id="saveStatus"></span>
-<button type="submit" class="btn primary" id="submitBtn">تسليم الاختبار ✓</button>
-</div>
-</form>
+    <form id="quizForm">
 
-<section class="result" id="result">
-<div class="score" id="score">0/5</div>
-<h2 id="resultTitle">نتيجتك</h2>
-<p id="resultText"></p>
-<div class="review" id="review"></div>
-<button class="btn primary" onclick="resetQuiz()">حل الاختبار مرة أخرى</button>
-</section>
+        <div id="questions"></div>
+
+        <div class="actions">
+            <button type="button" class="btn" onclick="resetQuiz()">
+                إعادة المحاولة
+            </button>
+
+            <button type="submit" class="btn primary" id="submitBtn">
+                تسليم الاختبار ✓
+            </button>
+        </div>
+
+        <div class="save-status" id="saveStatus"></div>
+
+    </form>
+
+    <section class="result" id="result">
+
+        <div class="score" id="score">0/0</div>
+
+        <h2 id="resultTitle">نتيجتك</h2>
+
+        <p id="resultText"></p>
+
+        <div class="review" id="review"></div>
+
+        <button class="btn primary" onclick="resetQuiz()">
+            حل الاختبار مرة أخرى
+        </button>
+
+    </section>
 
 </main>
 
-<footer>© 2026 OSEN English Academy — جميع الحقوق محفوظة</footer>
+<footer>
+    © 2026 OSEN English Academy — جميع الحقوق محفوظة
+</footer>
 
 <script>
 const API_BASE_URL = "https://osen-backend.vercel.app";
@@ -148,705 +453,779 @@ const holder = document.getElementById("questions");
 const form = document.getElementById("quizForm");
 const resultBox = document.getElementById("result");
 const submitButton = document.getElementById("submitBtn");
-const saveStatus = document.getElementById("saveStatus");
 
 let questions = [];
+
 let examDuration = 15;
 let remaining = examDuration * 60;
+
 let timerInterval = null;
 let saveTimeout = null;
 
 let finished = false;
 let demoMode = false;
 let submitting = false;
-let loading = false;
+let saving = false;
 
-let currentAttemptId = null;
+let currentAttempt = null;
 let expiresAt = null;
 
+let lastAnswers = [];
+
 const demoQuestions = [
-{
-questionText:"She _____ to school every day.",
-type:"multiple_choice",
-options:["go","goes","going","gone"],
-correctAnswer:1,
-modelAnswer:"",
-marks:1,
-explanation:"مع She نضيف s للفعل في المضارع البسيط: goes."
-},
-{
-questionText:"I _____ a student.",
-type:"multiple_choice",
-options:["am","is","are","be"],
-correctAnswer:0,
-modelAnswer:"",
-marks:1,
-explanation:"نستخدم am مع الضمير I."
-},
-{
-questionText:"They _____ playing football now.",
-type:"multiple_choice",
-options:["is","am","are","be"],
-correctAnswer:2,
-modelAnswer:"",
-marks:1,
-explanation:"مع They نستخدم are."
-},
-{
-questionText:"What is the opposite of 'easy'?",
-type:"multiple_choice",
-options:["simple","difficult","happy","small"],
-correctAnswer:1,
-modelAnswer:"",
-marks:1,
-explanation:"عكس easy هو difficult."
-},
-{
-questionText:"Write a short paragraph about your daily routine.",
-type:"essay",
-options:[],
-modelAnswer:"",
-marks:2,
-explanation:"هذا سؤال مقالي تجريبي."
-}
+    {
+        questionText:"She _____ to school every day.",
+        type:"multiple_choice",
+        options:["go","goes","going","gone"],
+        correctAnswer:1,
+        modelAnswer:"",
+        marks:1,
+        explanation:"مع She نضيف s للفعل في المضارع البسيط: goes."
+    },
+    {
+        questionText:"I _____ a student.",
+        type:"multiple_choice",
+        options:["am","is","are","be"],
+        correctAnswer:0,
+        modelAnswer:"",
+        marks:1,
+        explanation:"نستخدم am مع الضمير I."
+    },
+    {
+        questionText:"They _____ playing football now.",
+        type:"multiple_choice",
+        options:["is","am","are","be"],
+        correctAnswer:2,
+        modelAnswer:"",
+        marks:1,
+        explanation:"مع They نستخدم are."
+    },
+    {
+        questionText:"What is the opposite of 'easy'?",
+        type:"multiple_choice",
+        options:["simple","difficult","happy","small"],
+        correctAnswer:1,
+        modelAnswer:"",
+        marks:1,
+        explanation:"عكس easy هو difficult."
+    },
+    {
+        questionText:"Write a short paragraph about your daily routine.",
+        type:"essay",
+        options:[],
+        modelAnswer:"",
+        marks:2,
+        explanation:"هذا سؤال مقالي تجريبي."
+    }
 ];
 
 function escapeHTML(value) {
-return String(value ?? "").replace(/[&<>"']/g, char => ({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[char]));
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[char]));
 }
 
 function getToken() {
-return localStorage.getItem("osenToken");
+    return localStorage.getItem("osenToken");
 }
 
 async function apiRequest(url, options = {}) {
-const token = getToken();
+    const token = getToken();
 
-const response = await fetch(url, {
-...options,
-headers: {
-...(options.headers || {}),
-"Authorization": `Bearer ${token}`,
-...(options.body ? {"Content-Type":"application/json"} : {})
+    const response = await fetch(url, {
+        ...options,
+        headers:{
+            ...(options.headers || {}),
+            "Authorization":`Bearer ${token}`,
+            ...(options.body ? {"Content-Type":"application/json"} : {})
+        }
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(data.message || "حدث خطأ أثناء الاتصال بالخادم.");
+    }
+
+    return data;
 }
-});
 
-const data = await response.json().catch(() => ({}));
+function getQuestionId(answer) {
+    if (!answer || !answer.question) return null;
 
-if (!response.ok) {
-throw new Error(data.message || "حدث خطأ في الاتصال بالخادم.");
-}
+    if (typeof answer.question === "object") {
+        return String(answer.question._id || answer.question.id || "");
+    }
 
-return data;
+    return String(answer.question);
 }
 
 function renderQuestions() {
-holder.innerHTML = "";
+    holder.innerHTML = "";
 
-questions.forEach((item, index) => {
-const isEssay = item.type === "essay";
-const card = document.createElement("section");
+    questions.forEach((item, index) => {
+        const isEssay = item.type === "essay";
+        const card = document.createElement("section");
 
-card.className = "question";
+        card.className = "question";
 
-let answerMarkup = "";
+        let answerMarkup = "";
 
-if (isEssay) {
-answerMarkup = `
-<textarea
-class="essay-answer"
-name="q${index}"
-maxlength="10000"
-placeholder="اكتب إجابتك هنا..."
-aria-label="إجابة السؤال ${index + 1}"
-></textarea>`;
-} else {
-const options = Array.isArray(item.options) ? item.options : [];
+        if (isEssay) {
+            answerMarkup = `
+                <textarea
+                    class="essay-answer"
+                    name="q${index}"
+                    maxlength="10000"
+                    placeholder="اكتب إجابتك هنا..."
+                    aria-label="إجابة السؤال ${index + 1}"
+                ></textarea>
+            `;
+        } else {
+            const options = Array.isArray(item.options) ? item.options : [];
 
-answerMarkup = `
-<div class="options">
-${options.map((option, optionIndex) => `
-<label class="option">
-<input type="radio" name="q${index}" value="${optionIndex}">
-<span>${String.fromCharCode(65 + optionIndex)}. ${escapeHTML(option)}</span>
-</label>
-`).join("")}
-</div>`;
-}
+            answerMarkup = `
+                <div class="options">
+                    ${options.map((option, optionIndex) => `
+                        <label class="option">
+                            <input
+                                type="radio"
+                                name="q${index}"
+                                value="${optionIndex}"
+                            >
+                            <span>
+                                ${String.fromCharCode(65 + optionIndex)}.
+                                ${escapeHTML(option)}
+                            </span>
+                        </label>
+                    `).join("")}
+                </div>
+            `;
+        }
 
-card.innerHTML = `
-<div class="qtop">
-<span>السؤال ${index + 1}</span>
-<span class="question-type">${isEssay ? "سؤال مقالي" : "اختيار من متعدد"}</span>
-<span>${Number(item.marks || 1)} درجة</span>
-</div>
-<h2>${escapeHTML(item.questionText || item.q || "")}</h2>
-${answerMarkup}
-`;
+        card.innerHTML = `
+            <div class="qtop">
+                <span>السؤال ${index + 1}</span>
 
-holder.appendChild(card);
-});
+                <span class="question-type">
+                    ${isEssay ? "سؤال مقالي" : "اختيار من متعدد"}
+                </span>
 
-document.getElementById("questionCount").textContent =
-`◉ ${questions.length} أسئلة`;
+                <span>${Number(item.marks || 1)} درجة</span>
+            </div>
 
-document.getElementById("durationInfo").textContent =
-`◷ ${examDuration} دقيقة`;
+            <h2>${escapeHTML(item.questionText || item.q || "")}</h2>
 
-const totalMarks = questions.reduce(
-(sum, item) => sum + Number(item.marks || 1), 0
-);
+            ${answerMarkup}
+        `;
 
-document.getElementById("marksInfo").textContent =
-`✦ الدرجة من ${totalMarks}`;
+        holder.appendChild(card);
+    });
 
-updateProgress();
+    document.getElementById("questionCount").textContent =
+        `◉ ${questions.length} أسئلة`;
+
+    document.getElementById("durationInfo").textContent =
+        `◷ ${examDuration} دقيقة`;
+
+    const totalMarks = questions.reduce(
+        (sum, item) => sum + Number(item.marks || 1),
+        0
+    );
+
+    document.getElementById("marksInfo").textContent =
+        `✦ الدرجة من ${totalMarks}`;
+
+    updateProgress();
 }
 
 function isAnswered(index) {
-const item = questions[index];
+    const item = questions[index];
 
-if (item.type === "essay") {
-const field = form.querySelector(`textarea[name="q${index}"]`);
-return Boolean(field && field.value.trim());
-}
+    if (!item) return false;
 
-return Boolean(
-form.querySelector(`input[name="q${index}"]:checked`)
-);
+    if (item.type === "essay") {
+        const field = form.querySelector(`textarea[name="q${index}"]`);
+        return Boolean(field && field.value.trim());
+    }
+
+    return Boolean(
+        form.querySelector(`input[name="q${index}"]:checked`)
+    );
 }
 
 function updateProgress() {
-const count = questions.filter((_, index) => isAnswered(index)).length;
+    const count = questions.filter((_, index) => isAnswered(index)).length;
 
-document.getElementById("answered").textContent =
-`${count} من ${questions.length} تمت الإجابة`;
+    document.getElementById("answered").textContent =
+        `${count} من ${questions.length} تمت الإجابة`;
 
-document.getElementById("progressBar").style.width =
-(questions.length ? count / questions.length * 100 : 0) + "%";
+    document.getElementById("progressBar").style.width =
+        (questions.length ? count / questions.length * 100 : 0) + "%";
 }
 
 function collectAnswers() {
-return questions.map((item, index) => {
-if (item.type === "essay") {
-return {
-questionId: item._id,
-textAnswer:
-form.querySelector(`textarea[name="q${index}"]`)?.value || ""
-};
+    return questions.map((item, index) => {
+        if (item.type === "essay") {
+            return {
+                questionId:item._id,
+                textAnswer:
+                    form.querySelector(`textarea[name="q${index}"]`)?.value || ""
+            };
+        }
+
+        const selected = form.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        return {
+            questionId:item._id,
+            selectedOption:selected ? Number(selected.value) : null
+        };
+    });
 }
 
-const selected = form.querySelector(
-`input[name="q${index}"]:checked`
-);
+function restoreAnswers(savedAnswers = []) {
+    if (!Array.isArray(savedAnswers)) return;
 
-return {
-questionId: item._id,
-selectedOption: selected ? Number(selected.value) : null
-};
-});
-}
+    savedAnswers.forEach(saved => {
+        const questionId = getQuestionId(saved);
 
-function restoreAnswers(savedAnswers) {
-if (!Array.isArray(savedAnswers)) return;
+        const index = questions.findIndex(
+            question => String(question._id) === questionId
+        );
 
-savedAnswers.forEach(saved => {
-const questionId = String(saved.question?._id || saved.question || "");
+        if (index === -1) return;
 
-const index = questions.findIndex(
-question => String(question._id) === questionId
-);
+        const item = questions[index];
 
-if (index === -1) return;
+        if (item.type === "essay") {
+            const field = form.querySelector(
+                `textarea[name="q${index}"]`
+            );
 
-if (saved.type === "essay") {
-const field = form.querySelector(`textarea[name="q${index}"]`);
+            if (field) {
+                field.value = saved.textAnswer || "";
+            }
 
-if (field) {
-field.value = saved.textAnswer || "";
-}
-} else if (
-saved.selectedOption !== null &&
-saved.selectedOption !== undefined
-) {
-const radio = form.querySelector(
-`input[name="q${index}"][value="${saved.selectedOption}"]`
-);
+        } else if (
+            saved.selectedOption !== null &&
+            saved.selectedOption !== undefined
+        ) {
+            const radio = form.querySelector(
+                `input[name="q${index}"][value="${saved.selectedOption}"]`
+            );
 
-if (radio) radio.checked = true;
-}
-});
+            if (radio) radio.checked = true;
+        }
+    });
 
-updateProgress();
+    updateProgress();
 }
 
 function showTime() {
-const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
-const seconds = String(remaining % 60).padStart(2, "0");
+    const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
+    const seconds = String(remaining % 60).padStart(2, "0");
 
-document.getElementById("timer").textContent =
-`${minutes}:${seconds}`;
+    document.getElementById("timer").textContent =
+        `${minutes}:${seconds}`;
 }
 
-function startDemoTimer() {
-clearInterval(timerInterval);
+function startTimer() {
+    clearInterval(timerInterval);
 
-remaining = examDuration * 60;
-showTime();
+    if (demoMode) {
+        remaining = examDuration * 60;
+    } else if (expiresAt) {
+        remaining = Math.max(
+            0,
+            Math.ceil((new Date(expiresAt).getTime() - Date.now()) / 1000)
+        );
+    }
 
-timerInterval = setInterval(() => {
-if (finished) return;
+    showTime();
 
-remaining--;
-showTime();
+    if (remaining <= 0) {
+        submitQuiz(true);
+        return;
+    }
 
-if (remaining <= 0) {
-submitQuiz(true);
-}
-}, 1000);
-}
+    timerInterval = setInterval(() => {
+        if (finished || submitting) return;
 
-function startRealTimer() {
-clearInterval(timerInterval);
+        if (demoMode) {
+            remaining--;
+        } else {
+            remaining = Math.max(
+                0,
+                Math.ceil(
+                    (new Date(expiresAt).getTime() - Date.now()) / 1000
+                )
+            );
+        }
 
-function updateClock() {
-if (!expiresAt || finished) return;
+        showTime();
 
-remaining = Math.max(
-0,
-Math.ceil((expiresAt - Date.now()) / 1000)
-);
-
-showTime();
-
-if (remaining <= 0) {
-clearInterval(timerInterval);
-submitQuiz(true);
-}
-}
-
-updateClock();
-
-if (!finished && remaining > 0) {
-timerInterval = setInterval(updateClock, 1000);
-}
+        if (remaining <= 0) {
+            clearInterval(timerInterval);
+            submitQuiz(true);
+        }
+    }, 1000);
 }
 
 async function startOrResumeAttempt(restart = false) {
-const data = await apiRequest(
-`${API_BASE_URL}/api/exams/${encodeURIComponent(examId)}/start`,
-{
-method: "POST",
-body: JSON.stringify({restart})
-}
-);
+    const data = await apiRequest(
+        `${API_BASE_URL}/api/exams/${encodeURIComponent(examId)}/start`,
+        {
+            method:"POST",
+            body:JSON.stringify({restart})
+        }
+    );
 
-if (!data.attempt || !data.attempt._id) {
-throw new Error("لم يتم إنشاء محاولة الاختبار.");
-}
+    if (!data.attempt || !data.attempt._id) {
+        throw new Error("لم يتم إنشاء محاولة الاختبار.");
+    }
 
-currentAttemptId = data.attempt._id;
+    currentAttempt = data.attempt;
+    expiresAt = data.attempt.expiresAt;
 
-expiresAt = data.attempt.expiresAt
-? new Date(data.attempt.expiresAt).getTime()
-: null;
-
-restoreAnswers(data.attempt.answers || []);
-
-return Boolean(data.expired);
+    return data;
 }
 
-function scheduleAutoSave() {
-if (demoMode || finished || loading || !currentAttemptId) return;
+async function loadExam() {
+    try {
+        if (!examId) {
+            demoMode = true;
+            questions = demoQuestions;
 
-clearTimeout(saveTimeout);
+            document.querySelector(".quiz-head h1").textContent =
+                "اختبار تجريبي: اختيار من متعدد ومقالي";
 
-saveStatus.textContent = "سيتم حفظ إجاباتك...";
+            document.getElementById("examDescription").textContent =
+                "هذه معاينة تجريبية لطريقة ظهور السؤال الاختياري والسؤال المقالي.";
 
-saveTimeout = setTimeout(() => {
-saveProgress();
-}, 700);
+            renderQuestions();
+            startTimer();
+            return;
+        }
+
+        const token = getToken();
+
+        if (!token) {
+            throw new Error("سجّل الدخول أولًا حتى تتمكن من فتح الاختبار.");
+        }
+
+        const examData = await apiRequest(
+            `${API_BASE_URL}/api/exams/${encodeURIComponent(examId)}`
+        );
+
+        const exam = examData.exam || examData;
+
+        if (!Array.isArray(exam.questions)) {
+            throw new Error("بيانات أسئلة الاختبار غير مكتملة.");
+        }
+
+        questions = exam.questions;
+
+        examDuration = Math.max(1, Number(exam.duration || 30));
+
+        document.querySelector(".quiz-head h1").textContent =
+            exam.title || "حل الاختبار";
+
+        document.getElementById("examDescription").textContent =
+            exam.description || "أجب عن الأسئلة ثم اضغط على تسليم الاختبار.";
+
+        renderQuestions();
+
+        const attemptData = await startOrResumeAttempt(false);
+
+        restoreAnswers(currentAttempt.answers || []);
+
+        document.getElementById("saveStatus").textContent =
+            attemptData.resumed
+                ? "تم استرجاع إجاباتك السابقة."
+                : "بدأت محاولة جديدة. سيتم حفظ إجاباتك تلقائيًا.";
+
+        startTimer();
+
+        if (attemptData.expired) {
+            submitQuiz(true);
+        }
+
+    } catch (error) {
+        holder.innerHTML = `
+            <div class="question">
+                <p style="color:#ff9b9b">
+                    ${escapeHTML(error.message)}
+                </p>
+
+                <p style="color:#aaa;font-size:12px">
+                    تأكد من تسجيل الدخول وأن الاختبار منشور ورابط الصفحة يحتوي على examId الصحيح.
+                </p>
+            </div>
+        `;
+
+        submitButton.disabled = true;
+
+        document.getElementById("questionCount").textContent =
+            "تعذر تحميل الأسئلة";
+    }
 }
 
 async function saveProgress() {
-if (
-demoMode ||
-finished ||
-!currentAttemptId ||
-!examId
-) return;
+    if (
+        demoMode ||
+        finished ||
+        submitting ||
+        !currentAttempt ||
+        !examId
+    ) {
+        return;
+    }
 
-try {
-await apiRequest(
-`${API_BASE_URL}/api/exams/${encodeURIComponent(examId)}/progress`,
-{
-method: "PUT",
-body: JSON.stringify({
-attemptId: currentAttemptId,
-answers: collectAnswers()
-})
+    if (saving) {
+        scheduleSave();
+        return;
+    }
+
+    saving = true;
+
+    const answers = collectAnswers();
+
+    try {
+        await apiRequest(
+            `${API_BASE_URL}/api/exams/${encodeURIComponent(examId)}/progress`,
+            {
+                method:"PUT",
+                body:JSON.stringify({
+                    attemptId:currentAttempt._id,
+                    answers
+                })
+            }
+        );
+
+        lastAnswers = answers;
+
+        document.getElementById("saveStatus").textContent =
+            "✓ تم حفظ إجاباتك تلقائيًا";
+
+    } catch (error) {
+        document.getElementById("saveStatus").textContent =
+            "تعذر حفظ الإجابات حاليًا. سنحاول مرة أخرى.";
+
+        console.error("Save Progress Error:", error);
+
+    } finally {
+        saving = false;
+    }
 }
-);
 
-saveStatus.textContent = "تم حفظ إجاباتك ✓";
+function scheduleSave() {
+    if (demoMode || finished || submitting || !currentAttempt) return;
 
-} catch (error) {
-saveStatus.textContent = "تعذر الحفظ مؤقتًا";
+    clearTimeout(saveTimeout);
 
-console.error("Auto Save Error:", error);
-}
+    document.getElementById("saveStatus").textContent =
+        "جارٍ حفظ إجاباتك...";
+
+    saveTimeout = setTimeout(() => {
+        saveProgress();
+    }, 700);
 }
 
 form.addEventListener("input", () => {
-updateProgress();
-scheduleAutoSave();
+    updateProgress();
+    scheduleSave();
 });
 
 form.addEventListener("change", () => {
-updateProgress();
-scheduleAutoSave();
+    updateProgress();
+    scheduleSave();
 });
 
-async function loadExam() {
-loading = true;
-
-try {
-if (!examId) {
-demoMode = true;
-questions = demoQuestions;
-
-document.querySelector(".quiz-head h1").textContent =
-"اختبار تجريبي: اختيار من متعدد ومقالي";
-
-document.getElementById("examDescription").textContent =
-"هذه معاينة تجريبية لطريقة ظهور السؤال الاختياري والسؤال المقالي.";
-
-renderQuestions();
-startDemoTimer();
-
-loading = false;
-return;
-}
-
-const token = getToken();
-
-if (!token) {
-throw new Error("سجّل الدخول أولًا حتى تتمكن من فتح الاختبار.");
-}
-
-// تحميل بيانات الاختبار
-const examData = await apiRequest(
-`${API_BASE_URL}/api/exams/${encodeURIComponent(examId)}`
-);
-
-const exam = examData.exam || examData;
-
-if (!Array.isArray(exam.questions)) {
-throw new Error("بيانات أسئلة الاختبار غير مكتملة.");
-}
-
-questions = exam.questions;
-
-examDuration = Math.max(
-1,
-Number(exam.duration || 30)
-);
-
-document.querySelector(".quiz-head h1").textContent =
-exam.title || "حل الاختبار";
-
-document.getElementById("examDescription").textContent =
-exam.description || "أجب عن الأسئلة ثم اضغط على تسليم الاختبار.";
-
-renderQuestions();
-
-// بدء المحاولة أو استرجاع المحاولة المفتوحة
-const expired = await startOrResumeAttempt(false);
-
-loading = false;
-
-if (expired) {
-saveStatus.textContent = "انتهى وقت الاختبار، جارٍ التسليم...";
-await submitQuiz(true);
-return;
-}
-
-startRealTimer();
-
-} catch (error) {
-loading = false;
-
-holder.innerHTML = `
-<div class="question">
-<p style="color:#ff9b9b">${escapeHTML(error.message)}</p>
-<p style="color:#aaa;font-size:12px">
-تأكد من تسجيل الدخول وأن الاختبار منشور ورابط الصفحة يحتوي على examId الصحيح.
-</p>
-</div>`;
-
-submitButton.disabled = true;
-
-document.getElementById("questionCount").textContent =
-"تعذر تحميل الأسئلة";
-}
-}
-
 async function submitQuiz(fromTimer = false) {
-if (finished || submitting || !questions.length) return;
+    if (finished || submitting || !questions.length) return;
 
-if (!fromTimer) {
-const unanswered = questions.filter(
-(_, index) => !isAnswered(index)
-).length;
+    if (!fromTimer) {
+        const unanswered = questions.filter(
+            (_, index) => !isAnswered(index)
+        ).length;
 
-if (
-unanswered > 0 &&
-!confirm(`لم تجب عن ${unanswered} سؤال. هل تريد تسليم الاختبار؟`)
-) {
-return;
-}
-}
+        if (
+            unanswered > 0 &&
+            !confirm(`لم تجب عن ${unanswered} سؤال. هل تريد تسليم الاختبار؟`)
+        ) {
+            return;
+        }
+    }
 
-if (demoMode) {
-finished = true;
-clearInterval(timerInterval);
-showDemoResult();
-return;
-}
+    if (demoMode) {
+        finished = true;
+        clearInterval(timerInterval);
+        clearTimeout(saveTimeout);
+        showDemoResult();
+        return;
+    }
 
-if (!currentAttemptId) {
-alert("لم يتم العثور على محاولة الاختبار الحالية.");
-return;
-}
+    const token = getToken();
 
-const token = getToken();
+    if (!token || !currentAttempt) {
+        alert("تعذر العثور على محاولة الاختبار. أعد تحميل الصفحة وحاول مرة أخرى.");
+        return;
+    }
 
-if (!token) {
-alert("يجب تسجيل الدخول أولًا حتى يتم حفظ محاولتك.");
-return;
-}
+    submitting = true;
 
-submitting = true;
-clearTimeout(saveTimeout);
-clearInterval(timerInterval);
+    clearInterval(timerInterval);
+    clearTimeout(saveTimeout);
 
-submitButton.disabled = true;
+    submitButton.disabled = true;
 
-submitButton.textContent = fromTimer
-? "انتهى الوقت، جارٍ التسليم..."
-: "جارٍ تسليم الاختبار...";
+    submitButton.textContent = fromTimer
+        ? "انتهى الوقت، جارٍ التسليم..."
+        : "جارٍ تسليم الاختبار...";
 
-try {
-const response = await apiRequest(
-`${API_BASE_URL}/api/exams/${encodeURIComponent(examId)}/submit`,
-{
-method: "POST",
-body: JSON.stringify({
-attemptId: currentAttemptId,
-answers: collectAnswers()
-})
-}
-);
+    const answers = collectAnswers();
 
-finished = true;
-showServerResult(response);
+    try {
+        const data = await apiRequest(
+            `${API_BASE_URL}/api/exams/${encodeURIComponent(examId)}/submit`,
+            {
+                method:"POST",
+                body:JSON.stringify({
+                    attemptId:currentAttempt._id,
+                    answers
+                })
+            }
+        );
 
-} catch (error) {
-submitting = false;
-submitButton.disabled = false;
-submitButton.textContent = "إعادة محاولة التسليم";
+        finished = true;
+        submitting = false;
 
-alert(
-"لم نتمكن من تسليم الاختبار: " + error.message +
-"\nإجاباتك ما زالت موجودة في الصفحة. حاول التسليم مرة أخرى."
-);
-}
+        showServerResult(data);
+
+    } catch (error) {
+        submitting = false;
+
+        submitButton.disabled = false;
+        submitButton.textContent = "إعادة محاولة التسليم";
+
+        document.getElementById("saveStatus").textContent =
+            "لم يتم تسليم الاختبار بعد.";
+
+        alert(
+            "لم نتمكن من تسليم الاختبار: " + error.message +
+            "\nإجاباتك ما زالت موجودة في الصفحة. يمكنك المحاولة مرة أخرى."
+        );
+
+        if (remaining > 0) {
+            startTimer();
+        }
+    }
 }
 
 function showServerResult(data) {
-const attempt = data.attempt || {};
+    const attempt = data.attempt || {};
 
-const totalScore = Number(
-attempt.totalScore ?? attempt.autoScore ?? 0
-);
+    const scoreValue = Number(
+        attempt.totalScore ?? attempt.autoScore ?? 0
+    );
 
-const maxScore = Number(attempt.maxScore ?? 0);
-const essayCount = Number(attempt.essayCount ?? 0);
+    const maxScore = Number(attempt.maxScore || 0);
+    const essayCount = Number(attempt.essayCount || 0);
 
-document.getElementById("score").textContent =
-`${totalScore} / ${maxScore}`;
+    document.getElementById("score").textContent =
+        `${scoreValue} / ${maxScore}`;
 
-document.getElementById("resultTitle").textContent =
-essayCount > 0
-? "تم تسليم الاختبار بنجاح"
-: "تم تصحيح الاختبار";
+    document.getElementById("resultTitle").textContent =
+        essayCount > 0
+            ? "تم تسليم الاختبار بنجاح"
+            : "تم تصحيح الاختبار";
 
-document.getElementById("resultText").textContent =
-essayCount > 0
-? "تم حفظ إجاباتك بنجاح. الأسئلة المقالية في انتظار مراجعة المدرس."
-: "تم حفظ إجاباتك وتصحيح الاختيارات تلقائيًا.";
+    document.getElementById("resultText").textContent =
+        essayCount > 0
+            ? "تم حفظ إجاباتك بنجاح. الأسئلة المقالية في انتظار مراجعة المدرس."
+            : "تم حفظ إجاباتك وتصحيح الاختيارات تلقائيًا.";
 
-document.getElementById("review").innerHTML = `
-<div class="review-item">
-<strong>حالة المحاولة:</strong>
-<span class="${essayCount > 0 ? "pending" : "correct"}">
-${essayCount > 0 ? "في انتظار التصحيح النهائي" : "تم التصحيح"}
-</span>
-<br>
-<strong>درجة الاختيارات:</strong>
-${totalScore} من ${maxScore}
-<br>
-<strong>عدد الأسئلة المقالية:</strong>
-${essayCount}
-<br>
-<strong>تاريخ التسليم:</strong>
-${attempt.submittedAt
-? escapeHTML(new Date(attempt.submittedAt).toLocaleString("ar-EG"))
-: "تم التسليم"}
-</div>
-`;
+    document.getElementById("review").innerHTML = `
+        <div class="review-item">
+            <strong>الدرجة الحالية:</strong>
+            ${scoreValue} من ${maxScore}
+            <br>
 
-resultBox.style.display = "block";
-form.style.display = "none";
+            <strong>الأسئلة المقالية:</strong>
+            ${essayCount}
+            <br>
 
-resultBox.scrollIntoView({behavior:"smooth"});
+            <strong>حالة المحاولة:</strong>
+            <span class="${essayCount > 0 ? "pending" : "correct"}">
+                ${essayCount > 0 ? "في انتظار التصحيح النهائي" : "تم التصحيح"}
+            </span>
+            <br>
+
+            <strong>تاريخ التسليم:</strong>
+            ${attempt.submittedAt
+                ? escapeHTML(new Date(attempt.submittedAt).toLocaleString("ar-EG"))
+                : "—"}
+        </div>
+
+        <div class="review-item">
+            ${
+                essayCount > 0
+                    ? "سيتم تحديث الدرجة النهائية بعد تصحيح الأسئلة المقالية."
+                    : "اكتمل تصحيح الاختبار تلقائيًا."
+            }
+        </div>
+    `;
+
+    resultBox.style.display = "block";
+    form.style.display = "none";
+
+    resultBox.scrollIntoView({behavior:"smooth"});
 }
 
 function showDemoResult() {
-const answers = questions.map((item, index) => {
-if (item.type === "essay") {
-return {
-type: "essay",
-answer:
-form.querySelector(`textarea[name="q${index}"]`)?.value.trim() || ""
-};
-}
+    const answers = questions.map((item, index) => {
+        if (item.type === "essay") {
+            return {
+                type:"essay",
+                answer:
+                    form.querySelector(`textarea[name="q${index}"]`)?.value.trim() || ""
+            };
+        }
 
-const selected = form.querySelector(
-`input[name="q${index}"]:checked`
-);
+        const selected = form.querySelector(
+            `input[name="q${index}"]:checked`
+        );
 
-return {
-type: "multiple_choice",
-selectedOption: selected ? Number(selected.value) : null
-};
-});
+        return {
+            type:"multiple_choice",
+            selectedOption:selected ? Number(selected.value) : null
+        };
+    });
 
-let score = 0;
-let reviewHTML = "";
+    let score = 0;
+    let reviewHTML = "";
 
-questions.forEach((item, index) => {
-const answer = answers[index];
+    questions.forEach((item, index) => {
+        const answer = answers[index];
 
-if (item.type === "essay") {
-reviewHTML += `
-<div class="review-item">
-<strong>السؤال ${index + 1}:</strong><br>
-${escapeHTML(item.questionText)}<br>
-<strong>إجابتك:</strong><br>
-${escapeHTML(answer.answer || "لم تتم الإجابة")}<br>
-<span class="pending">في انتظار التصحيح</span>
-</div>`;
-return;
-}
+        if (item.type === "essay") {
+            reviewHTML += `
+                <div class="review-item">
+                    <strong>السؤال ${index + 1}:</strong><br>
+                    ${escapeHTML(item.questionText)}<br>
+                    <strong>إجابتك:</strong><br>
+                    ${escapeHTML(answer.answer || "لم تتم الإجابة")}<br>
+                    <span class="review-status pending">في انتظار التصحيح</span>
+                </div>
+            `;
 
-const isCorrect =
-answer.selectedOption === item.correctAnswer;
+            return;
+        }
 
-if (isCorrect) {
-score += Number(item.marks || 1);
-}
+        const isCorrect = answer.selectedOption === item.correctAnswer;
 
-reviewHTML += `
-<div class="review-item">
-<strong>السؤال ${index + 1}:</strong><br>
-${escapeHTML(item.questionText)}
-${item.options.map((option, optionIndex) => `
-<div style="padding:8px;margin:6px 0;border:1px solid #333;border-radius:8px">
-${String.fromCharCode(65 + optionIndex)}. ${escapeHTML(option)}
-${optionIndex === item.correctAnswer ? " ✓ الإجابة الصحيحة" : ""}
-${optionIndex === answer.selectedOption && !isCorrect ? " ✗ إجابتك" : ""}
-</div>
-`).join("")}
-<span class="${isCorrect ? "correct" : "wrong"}">
-${isCorrect ? "إجابة صحيحة" : "إجابة خاطئة"}
-</span>
-</div>`;
-});
+        if (isCorrect) {
+            score += Number(item.marks || 1);
+        }
 
-const total = questions.reduce(
-(sum, item) => sum + Number(item.marks || 1), 0
-);
+        reviewHTML += `
+            <div class="review-item">
+                <strong>السؤال ${index + 1}:</strong><br>
+                ${escapeHTML(item.questionText)}
 
-document.getElementById("score").textContent =
-`${score} / ${total}`;
+                ${item.options.map((option, optionIndex) => `
+                    <div class="review-option">
+                        ${String.fromCharCode(65 + optionIndex)}.
+                        ${escapeHTML(option)}
+                        ${optionIndex === item.correctAnswer ? " ✓ الإجابة الصحيحة" : ""}
+                        ${optionIndex === answer.selectedOption && !isCorrect ? " ✗ إجابتك" : ""}
+                    </div>
+                `).join("")}
 
-document.getElementById("resultTitle").textContent =
-"نتيجة المعاينة التجريبية";
+                <span class="review-status ${isCorrect ? "correct" : "wrong"}">
+                    ${isCorrect ? "إجابة صحيحة" : "إجابة خاطئة"}
+                </span>
+            </div>
+        `;
+    });
 
-document.getElementById("resultText").textContent =
-"هذه معاينة فقط، ولم يتم حفظها في حسابك.";
+    const total = questions.reduce(
+        (sum, item) => sum + Number(item.marks || 1),
+        0
+    );
 
-document.getElementById("review").innerHTML = reviewHTML;
+    document.getElementById("score").textContent =
+        `${score} / ${total}`;
 
-resultBox.style.display = "block";
-form.style.display = "none";
+    document.getElementById("resultTitle").textContent =
+        "نتيجة المعاينة التجريبية";
 
-resultBox.scrollIntoView({behavior:"smooth"});
+    document.getElementById("resultText").textContent =
+        "هذه معاينة فقط، ولم يتم حفظها في حسابك.";
+
+    document.getElementById("review").innerHTML = reviewHTML;
+
+    resultBox.style.display = "block";
+    form.style.display = "none";
+
+    resultBox.scrollIntoView({behavior:"smooth"});
 }
 
 form.addEventListener("submit", event => {
-event.preventDefault();
-submitQuiz(false);
+    event.preventDefault();
+    submitQuiz(false);
 });
 
 async function resetQuiz() {
-if (demoMode) {
-location.reload();
-return;
-}
+    if (!confirm("هل تريد بدء محاولة جديدة؟ لن يتم الاحتفاظ بإجابات المحاولة الحالية.")) {
+        return;
+    }
 
-if (!examId || !currentAttemptId) {
-location.reload();
-return;
-}
+    if (demoMode) {
+        location.reload();
+        return;
+    }
 
-if (!confirm("هل تريد إنهاء المحاولة الحالية والبدء في محاولة جديدة؟")) {
-return;
-}
+    try {
+        clearInterval(timerInterval);
+        clearTimeout(saveTimeout);
 
-const restartButton = document.getElementById("restartBtn");
+        const data = await startOrResumeAttempt(true);
 
-restartButton.disabled = true;
-restartButton.textContent = "جارٍ بدء محاولة جديدة...";
+        finished = false;
+        submitting = false;
+        saving = false;
 
-try {
-clearTimeout(saveTimeout);
-clearInterval(timerInterval);
+        remaining = examDuration * 60;
 
-await apiRequest(
-`${API_BASE_URL}/api/exams/${encodeURIComponent(examId)}/start`,
-{
-method: "POST",
-body: JSON.stringify({restart:true})
-}
-);
+        form.style.display = "block";
+        resultBox.style.display = "none";
 
-// إعادة تحميل الصفحة لاسترجاع المحاولة الجديدة
-location.reload();
+        submitButton.disabled = false;
+        submitButton.textContent = "تسليم الاختبار ✓";
 
-} catch (error) {
-restartButton.disabled = false;
-restartButton.textContent = "إعادة المحاولة";
+        document.getElementById("saveStatus").textContent =
+            "بدأت محاولة جديدة. سيتم حفظ إجاباتك تلقائيًا.";
 
-alert("تعذر بدء محاولة جديدة: " + error.message);
-}
+        renderQuestions();
+        restoreAnswers(data.attempt.answers || []);
+
+        startTimer();
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    } catch (error) {
+        alert("تعذر بدء محاولة جديدة: " + error.message);
+    }
 }
 
 loadExam();
