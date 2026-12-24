@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSEN | لوحة إدارة المستر</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{
+    --gold:#d6ad55;
+    --gold2:#f0d58d;--bg:#090909;--panel:#151515;--muted:#aaa;--line:#2c2c2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:'Cairo',sans-serif}
+a{text-decoration:none;color:inherit}
+.topbar{height:82px;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929;background:#101010;gap:15px}
+.logo{
+    font:800 31px "Playfair Display",serif;
+    letter-spacing:2px;
+    color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#ddd;margin-top:-8px}
+.top-actions{display:flex;align-items:center;gap:15px;color:#ccc;font-size:12px;flex-wrap:wrap}
+.admin{border:1px solid #4b3b20;border-radius:30px;padding:7px 13px;color:var(--gold)}
+.container{width:min(1200px,92%);margin:30px auto}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:23px}
+.heading h1{font-size:26px;margin:0 0 5px}
+.heading p{font-size:12px;color:#999;margin:0}
+.btn{font-family:inherit;border:1px solid #55462b;border-radius:9px;padding:10px 17px;background:#1b1812;color:var(--gold);font-size:12px;font-weight:800;cursor:pointer}
+.btn.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17120a;border:0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:24px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}
+.stat span{display:block;color:#999;font-size:11px}
+.stat strong{display:block;color:var(--gold);font-size:24px;margin-top:5px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:22px 0 16px;padding-bottom:5px}
+.tab{white-space:nowrap;border:1px solid #333;border-radius:8px;padding:9px 15px;background:#141414;color:#bbb;font:inherit;font-size:12px;cursor:pointer}
+.tab.active{background:#302516;border-color:#806638;color:var(--gold)}
+.content{display:none}
+.content.active{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.panel h2{font-size:17px;margin:0 0 15px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:right;padding:13px 10px;border-bottom:1px solid #292929;font-size:12px}
+th{color:var(--gold);font-weight:800}
+td{color:#ddd}
+.muted{color:#999}
+.status{display:inline-block;border-radius:20px;padding:4px 9px;background:#1c3022;color:#8fd39e;font-size:10px}
+.status.pending{background:#332817;color:#e3c47f}
+.status.rejected{background:#351b1b;color:#f19b9b}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.mini{border:1px solid #4b402c;background:#1d1912;color:var(--gold);border-radius:6px;padding:5px 9px;font:inherit;font-size:10px;cursor:pointer}
+.mini.danger{border-color:#633333;color:#ffaaaa}
+.receipt-link{display:inline-block;color:var(--gold2);border:1px solid #55462b;border-radius:6px;padding:6px 10px;font-size:11px;white-space:nowrap}
+.payment-muted{color:#777;font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.item{background:#111;border:1px solid #303030;border-radius:12px;padding:17px}
+.item h3{font-size:14px;margin:0 0 7px}
+.item p{color:#999;font-size:11px;line-height:1.7;margin:0 0 12px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.field label{display:block;color:#bbb;font-size:11px;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;background:#0d0d0d;border:1px solid #393939;border-radius:8px;padding:11px;color:#fff;font:inherit;font-size:12px;outline:none}
+.field textarea{min-height:90px;resize:vertical}
+.field.full{grid-column:1/-1}
+.upload-help{display:block;color:#888;font-size:10px;margin-top:6px;line-height:1.7}
+.upload-status{color:var(--gold);font-size:11px;margin-top:8px;line-height:1.7}
+.upload-preview{margin-top:10px;max-width:220px;border:1px solid #55462b;border-radius:10px;overflow:hidden}
+.upload-preview img{display:block;width:100%;max-height:150px;object-fit:cover}
+.notice{color:#999;font-size:11px;line-height:1.8;border:1px dashed #444;border-radius:10px;padding:13px;margin-top:15px}
+.message{padding:12px;border-radius:8px;margin-bottom:14px;font-size:12px;display:none;line-height:1.8}
+.message.error{display:block;background:#351b1b;color:#ffbaba}
+.message.success{display:block;background:#1c3022;color:#a5e4b1}
+.empty{text-align:center;color:#999;padding:25px;font-size:12px}
+footer{text-align:center;color:#666;font-size:11px;padding:25px;border-top:1px solid #222;margin-top:35px}
+.loading{color:var(--gold);font-size:12px;padding:15px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.topbar{padding:12px 4%}.logo{font-size:23px}.top-actions{gap:7px;font-size:10px}.container{margin:22px auto}.heading h1{font-size:22px}.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:15px}}
+
+.exam-layout{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.exam-current{border:1px solid #55462b;background:#100f0c;border-radius:10px;padding:15px;margin-top:14px}
+.exam-current strong{color:var(--gold)}
+.exam-question-list{display:grid;gap:8px;margin-top:12px}
+.exam-question{background:#111;border:1px solid #303030;border-radius:8px;padding:11px;font-size:11px;line-height:1.8}
+.exam-question small{color:#aaa}
+.exam-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:700px){.exam-layout{grid-template-columns:1fr}}
+
+
+.exam-attempt-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.exam-attempt-stats{display:flex;gap:10px;flex-wrap:wrap}
+.exam-attempt-stats span{background:#211d15;border:1px solid #443820;border-radius:8px;padding:7px 11px;font-size:11px;color:#e4ca8b}
+.attempt-detail{margin-top:18px}
+.answer-card{border:1px solid #34302a;background:#101010;border-radius:11px;padding:15px;margin:12px 0}
+.answer-card h3{font-size:14px;margin:0 0 12px;color:var(--gold)}
+.answer-card p{font-size:12px;line-height:1.9;margin:7px 0;color:#ddd;overflow-wrap:anywhere}
+.answer-card .answer-meta{color:#aaa;font-size:11px}
+.grade-input{width:110px;max-width:100%;background:#090909;border:1px solid #55462b;border-radius:7px;color:#fff;padding:9px;font:inherit}
+.grade-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.correct-answer{color:#9bd7a7!important}
+.student-answer{color:#f0d58d!important}
+@media(max-width:700px){.exam-attempt-toolbar{align-items:stretch}.exam-attempt-stats{width:100%}.grade-row{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="logo" href="index.html">OSEN<small>ENGLISH ACADEMY</small></a>
+<div class="top-actions">
+<span>لوحة تحكم المستر</span>
+<span class="admin" id="adminName">جاري التحقق...</span>
+<a href="index.html">عرض الموقع ↗</a>
+<button class="mini" onclick="logout()">تسجيل الخروج</button>
+</div>
+</header>
+<main class="container" id="adminContent" style="display:none">
+<section class="heading">
+<div><h1>أهلاً مستر أسامة 👋</h1><p>إدارة الأكاديمية ومتابعة الطلاب والمحتوى من مكان واحد.</p></div>
+<button class="btn primary" onclick="showTab('add-course')">＋ إضافة كورس جديد</button>
+</section>
+<div id="globalMessage" class="message"></div>
+<section class="stats">
+<div class="stat"><span>الطلاب المسجلون في الكورسات</span><strong id="studentsCount">0</strong></div>
+<div class="stat"><span>الكورسات المنشورة</span><strong id="coursesCount">0</strong></div>
+<div class="stat"><span>المحاضرات المنشورة</span><strong id="lessonsCount">0</strong></div>
+<div class="stat"><span>طلبات الاشتراك المعلقة</span><strong id="pendingCount">0</strong></div>
+</section>
+<nav class="tabs">
+<button class="tab active" data-tab="overview" onclick="showTab('overview',this)">نظرة عامة</button>
+<button class="tab" data-tab="courses" onclick="showTab('courses',this)">الكورسات</button>
+<button class="tab" data-tab="add-course" onclick="showTab('add-course',this)">إضافة كورس</button>
+<button class="tab" data-tab="lessons" onclick="showTab('lessons',this)">المحاضرات</button>
+<button class="tab" data-tab="exams" onclick="showTab('exams',this)">الاختبارات</button>
+<button class="tab" data-tab="attempts" onclick="showTab('attempts',this)">محاولات الاختبارات</button>
+<button class="tab" data-tab="students" onclick="showTab('students',this)">الطلاب والاشتراكات</button>
+</nav>
+<section class="content active" id="overview">
+<div class="panel">
+<h2>طلبات الاشتراك الأخيرة</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>الطالب</th><th>الكورس</th><th>التاريخ</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+<tbody id="recentEnrollments"><tr><td colspan="5" class="empty">جاري التحميل...</td></tr></tbody>
+</table></div>
+</div>
+<div class="cards">
+<article class="item"><h3>📚 إدارة المحتوى</h3><p>أضف كورسات ومحاضرات جديدة ونظّم محتوى الأكاديمية.</p><button class="mini" onclick="showTab('courses')">إدارة الكورسات</button></article>
+<article class="item"><h3>📝 الاختبارات</h3><p>أنشئ الاختبارات وأضف الأسئلة وحدد الإجابات الصحيحة ثم انشرها للطلاب.</p><button class="mini" onclick="showTab('exams')">إدارة الاختبارات</button></article>
+<article class="item"><h3>👥 متابعة الطلاب</h3><p>استعرض الطلاب الذين لديهم طلبات اشتراك في الكورسات.</p><button class="mini" onclick="showTab('students')">عرض الطلاب</button></article>
+</div>
+</section>
+<section class="content" id="courses">
+<div class="panel"><h2>إدارة الكورسات</h2><div class="table-wrap"><table>
+<thead><tr><th>اسم الكورس</th><th>المرحلة</th><th>السعر</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+<tbody id="coursesTable"><tr><td colspan="5" class="empty">جاري التحميل...</td></tr></tbody>
+</table></div></div>
+</section>
+<section class="content" id="add-course">
+<div class="panel">
+<h2 id="courseFormTitle">إضافة كورس جديد</h2><div id="courseMessage" class="message"></div>
+<form class="form-grid" id="courseForm">
+<input type="hidden" id="courseId">
+<div class="field"><label>اسم الكورس</label><input id="courseTitle" required placeholder="مثال: English Foundation"></div>
+<div class="field"><label>المرحلة الدراسية</label><select id="courseGrade" required><option value="">اختر المرحلة</option><option value="ابتدائي">ابتدائي</option><option value="إعدادي">إعدادي</option><option value="ثانوي">ثانوي</option></select></div>
+<div class="field"><label>السعر بالجنيه</label><input id="coursePrice" type="number" min="0" value="0" required></div>
+<div class="field"><label>نوع الكورس</label><select id="courseFree"><option value="false">مدفوع</option><option value="true">مجاني</option></select></div>
+<div class="field full"><label>وصف الكورس</label><textarea id="courseDescription" placeholder="اكتب وصفًا مختصرًا للكورس..."></textarea></div>
+<div class="field full">
+<label>الصورة المصغرة للكورس</label>
+<input id="courseThumbnailFile" type="file" accept="image/jpeg,image/png,image/webp">
+<div id="thumbnailPreview" class="upload-preview" style="display:none"></div>
+<label style="margin-top:10px">أو أدخل رابط صورة موجودة</label>
+<input id="courseThumbnail" type="url" placeholder="https://...">
+<small class="upload-help">الصيغ المدعومة: JPG وPNG وWEBP — الحد الأقصى 10 ميجابايت.</small>
+<div id="courseUploadStatus" class="upload-status" aria-live="polite"></div>
+</div>
+<div class="field full"><label>حالة الكورس</label><select id="coursePublished"><option value="true">نشر الكورس</option><option value="false">حفظ كمسودة</option></select></div>
+<div class="field full"><button class="btn primary" id="courseSubmit" type="submit">حفظ الكورس</button> <button class="btn" type="button" onclick="resetCourseForm()">إلغاء التعديل</button></div>
+</form>
+</div>
+</section>
+<section class="content" id="lessons">
+<div class="panel">
+<h2>إضافة محاضرة</h2><div id="lessonMessage" class="message"></div>
+<form class="form-grid" id="lessonForm">
+<div class="field"><label>الكورس</label><select id="lessonCourse" required><option value="">جاري تحميل الكورسات...</option></select></div>
+<div class="field"><label>اسم المحاضرة</label><input id="lessonTitle" required placeholder="عنوان الدرس"></div>
+<div class="field full">
+<label>رفع فيديو المحاضرة من الجهاز</label>
+<input id="lessonVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime">
+<small class="upload-help">الصيغ المدعومة: MP4 وWEBM وMOV — الحد الأقصى 100 ميجابايت.</small>
+<label style="margin-top:10px">أو أدخل رابط الفيديو</label>
+<input id="lessonVideo" type="url" placeholder="https://...">
+<div id="lessonUploadStatus" class="upload-status" aria-live="polite"></div>
+</div>
+<div class="field"><label>مدة المحاضرة</label><input id="lessonDuration" placeholder="مثال: 35 دقيقة"></div>
+<div class="field"><label>ترتيب المحاضرة</label><input id="lessonOrder" type="number" min="0" value="1"></div>
+<div class="field"><label>حالة المحاضرة</label><select id="lessonPublished"><option value="true">منشورة</option><option value="false">مسودة</option></select></div>
+<div class="field full"><label>وصف المحاضرة</label><textarea id="lessonDescription" placeholder="وصف مختصر للمحاضرة"></textarea></div>
+<div class="field full"><button class="btn primary" id="lessonSubmit" type="submit">إضافة المحاضرة</button></div>
+</form>
+</div>
+<div class="panel"><h2>المحاضرات الموجودة</h2><div class="table-wrap"><table>
+<thead><tr><th>اسم المحاضرة</th><th>الكورس</th><th>المدة</th><th>الحالة</th><th>إجراء</th></tr></thead>
+<tbody id="lessonsTable"><tr><td colspan="5" class="empty">اختر كورسًا لعرض محاضراته.</td></tr></tbody>
+</table></div></div>
+</section>
+<section class="content" id="exams">
+<div class="panel">
+<h2>إنشاء اختبار جديد</h2>
+<p class="muted" style="font-size:11px;line-height:1.8">أنشئ الاختبار أولًا، ثم أضف أسئلة اختيار من متعدد بأربعة اختيارات أو أسئلة مقالية. لن يظهر الاختبار للطلاب إلا بعد نشره.</p>
+<div id="examMessage" class="message"></div>
+<form class="form-grid" id="examForm">
+<div class="field full"><label>عنوان الاختبار</label><input id="examTitle" required maxlength="150" placeholder="مثال: اختبار الوحدة الأولى"></div>
+<div class="field full"><label>الكورس</label><select id="examCourse" required><option value="">جاري تحميل الكورسات...</option></select></div>
+<div class="field full"><label>وصف الاختبار (اختياري)</label><textarea id="examDescription" placeholder="اكتب وصفًا مختصرًا للاختبار"></textarea></div>
+<div class="field"><label>مدة الاختبار بالدقائق</label><input id="examDuration" type="number" min="1" max="600" value="30" required></div>
+<div class="field"><label>درجة النجاح</label><input id="examPassingMarks" type="number" min="0" value="0" required></div>
+<div class="field full"><button class="btn primary" id="examCreateButton" type="submit">إنشاء الاختبار والانتقال للأسئلة</button></div>
+</form>
+</div>
+
+<div class="panel" id="examQuestionPanel" style="display:none">
+<h2>إضافة أسئلة الاختبار</h2>
+<div class="exam-current">
+<div><strong id="activeExamTitle">—</strong></div>
+<div class="muted" style="font-size:11px;margin-top:5px">الأسئلة المضافة: <strong id="examQuestionCount">0</strong> — الدرجة النهائية: <strong id="examTotalMarks">0</strong></div>
+<div class="exam-question-list" id="examQuestionList"><div class="muted">لم تتم إضافة أسئلة بعد.</div></div>
+<div class="exam-actions">
+<button class="btn primary" id="publishExamButton" type="button" onclick="publishCurrentExam()" disabled>نشر الاختبار للطلاب</button>
+<button class="btn" type="button" onclick="resetExamWorkspace()">إنشاء اختبار آخر</button>
+</div>
+</div>
+
+<form class="form-grid" id="questionForm" style="margin-top:20px">
+<div class="field full"><label>نوع السؤال</label>
+<select id="questionType" onchange="toggleQuestionType()">
+<option value="multiple_choice">اختيار من متعدد</option>
+<option value="essay">سؤال مقالي</option>
+</select></div>
+<div class="field full"><label>نص السؤال</label><textarea id="questionText" required placeholder="اكتب السؤال هنا"></textarea></div>
+
+<div id="multipleChoiceFields" class="form-grid field full" style="padding:0">
+<div class="field"><label>الاختيار الأول</label><input id="questionOption1" required placeholder="الاختيار الأول"></div>
+<div class="field"><label>الاختيار الثاني</label><input id="questionOption2" required placeholder="الاختيار الثاني"></div>
+<div class="field"><label>الاختيار الثالث</label><input id="questionOption3" required placeholder="الاختيار الثالث"></div>
+<div class="field"><label>الاختيار الرابع</label><input id="questionOption4" required placeholder="الاختيار الرابع"></div>
+<div class="field full"><label>الإجابة الصحيحة</label><select id="questionCorrectAnswer" required>
+<option value="0">الاختيار الأول</option><option value="1">الاختيار الثاني</option>
+<option value="2">الاختيار الثالث</option><option value="3">الاختيار الرابع</option>
+</select></div>
+</div>
+
+<div id="essayFields" class="field full" style="display:none">
+<label>الإجابة النموذجية (اختياري)</label>
+<textarea id="questionModelAnswer" placeholder="اكتب الإجابة النموذجية لتكون مرجعًا عند التصحيح"></textarea>
+</div>
+
+<div class="field"><label>درجة السؤال</label><input id="questionMarks" type="number" min="1" value="1" required></div>
+<div class="field full"><button class="btn primary" id="questionSubmitButton" type="submit">إضافة السؤال</button></div>
+</form>
+<div class="notice">تأكد من إضافة جميع الأسئلة ومراجعة درجة النجاح قبل نشر الاختبار. بعد النشر لن يسمح النظام بإضافة أسئلة جديدة لهذا الاختبار.</div>
+</div>
+<div class="notice">يمكنك حاليًا إنشاء الاختبارات وإضافة الأسئلة ونشرها. تصحيح إجابات الطلاب وحفظ المحاولات والدرجات وعرض تقارير النتائج يحتاج إلى استكمال مسارات إضافية في الباك إند.</div>
+</section>
+<section class="content" id="attempts">
+<div class="panel">
+<h2>محاولات الاختبارات</h2>
+<p class="muted" style="font-size:12px">تابع إجابات الطلاب وصحح الأسئلة المقالية واعتمد النتائج.</p>
+<div class="exam-attempt-toolbar">
+<div class="exam-attempt-stats"><span>إجمالي المحاولات: <strong id="attemptsTotal">0</strong></span><span>بانتظار التصحيح: <strong id="attemptsPending">0</strong></span><span>تم التصحيح: <strong id="attemptsGraded">0</strong></span></div>
+<button class="btn" type="button" onclick="loadExamAttempts()">تحديث القائمة ↻</button>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th>الطالب</th><th>الاختبار</th><th>تاريخ التسليم</th><th>الحالة</th><th>الدرجة</th><th>الإجراءات</th></tr></thead>
+<tbody id="examAttemptsTable"><tr><td colspan="6" class="loading">اضغط على تبويب محاولات الاختبارات للتحميل.</td></tr></tbody>
+</table></div>
+<div id="attemptDetail" class="attempt-detail"></div>
+</div>
+</section>
+<section class="content" id="students">
+<div class="panel"><h2>طلبات اشتراك الطلاب</h2><p class="muted" style="font-size:11px;margin-bottom:15px">تظهر هنا بيانات الطلاب المرتبطة بطلبات الاشتراك المسجلة في الأكاديمية.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>اسم الطالب</th><th>البريد الإلكتروني</th><th>رقم الهاتف</th><th>طريقة التحويل</th><th>الرقم المحوَّل منه</th><th>إيصال التحويل</th><th>الكورس</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+<tbody id="studentsTable"><tr><td colspan="9" class="empty">جاري التحميل...</td></tr></tbody>
+</table></div></div>
+</section>
+<div class="notice">هذه اللوحة تتصل بالباك إند مباشرة. لا يمكن للطلاب تنفيذ عمليات الإدارة؛ إذ يتحقق السيرفر من صلاحية المدير عند تنفيذ العمليات المحمية.</div>
+</main>
+<div id="accessMessage" class="container"><div class="panel"><h2>جاري التحقق من صلاحية الدخول...</h2><p class="muted" style="font-size:12px">يرجى الانتظار.</p></div></div>
+<footer>© 2026 OSEN English Academy — لوحة إدارة المستر</footer>
+<script>
+const API_BASE_URL = "https://osen-backend.vercel.app";
+const token = localStorage.getItem("osenToken");
+let coursesData = [];
+let lessonsData = [];
+let enrollmentsData = [];
+let activeExam = null;
+let activeExamQuestions = [];
+
+function authHeaders(){
+    return {"Content-Type":"application/json","Authorization":"Bearer " + token};
+}
+async function apiRequest(path, options = {}){
+    const response = await fetch(API_BASE_URL + path,{...options,headers:{...authHeaders(),...(options.headers || {})}});
+    const data = await response.json().catch(() => ({}));
+    if(!response.ok) throw new Error(data.message || "حدث خطأ أثناء الاتصال بالسيرفر");
+    return data;
+}
+
+// رفع مباشر وآمن إلى Cloudinary بعد الحصول على توقيع من الباك إند
+async function uploadToCloudinary(file, resourceType, onProgress){
+    if(!file) throw new Error("لم يتم اختيار ملف");
+    const maxSize = resourceType === "image" ? 10 * 1024 * 1024 : 100 * 1024 * 1024;
+    if(file.size > maxSize){
+        throw new Error(resourceType === "image"
+            ? "حجم الصورة يجب ألا يتجاوز 10 ميجابايت."
+            : "حجم الفيديو يجب ألا يتجاوز 100 ميجابايت.");
+    }
+
+    const signed = await apiRequest("/api/upload/signature", {
+        method: "POST",
+        body: JSON.stringify({resourceType})
+    });
+
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("api_key", signed.apiKey);
+    formData.append("timestamp", signed.timestamp);
+    formData.append("folder", signed.folder);
+    formData.append("signature", signed.signature);
+
+    return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", `https://api.cloudinary.com/v1_1/${encodeURIComponent(signed.cloudName)}/${resourceType}/upload`);
+        xhr.upload.addEventListener("progress", event => {
+            if(event.lengthComputable && typeof onProgress === "function"){
+                onProgress(Math.round((event.loaded / event.total) * 100));
+            }
+        });
+        xhr.onload = () => {
+            let result = {};
+            try{ result = JSON.parse(xhr.responseText || "{}"); }catch(_error){}
+            if(xhr.status >= 200 && xhr.status < 300 && result.secure_url){
+                resolve(result);
+            }else{
+                reject(new Error(result.error?.message || "فشل رفع الملف إلى Cloudinary."));
+            }
+        };
+        xhr.onerror = () => reject(new Error("تعذر الاتصال بخدمة رفع الملفات."));
+        xhr.send(formData);
+    });
+}
+
+function showUploadStatus(id, message){
+    const element = document.getElementById(id);
+    if(element) element.textContent = message;
+}
+
+function setThumbnailPreview(url){
+    const box = document.getElementById("thumbnailPreview");
+    box.innerHTML = "";
+    if(!url){ box.style.display = "none"; return; }
+    const image = document.createElement("img");
+    image.src = url;
+    image.alt = "معاينة الصورة المصغرة";
+    box.appendChild(image);
+    box.style.display = "block";
+}
+
+document.getElementById("courseThumbnailFile").addEventListener("change", function(){
+    const file = this.files[0];
+    if(file){
+        if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+            this.value="";
+            showUploadStatus("courseUploadStatus", "نوع الصورة غير مدعوم. اختر JPG أو PNG أو WEBP.");
+            return;
+        }
+        setThumbnailPreview(URL.createObjectURL(file));
+        showUploadStatus("courseUploadStatus", "تم اختيار الصورة، سيتم رفعها عند حفظ الكورس.");
+    }else{
+        setThumbnailPreview(document.getElementById("courseThumbnail").value);
+        showUploadStatus("courseUploadStatus", "");
+    }
+});
+document.getElementById("courseThumbnail").addEventListener("input", function(){
+    if(!document.getElementById("courseThumbnailFile").files[0]) setThumbnailPreview(this.value.trim());
+});
+document.getElementById("lessonVideoFile").addEventListener("change", function(){
+    const file = this.files[0];
+    if(file && !["video/mp4","video/webm","video/quicktime"].includes(file.type)){
+        this.value="";
+        showUploadStatus("lessonUploadStatus", "نوع الفيديو غير مدعوم. اختر MP4 أو WEBM أو MOV.");
+        return;
+    }
+    showUploadStatus("lessonUploadStatus", file ? `تم اختيار الفيديو: ${file.name}` : "");
+});
+
+function showMessage(id,message,type="success"){
+    const box=document.getElementById(id);
+    box.className="message "+type;
+    box.textContent=message;
+    box.style.display="block";
+}
+function hideMessage(id){
+    const box=document.getElementById(id);
+    box.style.display="none";
+    box.textContent="";
+}
+function showGlobalMessage(message,type="success"){showMessage("globalMessage",message,type);}
+function showTab(id,button){
+    document.querySelectorAll(".content").forEach(el=>el.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(el=>el.classList.remove("active"));
+    const target=document.getElementById(id);
+    if(target)target.classList.add("active");
+    const tab=button||document.querySelector(`[data-tab="${id}"]`);
+    if(tab)tab.classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+    if(id==="courses")loadCourses();
+    if(id==="lessons")loadLessonsForSelectedCourse();
+    if(id==="students")loadEnrollments();
+    if(id==="attempts")loadExamAttempts();
+}
+function logout(){
+    localStorage.removeItem("osenToken");
+    localStorage.removeItem("osenUser");
+    window.location.replace("account.html");
+}
+function escapeHTML(value){
+    return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
+}
+function statusLabel(status){
+    if(status==="approved")return '<span class="status">مقبول</span>';
+    if(status==="rejected")return '<span class="status rejected">مرفوض</span>';
+    return '<span class="status pending">قيد المراجعة</span>';
+}
+
+function paymentMethodLabel(method){
+    const methods={
+        vodafone_cash:"فودافون كاش",
+        etisalat_cash:"اتصالات كاش",
+        orange_cash:"أورنج كاش",
+        instapay:"إنستا باي"
+    };
+    return methods[method]||'<span class="payment-muted">غير محدد</span>';
+}
+function paymentReceiptLink(url){
+    if(!url)return '<span class="payment-muted">لا يوجد إيصال</span>';
+    try{
+        const parsed=new URL(url);
+        if(parsed.protocol!=="https:"||parsed.hostname!=="res.cloudinary.com"){
+            return '<span class="payment-muted">رابط غير صالح</span>';
+        }
+        return `<a class="receipt-link" href="${escapeHTML(parsed.href)}" target="_blank" rel="noopener noreferrer">📄 عرض الإيصال</a>`;
+    }catch(error){
+        return '<span class="payment-muted">لا يوجد إيصال</span>';
+    }
+}
+
+// ==================== إدارة الاختبارات ====================
+
+function renderExamQuestions(){
+    const list = document.getElementById("examQuestionList");
+    const count = document.getElementById("examQuestionCount");
+    const total = document.getElementById("examTotalMarks");
+    const publishButton = document.getElementById("publishExamButton");
+
+    count.textContent = activeExamQuestions.length;
+    total.textContent = activeExam ? (activeExam.totalMarks || 0) : 0;
+
+    if (!activeExamQuestions.length) {
+        list.innerHTML = '<div class="muted">لم تتم إضافة أسئلة بعد.</div>';
+        publishButton.disabled = true;
+        return;
+    }
+
+    list.innerHTML = activeExamQuestions.map((question, index) => `
+        <div class="exam-question">
+            <strong>السؤال ${index + 1}: ${escapeHTML(question.questionText)}</strong><br>
+            <small>النوع: ${question.type === "essay" ? "مقالي" : "اختيار من متعدد"}</small><br>
+            ${question.type === "essay"
+                ? '<small>إجابة كتابية من الطالب</small>'
+                : `<small>${(question.options || []).map((option, optionIndex) =>
+                    `${optionIndex + 1}) ${escapeHTML(option)}`
+                ).join(" — ")}</small><br>`}
+            <small>الدرجة: ${escapeHTML(question.marks)}</small>
+        </div>
+    `).join("");
+
+    publishButton.disabled = !!activeExam.isPublished;
+    if (activeExam.isPublished) {
+        publishButton.textContent = "تم نشر الاختبار";
+    } else {
+        publishButton.textContent = "نشر الاختبار للطلاب";
+    }
+}
+
+function toggleQuestionType(){
+    const type = document.getElementById("questionType").value;
+    const mcqFields = document.getElementById("multipleChoiceFields");
+    const essayFields = document.getElementById("essayFields");
+    const mcqInputs = mcqFields.querySelectorAll("input,select");
+
+    mcqFields.style.display = type === "multiple_choice" ? "grid" : "none";
+    essayFields.style.display = type === "essay" ? "block" : "none";
+
+    mcqInputs.forEach(input => {
+        input.required = type === "multiple_choice";
+    });
+}
+
+function resetExamWorkspace(){
+    activeExam = null;
+    activeExamQuestions = [];
+    document.getElementById("examForm").reset();
+    document.getElementById("examDuration").value = 30;
+    document.getElementById("examPassingMarks").value = 0;
+    document.getElementById("questionForm").reset();
+    toggleQuestionType();
+    document.getElementById("examQuestionPanel").style.display = "none";
+    document.getElementById("questionForm").querySelectorAll("input,textarea,select,button").forEach(element => {
+        element.disabled = false;
+    });
+    document.getElementById("examCreateButton").disabled = false;
+    document.getElementById("examCreateButton").textContent = "إنشاء الاختبار والانتقال للأسئلة";
+    hideMessage("examMessage");
+}
+
+document.getElementById("examForm").addEventListener("submit", async function(event){
+    event.preventDefault();
+    hideMessage("examMessage");
+
+    const button = document.getElementById("examCreateButton");
+    const duration = Number(document.getElementById("examDuration").value);
+    const passingMarks = Number(document.getElementById("examPassingMarks").value);
+
+    if (!Number.isInteger(duration) || duration < 1 || duration > 600 ||
+        !Number.isFinite(passingMarks) || passingMarks < 0) {
+        showMessage("examMessage", "راجع مدة الاختبار ودرجة النجاح.", "error");
+        return;
+    }
+
+    const payload = {
+        title: document.getElementById("examTitle").value.trim(),
+        course: document.getElementById("examCourse").value,
+        description: document.getElementById("examDescription").value.trim(),
+        duration,
+        passingMarks
+    };
+
+    if (!payload.title || !payload.course) {
+        showMessage("examMessage", "اكتب عنوان الاختبار واختر الكورس.", "error");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "جاري إنشاء الاختبار...";
+
+    try {
+        const result = await apiRequest("/api/exams", {
+            method: "POST",
+            body: JSON.stringify(payload)
+        });
+
+        activeExam = result.exam;
+        activeExamQuestions = [];
+        document.getElementById("activeExamTitle").textContent = activeExam.title;
+        document.getElementById("examQuestionPanel").style.display = "block";
+        renderExamQuestions();
+        showMessage("examMessage", "تم إنشاء الاختبار. أضف الأسئلة من القسم التالي.");
+        document.getElementById("questionText").focus();
+    } catch(error) {
+        showMessage("examMessage", error.message, "error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "إنشاء الاختبار والانتقال للأسئلة";
+    }
+});
+
+document.getElementById("questionForm").addEventListener("submit", async function(event){
+    event.preventDefault();
+
+    if (!activeExam || activeExam.isPublished) {
+        showMessage("examMessage", "أنشئ اختبارًا جديدًا قبل إضافة الأسئلة.", "error");
+        return;
+    }
+
+    const type = document.getElementById("questionType").value;
+    const options = [
+        document.getElementById("questionOption1").value.trim(),
+        document.getElementById("questionOption2").value.trim(),
+        document.getElementById("questionOption3").value.trim(),
+        document.getElementById("questionOption4").value.trim()
+    ];
+
+    const correctAnswer = Number(document.getElementById("questionCorrectAnswer").value);
+    const modelAnswer = document.getElementById("questionModelAnswer").value.trim();
+    const marks = Number(document.getElementById("questionMarks").value);
+    const questionText = document.getElementById("questionText").value.trim();
+
+    const invalidMCQ = type === "multiple_choice" &&
+        (options.some(option => !option) ||
+         !Number.isInteger(correctAnswer) || correctAnswer < 0 || correctAnswer > 3);
+
+    if (!questionText || invalidMCQ || !Number.isInteger(marks) || marks < 1) {
+        showMessage("examMessage", "راجع نص السؤال والاختيارات والدرجة.", "error");
+        return;
+    }
+
+    const button = document.getElementById("questionSubmitButton");
+    button.disabled = true;
+    button.textContent = "جاري إضافة السؤال...";
+
+    try {
+        const payload = type === "multiple_choice"
+            ? {questionText, type, options, correctAnswer, marks}
+            : {questionText, type, modelAnswer, marks};
+
+        const result = await apiRequest(`/api/exams/${activeExam._id}/questions`, {
+            method: "POST",
+            body: JSON.stringify(payload)
+        });
+
+        activeExam.totalMarks = result.totalMarks;
+        activeExamQuestions.push(result.question);
+        this.reset();
+        document.getElementById("questionMarks").value = 1;
+        document.getElementById("questionCorrectAnswer").value = "0";
+        document.getElementById("questionType").value = "multiple_choice";
+        toggleQuestionType();
+        renderExamQuestions();
+        showMessage("examMessage", "تمت إضافة السؤال بنجاح.");
+    } catch(error) {
+        showMessage("examMessage", error.message, "error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "إضافة السؤال";
+    }
+});
+
+async function publishCurrentExam(){
+    if (!activeExam || activeExamQuestions.length === 0) {
+        showMessage("examMessage", "أضف سؤالًا واحدًا على الأقل قبل نشر الاختبار.", "error");
+        return;
+    }
+
+    if (activeExam.passingMarks > activeExam.totalMarks) {
+        showMessage("examMessage", "درجة النجاح لا يمكن أن تتجاوز الدرجة النهائية للاختبار.", "error");
+        return;
+    }
+
+    if (!confirm("هل تريد نشر الاختبار للطلاب؟ تأكد من مراجعة الأسئلة ودرجاتها.")) return;
+
+    const button = document.getElementById("publishExamButton");
+    button.disabled = true;
+    button.textContent = "جاري النشر...";
+
+    try {
+        const result = await apiRequest(`/api/exams/${activeExam._id}/publish`, {
+            method: "PATCH"
+        });
+
+        activeExam = result.exam || {...activeExam, isPublished: true};
+        renderExamQuestions();
+        document.getElementById("questionForm").querySelectorAll("input,textarea,select,button").forEach(element => {
+            element.disabled = true;
+        });
+        showMessage("examMessage", "تم نشر الاختبار بنجاح وأصبح متاحًا للطلاب.");
+    } catch(error) {
+        button.disabled = false;
+        button.textContent = "نشر الاختبار للطلاب";
+        showMessage("examMessage", error.message, "error");
+    }
+}
+
+
+let examAttemptsData = [];
+let currentAttemptDetail = null;
+
+function attemptStatusLabel(status){
+    if(status==="graded")return '<span class="status">تم التصحيح</span>';
+    return '<span class="status pending">بانتظار التصحيح</span>';
+}
+function formatAttemptDate(value){
+    if(!value)return "—";
+    const date=new Date(value);
+    return Number.isNaN(date.getTime())?"—":date.toLocaleString("ar-EG");
+}
+function attemptScoreText(attempt){
+    const score=attempt.totalScore;
+    const max=attempt.maxScore;
+    if(score===undefined||score===null)return "لم تُعتمد";
+    return `${escapeHTML(score)}${max!==undefined&&max!==null?` / ${escapeHTML(max)}`:""}`;
+}
+async function loadExamAttempts(){
+    const table=document.getElementById("examAttemptsTable");
+    table.innerHTML='<tr><td colspan="6" class="loading">جاري تحميل المحاولات...</td></tr>';
+    try{
+        const data=await apiRequest("/api/exam-attempts/admin/all");
+        examAttemptsData=Array.isArray(data.attempts)?data.attempts:[];
+        const pending=examAttemptsData.filter(item=>item.status!=="graded").length;
+        document.getElementById("attemptsTotal").textContent=examAttemptsData.length;
+        document.getElementById("attemptsPending").textContent=pending;
+        document.getElementById("attemptsGraded").textContent=examAttemptsData.length-pending;
+        table.innerHTML=examAttemptsData.length?examAttemptsData.map(item=>`
+            <tr><td>${escapeHTML(item.student?.name||item.student?.email||"طالب")}</td>
+            <td>${escapeHTML(item.exam?.title||"اختبار محذوف")}</td>
+            <td>${formatAttemptDate(item.submittedAt)}</td><td>${attemptStatusLabel(item.status)}</td>
+            <td>${attemptScoreText(item)}</td>
+            <td><button class="mini" onclick="openAttemptDetail('${item._id}')">عرض التفاصيل</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty">لا توجد محاولات اختبارات حتى الآن.</td></tr>';
+    }catch(error){table.innerHTML=`<tr><td colspan="6" class="empty">${escapeHTML(error.message)}</td></tr>`;}
+}
+function getOptionText(question,selected){
+    if(selected===undefined||selected===null||selected==="")return "لم يختر إجابة";
+    if(Array.isArray(question?.options)){
+        const found=question.options.find((option,index)=>{
+            const value=typeof option==="object"?(option.value??option.text??option.label??option._id):option;
+            return String(value)===String(selected)||String(index+1)===String(selected)||String(index)===String(selected);
+        });
+        if(found!==undefined)return typeof found==="object"?(found.text??found.label??found.value??JSON.stringify(found)):String(found);
+    }
+    return String(selected);
+}
+function renderAttemptAnswer(answer,index){
+    const question=answer.question||{};
+    const type=question.type||question.questionType||"";
+    const isEssay=type==="essay";
+    const max=Number(question.marks??answer.maxMarks??0);
+    const studentAnswer=isEssay?(answer.textAnswer||"لم يكتب الطالب إجابة"):getOptionText(question,answer.selectedOption);
+    const modelAnswer=question.modelAnswer||question.correctAnswer||"غير محددة";
+    const pendingEssay=isEssay&&!answer.isGraded;
+    const questionId=question._id||answer.question;
+    const gradeInputId=`grade-${questionId}`;
+    return `<article class="answer-card">
+        <h3>السؤال ${index+1} — ${isEssay?"مقالي":"اختيار من متعدد"}</h3>
+        <p>${escapeHTML(question.questionText||question.text||"نص السؤال غير متاح")}</p>
+        <p class="answer-meta">الدرجة القصوى: ${escapeHTML(max)}</p>
+        <p class="student-answer"><strong>إجابة الطالب:</strong> ${escapeHTML(studentAnswer)}</p>
+        ${isEssay?`<p class="correct-answer"><strong>الإجابة النموذجية:</strong> ${escapeHTML(modelAnswer)}</p>`:
+        `<p><strong>نتيجة الإجابة:</strong> ${answer.isCorrect===true?'<span class="correct-answer">صحيحة</span>':answer.isCorrect===false?'<span style="color:#f19b9b">غير صحيحة</span>':'غير محددة'}</p>`}
+        ${pendingEssay?`<div class="grade-row"><label for="${escapeHTML(gradeInputId)}">درجة الطالب (من ${escapeHTML(max)}):</label><input class="grade-input essay-grade" id="${escapeHTML(gradeInputId)}" data-question-id="${escapeHTML(questionId)}" data-max="${escapeHTML(max)}" type="number" min="0" max="${escapeHTML(max)}" step="0.5" required placeholder="0 - ${escapeHTML(max)}"></div>`:
+        (isEssay?`<p class="answer-meta">الدرجة المعتمدة: ${escapeHTML(answer.awardedMarks??0)} / ${escapeHTML(max)}</p>`:"")}
+    </article>`;
+}
+async function openAttemptDetail(id){
+    const box=document.getElementById("attemptDetail");
+    box.innerHTML='<div class="panel muted">جاري تحميل تفاصيل المحاولة...</div>';
+    try{
+        const data=await apiRequest("/api/exam-attempts/admin/"+id);
+        const attempt=data.attempt;
+        if(!attempt)throw new Error("لم يتم العثور على تفاصيل المحاولة.");
+        currentAttemptDetail=attempt;
+        const answers=Array.isArray(attempt.answers)?attempt.answers:[];
+        const pendingEssays=answers.filter(answer=>(answer.question?.type||answer.question?.questionType)==="essay"&&!answer.isGraded);
+        box.innerHTML=`<div class="panel">
+            <div class="exam-attempt-toolbar"><div><h2>تفاصيل المحاولة</h2><p class="muted">${escapeHTML(attempt.student?.name||"طالب")} — ${escapeHTML(attempt.exam?.title||"اختبار")}</p></div><button class="btn" type="button" onclick="document.getElementById('attemptDetail').innerHTML=''">إغلاق التفاصيل</button></div>
+            <div class="exam-attempt-stats"><span>تاريخ التسليم: ${formatAttemptDate(attempt.submittedAt)}</span><span>الحالة: ${attemptStatusLabel(attempt.status)}</span><span>الدرجة: ${attemptScoreText(attempt)}</span></div>
+            ${answers.length?answers.map(renderAttemptAnswer).join(""):'<p class="muted">لا توجد إجابات مسجلة في هذه المحاولة.</p>'}
+            ${attempt.status==="graded"?'<p class="correct-answer">تم اعتماد النتيجة بالفعل، ولا يمكن إعادة التصحيح.</p>':
+            pendingEssays.length?`<div class="grade-row"><button class="btn primary" id="submitAttemptGrade" onclick="submitAttemptGrade('${attempt._id}')">اعتماد التصحيح وإرسال النتيجة</button></div>`:
+            '<p class="muted">لا توجد إجابات مقالية معلّقة للتصحيح في هذه المحاولة. لم يتم إرسال طلب اعتماد فارغ.</p>'}
+            <div id="attemptGradeMessage" class="message"></div>
+        </div>`;
+        box.scrollIntoView({behavior:"smooth",block:"start"});
+    }catch(error){box.innerHTML=`<div class="panel"><p class="muted">${escapeHTML(error.message)}</p></div>`;}
+}
+async function submitAttemptGrade(id){
+    const inputs=[...document.querySelectorAll("#attemptDetail .essay-grade")];
+    if(!inputs.length){showGlobalMessage("لا توجد درجات مقالية مطلوبة للتصحيح.","error");return;}
+    const answers=[];
+    for(const input of inputs){
+        const value=input.value.trim(), marks=Number(value), max=Number(input.dataset.max);
+        if(value===""||!Number.isFinite(marks)||marks<0||marks>max){
+            input.focus();showMessage("attemptGradeMessage",`أدخل درجة صحيحة بين 0 و ${max} لكل سؤال مقالي.`,"error");return;
+        }
+        answers.push({questionId:input.dataset.questionId,marksAwarded:marks});
+    }
+    const button=document.getElementById("submitAttemptGrade");
+    button.disabled=true;button.textContent="جاري اعتماد النتيجة...";
+    try{
+        await apiRequest("/api/exam-attempts/"+id+"/grade",{method:"PATCH",body:JSON.stringify({answers})});
+        await loadExamAttempts();
+        await openAttemptDetail(id);
+        showGlobalMessage("تم تصحيح الاختبار واعتماد النتيجة وإرسال إشعار للطالب بنجاح.");
+    }catch(error){
+        showMessage("attemptGradeMessage",error.message,"error");
+        button.disabled=false;button.textContent="اعتماد التصحيح وإرسال النتيجة";
+    }
+}
+
+
+async function verifyAdmin(){
+    if(!token){window.location.replace("account.html");return;}
+    try{
+        const data=await apiRequest("/api/auth/me");
+        const user=data.user;
+        if(!user||user.role!=="admin"){
+            document.getElementById("accessMessage").innerHTML='<div class="panel"><h2>غير مسموح بالدخول</h2><p class="muted">هذه الصفحة مخصصة للمدير فقط.</p><button class="btn" onclick="logout()">تسجيل الخروج</button></div>';
+            return;
+        }
+        document.getElementById("adminName").textContent=user.name||"مدير الأكاديمية";
+        document.getElementById("accessMessage").style.display="none";
+        document.getElementById("adminContent").style.display="block";
+        await loadDashboardData();
+    }catch(error){
+        document.getElementById("accessMessage").innerHTML='<div class="panel"><h2>تعذر التحقق من الحساب</h2><p class="muted">'+escapeHTML(error.message)+'</p><button class="btn" onclick="logout()">العودة لتسجيل الدخول</button></div>';
+    }
+}
+async function loadDashboardData(){await Promise.allSettled([loadCourses(),loadEnrollments()]);}
+async function loadCourses(){
+    const table=document.getElementById("coursesTable");
+    table.innerHTML='<tr><td colspan="5" class="loading">جاري تحميل الكورسات...</td></tr>';
+    try{
+        coursesData=await apiRequest("/api/courses");
+        if(!Array.isArray(coursesData))coursesData=[];
+        document.getElementById("coursesCount").textContent=coursesData.filter(course=>course.isPublished).length;
+        table.innerHTML=coursesData.length?coursesData.map(course=>`
+            <tr>
+                <td>${escapeHTML(course.title)}</td><td>${escapeHTML(course.grade)}</td>
+                <td>${course.isFree?"مجاني":escapeHTML(course.price)+" جنيه"}</td>
+                <td>${course.isPublished?'<span class="status">منشور</span>':'<span class="status pending">مسودة</span>'}</td>
+                <td><div class="actions">
+                    <button class="mini" onclick="editCourse('${course._id}')">تعديل</button>
+                    <button class="mini" onclick="toggleCourse('${course._id}',${!course.isPublished})">${course.isPublished?"إخفاء":"نشر"}</button>
+                    <button class="mini danger" onclick="deleteCourse('${course._id}')">حذف</button>
+                </div></td>
+            </tr>`).join(""):'<tr><td colspan="5" class="empty">لا توجد كورسات حتى الآن.</td></tr>';
+        updateCourseSelect();
+    }catch(error){table.innerHTML=`<tr><td colspan="5" class="empty">${escapeHTML(error.message)}</td></tr>`;}
+}
+function updateCourseSelect(){
+    const select=document.getElementById("lessonCourse");
+    const previous=select.value;
+    select.innerHTML='<option value="">اختر الكورس</option>'+coursesData.map(course=>`<option value="${course._id}">${escapeHTML(course.title)}</option>`).join("");
+    if(previous)select.value=previous;
+
+    const examSelect = document.getElementById("examCourse");
+    if (examSelect) {
+        const previousExamCourse = examSelect.value;
+        examSelect.innerHTML = '<option value="">اختر الكورس</option>' +
+            coursesData.map(course => `<option value="${course._id}">${escapeHTML(course.title)}</option>`).join("");
+        if (previousExamCourse) examSelect.value = previousExamCourse;
+    }
+}
+function editCourse(id){
+    const course=coursesData.find(item=>item._id===id);
+    if(!course)return;
+    document.getElementById("courseId").value=course._id;
+    document.getElementById("courseTitle").value=course.title||"";
+    document.getElementById("courseGrade").value=course.grade||"";
+    document.getElementById("coursePrice").value=course.price??0;
+    document.getElementById("courseFree").value=String(!!course.isFree);
+    document.getElementById("courseDescription").value=course.description||"";
+    document.getElementById("courseThumbnail").value=course.thumbnail||"";
+    document.getElementById("courseThumbnailFile").value="";
+    setThumbnailPreview(course.thumbnail||"");
+    showUploadStatus("courseUploadStatus", "");
+    document.getElementById("coursePublished").value=String(!!course.isPublished);
+    document.getElementById("courseFormTitle").textContent="تعديل الكورس";
+    document.getElementById("courseSubmit").textContent="حفظ التعديلات";
+    hideMessage("courseMessage");
+    showTab("add-course");
+}
+function resetCourseForm(){
+    document.getElementById("courseForm").reset();
+    document.getElementById("courseId").value="";
+    document.getElementById("courseFormTitle").textContent="إضافة كورس جديد";
+    document.getElementById("courseSubmit").textContent="حفظ الكورس";
+    document.getElementById("coursePrice").value=0;
+    document.getElementById("courseThumbnailFile").value="";
+    setThumbnailPreview("");
+    showUploadStatus("courseUploadStatus", "");
+    hideMessage("courseMessage");
+}
+document.getElementById("courseForm").addEventListener("submit",async function(event){
+    event.preventDefault();hideMessage("courseMessage");
+    const id=document.getElementById("courseId").value;
+    const isFree=document.getElementById("courseFree").value==="true";
+    const button=document.getElementById("courseSubmit");
+    button.disabled=true;button.textContent="جاري الحفظ...";
+    try{
+        let thumbnail=document.getElementById("courseThumbnail").value.trim();
+        const imageFile=document.getElementById("courseThumbnailFile").files[0];
+        if(imageFile){
+            showUploadStatus("courseUploadStatus", "جاري تجهيز رفع الصورة...");
+            const uploadedImage=await uploadToCloudinary(imageFile,"image",percent=>{
+                showUploadStatus("courseUploadStatus", `جاري رفع الصورة: ${percent}%`);
+            });
+            thumbnail=uploadedImage.secure_url;
+        }
+        const course={
+            title:document.getElementById("courseTitle").value.trim(),
+            grade:document.getElementById("courseGrade").value,
+            price:isFree?0:Number(document.getElementById("coursePrice").value),
+            isFree,description:document.getElementById("courseDescription").value.trim(),
+            thumbnail,
+            isPublished:document.getElementById("coursePublished").value==="true"
+        };
+        showUploadStatus("courseUploadStatus", "جاري حفظ بيانات الكورس...");
+        await apiRequest(id?"/api/courses/"+id:"/api/courses",{method:id?"PUT":"POST",body:JSON.stringify(course)});
+        showMessage("courseMessage",id?"تم تحديث الكورس بنجاح.":"تمت إضافة الكورس بنجاح.");
+        resetCourseForm();await loadCourses();
+    }catch(error){showMessage("courseMessage",error.message,"error");}
+    finally{button.disabled=false;button.textContent=document.getElementById("courseId").value?"حفظ التعديلات":"حفظ الكورس";}
+});
+async function toggleCourse(id,isPublished){
+    const course=coursesData.find(item=>item._id===id);if(!course)return;
+    if(!confirm(isPublished?"هل تريد نشر هذا الكورس؟":"هل تريد إخفاء هذا الكورس؟"))return;
+    try{
+        await apiRequest("/api/courses/"+id,{method:"PUT",body:JSON.stringify({...course,isPublished})});
+        showGlobalMessage("تم تحديث حالة الكورس.");await loadCourses();
+    }catch(error){showGlobalMessage(error.message,"error");}
+}
+async function deleteCourse(id){
+    if(!confirm("هل أنت متأكد من حذف هذا الكورس؟"))return;
+    try{
+        await apiRequest("/api/courses/"+id,{method:"DELETE"});
+        showGlobalMessage("تم حذف الكورس.");await loadCourses();
+    }catch(error){showGlobalMessage(error.message,"error");}
+}
+document.getElementById("lessonForm").addEventListener("submit",async function(event){
+    event.preventDefault();hideMessage("lessonMessage");
+    const button=document.getElementById("lessonSubmit");
+    button.disabled=true;button.textContent="جاري الإضافة...";
+    try{
+        let videoUrl=document.getElementById("lessonVideo").value.trim();
+        const videoFile=document.getElementById("lessonVideoFile").files[0];
+        if(videoFile){
+            showUploadStatus("lessonUploadStatus", "جاري تجهيز رفع الفيديو...");
+            const uploadedVideo=await uploadToCloudinary(videoFile,"video",percent=>{
+                showUploadStatus("lessonUploadStatus", `جاري رفع الفيديو: ${percent}%`);
+            });
+            videoUrl=uploadedVideo.secure_url;
+        }
+        if(!videoUrl){
+            throw new Error("اختر فيديو من جهازك أو أدخل رابط الفيديو أولًا.");
+        }
+        const lesson={
+            course:document.getElementById("lessonCourse").value,
+            title:document.getElementById("lessonTitle").value.trim(),
+            videoUrl,
+            duration:document.getElementById("lessonDuration").value.trim(),
+            order:Number(document.getElementById("lessonOrder").value||1),
+            description:document.getElementById("lessonDescription").value.trim(),
+            isPublished:document.getElementById("lessonPublished").value==="true"
+        };
+        showUploadStatus("lessonUploadStatus", "جاري حفظ بيانات المحاضرة...");
+        await apiRequest("/api/lessons",{method:"POST",body:JSON.stringify(lesson)});
+        showMessage("lessonMessage","تمت إضافة المحاضرة بنجاح.");
+        this.reset();document.getElementById("lessonOrder").value=1;
+        showUploadStatus("lessonUploadStatus", "");
+        await loadLessonsForSelectedCourse();
+    }catch(error){showMessage("lessonMessage",error.message,"error");}
+    finally{button.disabled=false;button.textContent="إضافة المحاضرة";}
+});
+async function loadLessonsForSelectedCourse(){
+    const courseId=document.getElementById("lessonCourse").value;
+    const table=document.getElementById("lessonsTable");
+    if(!courseId){
+        table.innerHTML='<tr><td colspan="5" class="empty">اختر كورسًا أولًا لعرض محاضراته.</td></tr>';
+        document.getElementById("lessonsCount").textContent="0";return;
+    }
+    table.innerHTML='<tr><td colspan="5" class="loading">جاري تحميل المحاضرات...</td></tr>';
+    try{
+        lessonsData=await apiRequest("/api/lessons/course/"+courseId);
+        if(!Array.isArray(lessonsData))lessonsData=[];
+        table.innerHTML=lessonsData.length?lessonsData.map(lesson=>`
+            <tr><td>${escapeHTML(lesson.title)}</td><td>${escapeHTML(lesson.course?.title||"—")}</td>
+            <td>${escapeHTML(lesson.duration||"—")}</td>
+            <td>${lesson.isPublished?'<span class="status">منشورة</span>':'<span class="status pending">مسودة</span>'}</td>
+            <td><button class="mini danger" onclick="deleteLesson('${lesson._id}')">حذف</button></td></tr>`).join(""):'<tr><td colspan="5" class="empty">لا توجد محاضرات منشورة لهذا الكورس.</td></tr>';
+        document.getElementById("lessonsCount").textContent=lessonsData.length;
+    }catch(error){table.innerHTML=`<tr><td colspan="5" class="empty">${escapeHTML(error.message)}</td></tr>`;}
+}
+document.getElementById("lessonCourse").addEventListener("change",loadLessonsForSelectedCourse);
+async function deleteLesson(id){
+    if(!confirm("هل تريد حذف هذه المحاضرة؟"))return;
+    try{
+        await apiRequest("/api/lessons/"+id,{method:"DELETE"});
+        showGlobalMessage("تم حذف المحاضرة.");await loadLessonsForSelectedCourse();
+    }catch(error){showGlobalMessage(error.message,"error");}
+}
+async function loadEnrollments(){
+    const recent=document.getElementById("recentEnrollments");
+    const students=document.getElementById("studentsTable");
+    recent.innerHTML='<tr><td colspan="5" class="loading">جاري تحميل الطلبات...</td></tr>';
+    students.innerHTML='<tr><td colspan="9" class="loading">جاري تحميل الطلاب...</td></tr>';
+    try{
+        enrollmentsData=await apiRequest("/api/enrollments/admin/all");
+        if(!Array.isArray(enrollmentsData))enrollmentsData=[];
+        document.getElementById("pendingCount").textContent=enrollmentsData.filter(item=>item.status==="pending").length;
+        const uniqueStudents=new Set(enrollmentsData.filter(item=>item.student?._id).map(item=>item.student._id));
+        document.getElementById("studentsCount").textContent=uniqueStudents.size;
+
+        recent.innerHTML=enrollmentsData.length?enrollmentsData.slice(0,8).map(item=>`
+            <tr><td>${escapeHTML(item.student?.name||"طالب")}</td><td>${escapeHTML(item.course?.title||"كورس محذوف")}</td>
+            <td>${item.createdAt?new Date(item.createdAt).toLocaleDateString("ar-EG"):"—"}</td>
+            <td>${statusLabel(item.status)}</td><td>${enrollmentActions(item)}</td></tr>`).join(""):'<tr><td colspan="5" class="empty">لا توجد طلبات اشتراك حتى الآن.</td></tr>';
+
+        students.innerHTML=enrollmentsData.length?enrollmentsData.map(item=>`
+            <tr>
+                <td>${escapeHTML(item.student?.name||"—")}</td>
+                <td>${escapeHTML(item.student?.email||"—")}</td>
+                <td>${escapeHTML(item.student?.phone||"—")}</td>
+                <td>${paymentMethodLabel(item.paymentMethod)}</td>
+                <td>${escapeHTML(item.senderPhone||"—")}</td>
+                <td>${paymentReceiptLink(item.paymentProof)}</td>
+                <td>${escapeHTML(item.course?.title||"—")}</td>
+                <td>${statusLabel(item.status)}</td>
+                <td>${enrollmentActions(item)}</td>
+            </tr>`).join(""):'<tr><td colspan="9" class="empty">لا توجد بيانات اشتراكات.</td></tr>';
+    }catch(error){
+        recent.innerHTML=`<tr><td colspan="5" class="empty">${escapeHTML(error.message)}</td></tr>`;
+        students.innerHTML=`<tr><td colspan="9" class="empty">${escapeHTML(error.message)}</td></tr>`;
+    }
+}
+function enrollmentActions(item){
+    if(item.status!=="pending")return '<span class="muted">تمت المراجعة</span>';
+    return `<div class="actions"><button class="mini" onclick="updateEnrollment('${item._id}','approved')">موافقة</button><button class="mini danger" onclick="updateEnrollment('${item._id}','rejected')">رفض</button></div>`;
+}
+async function updateEnrollment(id,status){
+    const confirmation=status==="approved"?"هل تريد الموافقة على طلب الاشتراك؟":"هل تريد رفض طلب الاشتراك؟";
+    if(!confirm(confirmation))return;
+    try{
+        await apiRequest("/api/enrollments/"+id+"/status",{method:"PATCH",body:JSON.stringify({status})});
+        showGlobalMessage(status==="approved"?"تمت الموافقة على الاشتراك.":"تم رفض الاشتراك.");
+        await loadEnrollments();
+    }catch(error){showGlobalMessage(error.message,"error");}
+}
+verifyAdmin();
+</script>
+</body>
+</html>
