@@ -82,6 +82,11 @@ button{font-family:inherit}
 }
 .nav a{transition:color .2s}
 .nav a:hover{color:var(--gold2)}
+    .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    }
     .notification-btn {
     position: relative;
     width: 45px;
@@ -324,11 +329,13 @@ footer{
     <a href="courses.html">الكورسات</a>
     <a href="#footer">دعم العملاء</a>
   </nav>
-    <a href="notifications.html" class="notification-btn" title="الإشعارات">
-    <i class="fas fa-bell"></i>
-    <span id="notificationCount" class="notification-count" style="display: none;">0</span>
-    </a>
-    <button class="logout-btn" id="logoutBtn" type="button">تسجيل الخروج</button>
+    <div class="header-actions">
+       <a href="notifications.html" class="notification-btn" title="الإشعارات">
+       <i class="fas fa-bell"></i>
+       <span id="notificationCount" class="notification-count" style="display: none;">0</span>
+       </a>
+       <button class="logout-btn" id="logoutBtn" type="button">تسجيل الخروج</button>
+    </div>
 </header>
 
 <main class="container">
