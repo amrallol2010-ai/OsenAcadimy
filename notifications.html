@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090909">
+
+    <title>الإشعارات | OSEN English Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #090909;
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(9, 9, 9, 0.95);
+            border-bottom: 1px solid rgba(214, 180, 91, 0.3);
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            color: #f1d88d;
+            font-size: 23px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            color: #f1d88d;
+            text-decoration: none;
+            border: 1px solid #d6b45b;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #d6b45b;
+            color: #090909;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 18px;
+        }
+
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 25px;
+        }
+
+        .page-title i {
+            color: #d6b45b;
+            font-size: 27px;
+        }
+
+        .page-title h1 {
+            font-size: 25px;
+            color: #f1d88d;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .unread-info {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .unread-info span {
+            color: #f1d88d;
+            font-weight: 700;
+        }
+
+        .read-all-btn {
+            background: transparent;
+            border: 1px solid #d6b45b;
+            color: #f1d88d;
+            padding: 9px 15px;
+            border-radius: 9px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .read-all-btn:hover {
+            background: #d6b45b;
+            color: #090909;
+        }
+
+        .notifications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .notification-card {
+            background: #11110f;
+            border: 1px solid #29271f;
+            border-radius: 15px;
+            padding: 19px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            transition: 0.3s;
+        }
+
+        .notification-card.unread {
+            border-right: 3px solid #d6b45b;
+            background: #171612;
+        }
+
+        .notification-icon {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            border-radius: 12px;
+            background: rgba(214, 180, 91, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f1d88d;
+            font-size: 18px;
+        }
+
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notification-content h3 {
+            color: #f1d88d;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .notification-content p {
+            color: #c2c2c2;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .notification-date {
+            color: #777;
+            font-size: 12px;
+            margin-top: 9px;
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 9px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .notification-actions button {
+            border: none;
+            background: transparent;
+            color: #d6b45b;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .notification-actions button:hover {
+            color: #fff;
+        }
+
+        .notification-actions .delete-btn {
+            color: #e57373;
+        }
+
+        .empty-state,
+        .loading-state,
+        .error-state {
+            text-align: center;
+            padding: 65px 15px;
+            background: #11110f;
+            border: 1px solid #29271f;
+            border-radius: 15px;
+            color: #999;
+        }
+
+        .empty-state i {
+            color: #d6b45b;
+            font-size: 43px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            color: #f1d88d;
+            margin-bottom: 8px;
+        }
+
+        .error-state {
+            color: #ff8585;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 15px 18px;
+            }
+
+            .container {
+                margin-top: 30px;
+            }
+
+            .page-title h1 {
+                font-size: 21px;
+            }
+
+            .notification-card {
+                padding: 14px;
+                gap: 10px;
+            }
+
+            .notification-icon {
+                width: 38px;
+                height: 38px;
+                min-width: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="dashboard.html" class="logo">OSEN</a>
+
+    <a href="dashboard.html" class="back-btn">
+        <i class="fas fa-arrow-right"></i>
+        العودة للوحة التحكم
+    </a>
+</header>
+
+<main class="container">
+
+    <div class="page-title">
+        <i class="fas fa-bell"></i>
+        <h1>الإشعارات</h1>
+    </div>
+
+    <div class="top-actions">
+        <div class="unread-info">
+            الإشععارات غير المقروءة:
+            <span id="unreadCount">0</span>
+        </div>
+
+        <button class="read-all-btn" onclick="markAllAsRead()">
+            <i class="fas fa-check-double"></i>
+            تحديد الكل كمقروء
+        </button>
+    </div>
+
+    <div id="notificationsList" class="notifications-list">
+        <div class="loading-state">
+            <i class="fas fa-spinner fa-spin"></i>
+            جاري تحميل الإشعارات...
+        </div>
+    </div>
+
+</main>
+
+<script>
+const API_URL = "https://osen-backend.vercel.app/api/notifications";
+
+const token = localStorage.getItem("osenToken");
+
+const list = document.getElementById("notificationsList");
+const unreadCountElement = document.getElementById("unreadCount");
+
+if (!token) {
+    window.location.href = "account.html";
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function formatDate(date) {
+    if (!date) return "";
+
+    const parsedDate = new Date(date);
+
+    if (isNaN(parsedDate.getTime())) return "";
+
+    return parsedDate.toLocaleString("ar-EG", {
+        dateStyle: "medium",
+        timeStyle: "short"
+    });
+}
+
+async function apiRequest(url, method = "GET") {
+    const response = await fetch(url, {
+        method,
+        headers: {
+            "Authorization": `Bearer ${token}`,
+            "Content-Type": "application/json"
+        }
+    });
+
+    if (response.status === 401) {
+        localStorage.removeItem("osenToken");
+        localStorage.removeItem("osenUser");
+        window.location.href = "account.html";
+        throw new Error("انتهت جلسة تسجيل الدخول");
+    }
+
+    if (!response.ok) {
+        throw new Error("حدث خطأ أثناء تنفيذ الطلب");
+    }
+
+    return response.json().catch(() => ({}));
+}
+
+async function loadNotifications() {
+    try {
+        const data = await apiRequest(API_URL);
+
+        const notifications = Array.isArray(data)
+            ? data
+            : (data.notifications || []);
+
+        const unreadCount = typeof data.unreadCount === "number"
+            ? data.unreadCount
+            : notifications.filter(n =>
+                n.isRead !== true &&
+                n.read !== true &&
+                n.status !== "read"
+            ).length;
+
+        unreadCountElement.textContent = unreadCount;
+
+        if (notifications.length === 0) {
+            list.innerHTML = `
+                <div class="empty-state">
+                    <i class="far fa-bell-slash"></i>
+                    <h3>لا توجد إشعارات</h3>
+                    <p>ستظهر إشعاراتك هنا عندما يصلك شيء جديد.</p>
+                </div>
+            `;
+            return;
+        }
+
+        list.innerHTML = notifications.map(notification => {
+            const id = escapeHTML(notification._id || notification.id);
+            const title = escapeHTML(notification.title || "إشعار جديد");
+            const message = escapeHTML(notification.message || notification.body || "");
+            const date = formatDate(notification.createdAt || notification.date);
+
+            const isRead =
+                notification.isRead === true ||
+                notification.read === true ||
+                notification.status === "read";
+
+            return `
+                <div class="notification-card ${isRead ? "" : "unread"}">
+
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+
+                    <div class="notification-content">
+
+                        <h3>${title}</h3>
+
+                        <p>${message}</p>
+
+                        <div class="notification-date">
+                            <i class="far fa-clock"></i>
+                            ${escapeHTML(date)}
+                        </div>
+
+                        <div class="notification-actions">
+
+                            ${!isRead ? `
+                                <button onclick="markAsRead('${id}')">
+                                    <i class="fas fa-check"></i>
+                                    تحديد كمقروء
+                                </button>
+                            ` : ""}
+
+                            ${notification.link ? `
+                                <button onclick="openNotification('${id}')">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    فتح الإشعار
+                                </button>
+                            ` : ""}
+
+                            <button class="delete-btn"
+                                onclick="deleteNotification('${id}')">
+                                <i class="fas fa-trash"></i>
+                                حذف
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+            `;
+        }).join("");
+
+    } catch (error) {
+        console.error(error);
+
+        list.innerHTML = `
+            <div class="error-state">
+                <i class="fas fa-exclamation-circle"></i>
+                <p>تعذر تحميل الإشعارات.</p>
+                <button class="read-all-btn" onclick="loadNotifications()">
+                    إعادة المحاولة
+                </button>
+            </div>
+        `;
+    }
+}
+
+async function markAsRead(id) {
+    try {
+        await apiRequest(`${API_URL}/${encodeURIComponent(id)}/read`, "PATCH");
+        await loadNotifications();
+    } catch (error) {
+        alert("تعذر تحديد الإشعار كمقروء");
+    }
+}
+
+async function markAllAsRead() {
+    try {
+        await apiRequest(`${API_URL}/read-all`, "PATCH");
+        await loadNotifications();
+    } catch (error) {
+        alert("تعذر تحديد الإشعارات كمقروءة");
+    }
+}
+
+async function deleteNotification(id) {
+    if (!confirm("هل تريد حذف هذا الإشعار؟")) return;
+
+    try {
+        await apiRequest(`${API_URL}/${encodeURIComponent(id)}`, "DELETE");
+        await loadNotifications();
+    } catch (error) {
+        alert("تعذر حذف الإشعار");
+    }
+}
+
+async function openNotification(id) {
+    try {
+        const data = await apiRequest(API_URL);
+        const notifications = Array.isArray(data)
+            ? data
+            : (data.notifications || []);
+
+        const notification = notifications.find(n =>
+            String(n._id || n.id) === String(id)
+        );
+
+        if (!notification) return;
+
+        if (
+            notification.isRead !== true &&
+            notification.read !== true &&
+            notification.status !== "read"
+        ) {
+            await markAsRead(id);
+        }
+
+        if (notification.link) {
+            window.location.href = notification.link;
+        }
+
+    } catch (error) {
+        alert("تعذر فتح الإشعار");
+    }
+}
+
+loadNotifications();
+</script>
+
+</body>
+</html>
