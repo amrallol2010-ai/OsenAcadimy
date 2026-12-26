@@ -530,7 +530,7 @@ function renderExams(){
         button.addEventListener("click",() => {
             const examId = button.dataset.examId;
             window.location.href =
-                `exam.html?id=${encodeURIComponent(examId)}&courseId=${encodeURIComponent(courseId)}`;
+                `quiz.html?examId=${encodeURIComponent(examId)}&courseId=${encodeURIComponent(courseId)}`;
         });
     });
 }
