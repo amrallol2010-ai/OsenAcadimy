@@ -459,9 +459,6 @@ async function loadDashboard() {
         document.getElementById("studentName").textContent = name;
         document.getElementById("studentGrade").textContent = getGrade(user);
         document.getElementById("avatar").textContent = name.trim().charAt(0) || "ط";
-        document.getElementById("lessonsCount").textContent = "—";
-        document.getElementById("examsCount").textContent = "—";
-        document.getElementById("averageScore").textContent = "—";
         renderCourses(enrollments);
         document.getElementById("dashboardNotice").textContent = "تم تحميل بيانات حسابك واشتراكاتك بنجاح. ستظهر نسب التقدم ونتائج الاختبارات بعد ربط سجلات الدروس والاختبارات.";
     } catch (error) {
