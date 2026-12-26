@@ -1,281 +1,312 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دعم العملاء | OSEN English Academy</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعم العملاء | OSEN English Academy</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-:root {
-    --gold: #d6b45b;
-    --gold-light: #f1d88d;
-    --bg: #090909;
-    --panel: #141414;
-    --border: rgba(214,180,91,.2);
-    --text: #fff;
-    --muted: #aaa;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        :root {
+            --gold: #d6b45b;
+            --gold-light: #f1d88d;
+            --background: #090909;
+            --panel: #11110f;
+            --panel-light: #171612;
+            --border: rgba(214, 180, 91, 0.2);
+            --text: #ffffff;
+            --muted: #aaa;
+        }
 
-body {
-    font-family: 'Cairo', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-}
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
 
-header {
-    height: 75px;
-    padding: 0 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-    background: rgba(9,9,9,.95);
-}
+        header {
+            height: 75px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(9, 9, 9, 0.96);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
 
-.logo {
-    color: var(--gold-light);
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
+        .logo {
+            color: var(--gold-light);
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
 
-.back-btn {
-    color: var(--gold-light);
-    text-decoration: none;
-    border: 1px solid var(--border);
-    padding: 8px 20px;
-    border-radius: 9px;
-    font-size: 14px;
-}
+        .back-btn {
+            color: var(--gold-light);
+            text-decoration: none;
+            border: 1px solid var(--border);
+            padding: 8px 20px;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
 
-.container {
-    max-width: 950px;
-    margin: 55px auto;
-    padding: 0 20px;
-}
+        .back-btn:hover {
+            background: rgba(214, 180, 91, 0.1);
+        }
 
-.heading {
-    text-align: center;
-    margin-bottom: 35px;
-}
+        .container {
+            max-width: 950px;
+            margin: 50px auto;
+            padding: 0 20px 50px;
+        }
 
-.heading h1 {
-    color: var(--gold-light);
-    font-size: 32px;
-    margin-bottom: 10px;
-}
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
 
-.heading p {
-    color: var(--muted);
-    font-size: 15px;
-}
+        .heading h1 {
+            color: var(--gold-light);
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
 
-.contact-card {
-    background: linear-gradient(145deg,#171612,#101010);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 28px;
-    margin-bottom: 25px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
+        .heading p {
+            color: var(--muted);
+            font-size: 15px;
+        }
 
-.contact-info h2 {
-    color: var(--gold-light);
-    font-size: 20px;
-    margin-bottom: 8px;
-}
+        .contact-card {
+            background: linear-gradient(145deg, #171612, #101010);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
 
-.contact-info p {
-    color: var(--muted);
-    font-size: 14px;
-}
+        .contact-info h2 {
+            color: var(--gold-light);
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
 
-.whatsapp-btn {
-    background: #168c50;
-    color: white;
-    text-decoration: none;
-    padding: 13px 22px;
-    border-radius: 10px;
-    font-weight: 700;
-    white-space: nowrap;
-    transition: .2s;
-}
+        .contact-info p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
 
-.whatsapp-btn:hover {
-    background: #11733f;
-    transform: translateY(-2px);
-}
+        .whatsapp-btn {
+            background: #168c50;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
 
-.form-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 30px;
-}
+        .whatsapp-btn:hover {
+            background: #117641;
+            transform: translateY(-2px);
+        }
 
-.form-card h2 {
-    color: var(--gold-light);
-    font-size: 21px;
-    margin-bottom: 8px;
-}
+        .form-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 30px;
+        }
 
-.form-description {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 25px;
-}
+        .form-title {
+            color: var(--gold-light);
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
 
-.form-group {
-    margin-bottom: 19px;
-}
+        .form-description {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
 
-label {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 14px;
-    font-weight: 600;
-}
+        .form-group {
+            margin-bottom: 20px;
+        }
 
-input, select, textarea {
-    width: 100%;
-    padding: 14px;
-    background: #0c0c0c;
-    border: 1px solid #333;
-    border-radius: 9px;
-    color: white;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-    transition: .2s;
-}
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 14px;
+            color: #e8d9ad;
+            font-weight: 600;
+        }
 
-input:focus, select:focus, textarea:focus {
-    border-color: var(--gold);
-}
+        input,
+        select,
+        textarea {
+            width: 100%;
+            background: #090909;
+            color: white;
+            border: 1px solid #343127;
+            border-radius: 10px;
+            padding: 13px 15px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
 
-input[readonly] {
-    color: #aaa;
-    cursor: default;
-}
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(214, 180, 91, 0.08);
+        }
 
-textarea {
-    min-height: 145px;
-    resize: vertical;
-}
+        input[readonly] {
+            color: #aaa;
+            background: #101010;
+        }
 
-select option {
-    background: #111;
-}
+        select {
+            cursor: pointer;
+        }
 
-.submit-btn {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(135deg,var(--gold),var(--gold-light));
-    color: #17130a;
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: .2s;
-}
+        select option {
+            background: #111;
+            color: white;
+        }
 
-.submit-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(214,180,91,.15);
-}
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.8;
+        }
 
-.submit-btn:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
+        .submit-btn {
+            width: 100%;
+            border: none;
+            background: linear-gradient(135deg, #d6b45b, #f1d88d);
+            color: #17130a;
+            padding: 14px;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
 
-.message {
-    display: none;
-    margin-top: 18px;
-    padding: 13px;
-    border-radius: 9px;
-    text-align: center;
-    font-size: 14px;
-}
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(214, 180, 91, 0.15);
+        }
 
-.message.success {
-    display: block;
-    color: #8ee5ad;
-    background: rgba(35,150,80,.12);
-    border: 1px solid rgba(35,150,80,.3);
-}
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
 
-.message.error {
-    display: block;
-    color: #ff9292;
-    background: rgba(200,50,50,.1);
-    border: 1px solid rgba(200,50,50,.3);
-}
+        .message-box {
+            display: none;
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-align: center;
+        }
 
-.loading {
-    text-align: center;
-    color: var(--gold-light);
-    padding: 20px;
-}
+        .message-box.success {
+            display: block;
+            color: #8ce0a8;
+            background: rgba(22, 140, 80, 0.12);
+            border: 1px solid rgba(22, 140, 80, 0.35);
+        }
 
-footer {
-    text-align: center;
-    padding: 30px 15px;
-    color: #777;
-    font-size: 13px;
-}
+        .message-box.error {
+            display: block;
+            color: #ff9999;
+            background: rgba(200, 40, 40, 0.1);
+            border: 1px solid rgba(200, 40, 40, 0.3);
+        }
 
-@media(max-width:600px) {
-    header {
-        padding: 0 5%;
-        height: 65px;
-    }
+        .loading {
+            text-align: center;
+            color: var(--gold-light);
+            font-size: 13px;
+            margin-bottom: 15px;
+            display: none;
+        }
 
-    .logo {
-        font-size: 19px;
-    }
+        footer {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            padding: 20px;
+            border-top: 1px solid var(--border);
+        }
 
-    .container {
-        margin: 35px auto;
-    }
+        @media (max-width: 600px) {
+            header {
+                padding: 0 5%;
+                height: 65px;
+            }
 
-    .heading h1 {
-        font-size: 26px;
-    }
+            .logo {
+                font-size: 19px;
+            }
 
-    .contact-card {
-        flex-direction: column;
-        align-items: stretch;
-        text-align: center;
-        padding: 23px;
-    }
+            .back-btn {
+                padding: 7px 12px;
+                font-size: 12px;
+            }
 
-    .whatsapp-btn {
-        display: block;
-        text-align: center;
-    }
+            .container {
+                margin-top: 35px;
+            }
 
-    .form-card {
-        padding: 22px 17px;
-    }
-}
-</style>
+            .heading h1 {
+                font-size: 26px;
+            }
+
+            .contact-card {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                padding: 22px;
+            }
+
+            .whatsapp-btn {
+                text-align: center;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -295,37 +326,44 @@ footer {
     <section class="contact-card">
         <div class="contact-info">
             <h2>تواصل معنا عبر واتساب</h2>
-            <p>تحدث مباشرة مع فريق دعم OSEN English Academy.</p>
+            <p>
+                يمكنك التواصل مباشرة مع فريق الدعم الفني
+                للحصول على مساعدة سريعة.
+            </p>
         </div>
 
         <a
-            href="https://wa.me/201140728073?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D8%AF%D8%B9%D9%85%20OSEN%20English%20Academy"
+            class="whatsapp-btn"
+            href="https://wa.me/201140728073?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A5%D9%84%D9%89%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9"
             target="_blank"
-            class="whatsapp-btn">
+            rel="noopener"
+        >
             تواصل عبر واتساب
         </a>
     </section>
 
     <section class="form-card">
 
-        <h2>اترك لنا رسالة</h2>
+        <h2 class="form-title">إرسال رسالة مباشرة</h2>
 
         <p class="form-description">
-            اكتب مشكلتك أو استفسارك وسيقوم فريق الدعم بمراجعته والرد عليك.
+            اكتب مشكلتك وسيقوم فريق الدعم بمراجعة رسالتك.
         </p>
 
-        <div id="loadingMessage" class="loading">
-            جارٍ تحميل بيانات حسابك...
-        </div>
+        <div id="messageBox" class="message-box"></div>
+        <div id="loading" class="loading">جاري تحميل بيانات حسابك...</div>
 
-        <form id="supportForm" style="display:none;">
+        <form id="supportForm">
 
             <div class="form-group">
-                <label for="studentName">الاسم</label>
+                <label for="studentName">اسم الطالب</label>
                 <input
                     type="text"
                     id="studentName"
-                    readonly>
+                    placeholder="جاري تحميل الاسم..."
+                    readonly
+                    required
+                >
             </div>
 
             <div class="form-group">
@@ -333,11 +371,14 @@ footer {
                 <input
                     type="email"
                     id="studentEmail"
-                    readonly>
+                    placeholder="جاري تحميل البريد الإلكتروني..."
+                    readonly
+                    required
+                >
             </div>
 
             <div class="form-group">
-                <label for="subject">نوع الرسالة</label>
+                <label for="subject">نوع المشكلة</label>
 
                 <select id="subject" required>
                     <option value="">اختر نوع المشكلة</option>
@@ -351,22 +392,21 @@ footer {
             </div>
 
             <div class="form-group">
-                <label for="details">تفاصيل الرسالة</label>
+                <label for="message">تفاصيل الرسالة</label>
 
                 <textarea
-                    id="details"
-                    placeholder="اشرح لنا المشكلة بالتفصيل..."
-                    required></textarea>
+                    id="message"
+                    placeholder="اكتب تفاصيل المشكلة أو الاستفسار هنا..."
+                    required
+                    minlength="5"
+                ></textarea>
             </div>
 
             <button type="submit" class="submit-btn" id="submitBtn">
                 إرسال الرسالة
             </button>
 
-            <div id="formMessage" class="message"></div>
-
         </form>
-
     </section>
 
 </main>
@@ -376,158 +416,165 @@ footer {
 </footer>
 
 <script>
-const API_BASE_URL = "https://osen-backend.vercel.app";
+    const API_BASE_URL = "https://osen-backend.vercel.app";
 
-const token = localStorage.getItem("osenToken");
+    const token = localStorage.getItem("osenToken");
 
-const supportForm = document.getElementById("supportForm");
-const submitBtn = document.getElementById("submitBtn");
-const formMessage = document.getElementById("formMessage");
-const loadingMessage = document.getElementById("loadingMessage");
+    const studentName = document.getElementById("studentName");
+    const studentEmail = document.getElementById("studentEmail");
 
-let currentUser = null;
+    const supportForm = document.getElementById("supportForm");
+    const submitBtn = document.getElementById("submitBtn");
 
-// عرض رسالة
-function showMessage(message, type) {
-    formMessage.textContent = message;
-    formMessage.className = "message " + type;
-}
+    const messageBox = document.getElementById("messageBox");
+    const loading = document.getElementById("loading");
 
-// تحميل بيانات الطالب
-async function loadStudentData() {
-
-    if (!token) {
-        window.location.href = "account.html";
-        return;
+    // عرض الرسائل
+    function showMessage(message, type) {
+        messageBox.textContent = message;
+        messageBox.className = "message-box " + type;
     }
 
-    try {
+    // تحميل بيانات الطالب
+    async function loadStudentData() {
 
-        const response = await fetch(
-            `${API_BASE_URL}/api/auth/me`,
-            {
-                method: "GET",
-                headers: {
-                    "Authorization": "Bearer " + token
-                }
-            }
-        );
+        if (!token) {
+            showMessage("يجب تسجيل الدخول أولاً لإرسال رسالة للدعم.", "error");
 
-        const result = await response.json();
+            setTimeout(() => {
+                window.location.href = "account-otp-updated.html";
+            }, 2000);
 
-        if (!response.ok) {
-            localStorage.removeItem("osenToken");
-            window.location.href = "account.html";
             return;
         }
 
-        currentUser = result.user;
+        loading.style.display = "block";
 
-        if (!currentUser) {
-            throw new Error("تعذر تحميل بيانات الحساب");
-        }
+        try {
 
-        document.getElementById("studentName").value =
-            currentUser.name || "";
-
-        document.getElementById("studentEmail").value =
-            currentUser.email || "";
-
-        loadingMessage.style.display = "none";
-        supportForm.style.display = "block";
-
-    } catch (error) {
-
-        loadingMessage.textContent =
-            error.message || "حدث خطأ أثناء تحميل بيانات حسابك.";
-
-    }
-}
-
-// إرسال رسالة الدعم
-supportForm.addEventListener("submit", async function(e) {
-
-    e.preventDefault();
-
-    if (!token || !currentUser) {
-        window.location.href = "account.html";
-        return;
-    }
-
-    const subject = document.getElementById("subject").value;
-    const message = document.getElementById("details").value.trim();
-
-    if (!subject || !message) {
-        showMessage("يرجى إكمال جميع البيانات.", "error");
-        return;
-    }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = "جارٍ إرسال الرسالة...";
-
-    formMessage.className = "message";
-
-    try {
-
-        const response = await fetch(
-            `${API_BASE_URL}/api/support`,
-            {
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": "Bearer " + token
-                },
-
-                body: JSON.stringify({
-                    subject: subject,
-                    message: message
-                })
-            }
-        );
-
-        const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(
-                result.message || "تعذر إرسال الرسالة."
+            const response = await fetch(
+                API_BASE_URL + "/api/auth/me",
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                }
             );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "تعذر تحميل بيانات الحساب");
+            }
+
+            const user = data.user;
+
+            studentName.value = user.name || "";
+            studentEmail.value = user.email || "";
+
+            if (!studentName.value || !studentEmail.value) {
+                throw new Error("تعذر العثور على بيانات الطالب");
+            }
+
+        } catch (error) {
+
+            console.error("Load student error:", error);
+
+            showMessage(
+                error.message || "حدث خطأ أثناء تحميل بيانات الحساب.",
+                "error"
+            );
+
+        } finally {
+            loading.style.display = "none";
         }
-
-        showMessage(
-            "تم إرسال رسالتك بنجاح، وسيقوم فريق الدعم بمراجعتها.",
-            "success"
-        );
-
-        supportForm.reset();
-
-        document.getElementById("studentName").value =
-            currentUser.name || "";
-
-        document.getElementById("studentEmail").value =
-            currentUser.email || "";
-
-    } catch (error) {
-
-        showMessage(
-            error.message === "Failed to fetch"
-                ? "تعذر الاتصال بالسيرفر، حاول مرة أخرى."
-                : error.message,
-            "error"
-        );
-
-    } finally {
-
-        submitBtn.disabled = false;
-        submitBtn.textContent = "إرسال الرسالة";
-
     }
 
-});
+    // إرسال رسالة الدعم
+    supportForm.addEventListener("submit", async function(event) {
 
-// بدء تحميل البيانات
-loadStudentData();
+        event.preventDefault();
 
+        if (!token) {
+            showMessage("يجب تسجيل الدخول أولاً.", "error");
+            return;
+        }
+
+        const subject = document.getElementById("subject").value;
+        const message = document.getElementById("message").value.trim();
+
+        if (!subject || message.length < 5) {
+            showMessage("يرجى اختيار نوع المشكلة وكتابة تفاصيلها.", "error");
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "جاري الإرسال...";
+
+        messageBox.className = "message-box";
+
+        try {
+
+            const response = await fetch(
+                API_BASE_URL + "/api/support",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + token
+                    },
+                    body: JSON.stringify({
+                        subject: subject,
+                        message: message
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "فشل إرسال الرسالة");
+            }
+
+            showMessage(
+                "تم إرسال رسالتك بنجاح. سيقوم فريق الدعم بمراجعتها.",
+                "success"
+            );
+
+            supportForm.reset();
+
+            // إعادة بيانات الطالب بعد إعادة ضبط النموذج
+            studentName.value = studentName.dataset.name || "";
+            studentEmail.value = studentEmail.dataset.email || "";
+
+        } catch (error) {
+
+            console.error("Send support error:", error);
+
+            showMessage(
+                error.message || "حدث خطأ أثناء إرسال الرسالة. حاول مرة أخرى.",
+                "error"
+            );
+
+        } finally {
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = "إرسال الرسالة";
+
+        }
+
+    });
+
+    // تحميل بيانات الحساب عند فتح الصفحة
+    async function initializePage() {
+        await loadStudentData();
+
+        studentName.dataset.name = studentName.value;
+        studentEmail.dataset.email = studentEmail.value;
+    }
+
+    initializePage();
 </script>
 
 </body>
