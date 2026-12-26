@@ -167,6 +167,11 @@ input:focus, select:focus, textarea:focus {
     border-color: var(--gold);
 }
 
+input[readonly] {
+    color: #aaa;
+    cursor: default;
+}
+
 textarea {
     min-height: 145px;
     resize: vertical;
@@ -221,6 +226,12 @@ select option {
     color: #ff9292;
     background: rgba(200,50,50,.1);
     border: 1px solid rgba(200,50,50,.3);
+}
+
+.loading {
+    text-align: center;
+    color: var(--gold-light);
+    padding: 20px;
 }
 
 footer {
@@ -298,20 +309,23 @@ footer {
     <section class="form-card">
 
         <h2>اترك لنا رسالة</h2>
+
         <p class="form-description">
             اكتب مشكلتك أو استفسارك وسيقوم فريق الدعم بمراجعته والرد عليك.
         </p>
 
-        <form id="supportForm">
+        <div id="loadingMessage" class="loading">
+            جارٍ تحميل بيانات حسابك...
+        </div>
+
+        <form id="supportForm" style="display:none;">
 
             <div class="form-group">
                 <label for="studentName">الاسم</label>
                 <input
                     type="text"
                     id="studentName"
-                    name="name"
-                    placeholder="اكتب اسمك"
-                    required>
+                    readonly>
             </div>
 
             <div class="form-group">
@@ -319,14 +333,13 @@ footer {
                 <input
                     type="email"
                     id="studentEmail"
-                    name="email"
-                    placeholder="example@email.com"
-                    required>
+                    readonly>
             </div>
 
             <div class="form-group">
                 <label for="subject">نوع الرسالة</label>
-                <select id="subject" name="subject" required>
+
+                <select id="subject" required>
                     <option value="">اختر نوع المشكلة</option>
                     <option value="مشكلة في تسجيل الدخول">مشكلة في تسجيل الدخول</option>
                     <option value="مشكلة في الكورسات والمحاضرات">مشكلة في الكورسات والمحاضرات</option>
@@ -339,9 +352,9 @@ footer {
 
             <div class="form-group">
                 <label for="details">تفاصيل الرسالة</label>
+
                 <textarea
                     id="details"
-                    name="message"
                     placeholder="اشرح لنا المشكلة بالتفصيل..."
                     required></textarea>
             </div>
@@ -353,6 +366,7 @@ footer {
             <div id="formMessage" class="message"></div>
 
         </form>
+
     </section>
 
 </main>
@@ -364,58 +378,156 @@ footer {
 <script>
 const API_BASE_URL = "https://osen-backend.vercel.app";
 
+const token = localStorage.getItem("osenToken");
+
 const supportForm = document.getElementById("supportForm");
 const submitBtn = document.getElementById("submitBtn");
 const formMessage = document.getElementById("formMessage");
+const loadingMessage = document.getElementById("loadingMessage");
 
-supportForm.addEventListener("submit", async function(e) {
-    e.preventDefault();
+let currentUser = null;
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = "جارٍ إرسال الرسالة...";
-    formMessage.className = "message";
-    formMessage.textContent = "";
+// عرض رسالة
+function showMessage(message, type) {
+    formMessage.textContent = message;
+    formMessage.className = "message " + type;
+}
 
-    const data = {
-        name: document.getElementById("studentName").value.trim(),
-        email: document.getElementById("studentEmail").value.trim(),
-        subject: document.getElementById("subject").value,
-        message: document.getElementById("details").value.trim()
-    };
+// تحميل بيانات الطالب
+async function loadStudentData() {
+
+    if (!token) {
+        window.location.href = "account.html";
+        return;
+    }
 
     try {
-        const response = await fetch(`${API_BASE_URL}/api/support`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(data)
-        });
+
+        const response = await fetch(
+            `${API_BASE_URL}/api/auth/me`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
 
         const result = await response.json();
 
         if (!response.ok) {
-            throw new Error(result.message || "تعذر إرسال الرسالة.");
+            localStorage.removeItem("osenToken");
+            window.location.href = "account.html";
+            return;
         }
 
-        formMessage.textContent = "تم إرسال رسالتك بنجاح، شكرًا لتواصلك معنا.";
-        formMessage.className = "message success";
+        currentUser = result.user;
+
+        if (!currentUser) {
+            throw new Error("تعذر تحميل بيانات الحساب");
+        }
+
+        document.getElementById("studentName").value =
+            currentUser.name || "";
+
+        document.getElementById("studentEmail").value =
+            currentUser.email || "";
+
+        loadingMessage.style.display = "none";
+        supportForm.style.display = "block";
+
+    } catch (error) {
+
+        loadingMessage.textContent =
+            error.message || "حدث خطأ أثناء تحميل بيانات حسابك.";
+
+    }
+}
+
+// إرسال رسالة الدعم
+supportForm.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    if (!token || !currentUser) {
+        window.location.href = "account.html";
+        return;
+    }
+
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("details").value.trim();
+
+    if (!subject || !message) {
+        showMessage("يرجى إكمال جميع البيانات.", "error");
+        return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "جارٍ إرسال الرسالة...";
+
+    formMessage.className = "message";
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE_URL}/api/support`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+
+                body: JSON.stringify({
+                    subject: subject,
+                    message: message
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || "تعذر إرسال الرسالة."
+            );
+        }
+
+        showMessage(
+            "تم إرسال رسالتك بنجاح، وسيقوم فريق الدعم بمراجعتها.",
+            "success"
+        );
 
         supportForm.reset();
 
-    } catch (error) {
-        formMessage.textContent =
-            error.message === "Failed to fetch"
-            ? "خدمة إرسال الرسائل لم يتم ربطها بالباك إند بعد."
-            : error.message;
+        document.getElementById("studentName").value =
+            currentUser.name || "";
 
-        formMessage.className = "message error";
+        document.getElementById("studentEmail").value =
+            currentUser.email || "";
+
+    } catch (error) {
+
+        showMessage(
+            error.message === "Failed to fetch"
+                ? "تعذر الاتصال بالسيرفر، حاول مرة أخرى."
+                : error.message,
+            "error"
+        );
 
     } finally {
+
         submitBtn.disabled = false;
         submitBtn.textContent = "إرسال الرسالة";
+
     }
+
 });
+
+// بدء تحميل البيانات
+loadStudentData();
+
 </script>
 
 </body>
