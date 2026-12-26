@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعم العملاء | OSEN English Academy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #d6b45b;
+    --gold-light: #f1d88d;
+    --bg: #090909;
+    --panel: #141414;
+    --border: rgba(214,180,91,.2);
+    --text: #fff;
+    --muted: #aaa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(9,9,9,.95);
+}
+
+.logo {
+    color: var(--gold-light);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.back-btn {
+    color: var(--gold-light);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 8px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 55px auto;
+    padding: 0 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h1 {
+    color: var(--gold-light);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.contact-card {
+    background: linear-gradient(145deg,#171612,#101010);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.contact-info h2 {
+    color: var(--gold-light);
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.contact-info p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.whatsapp-btn {
+    background: #168c50;
+    color: white;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.whatsapp-btn:hover {
+    background: #11733f;
+    transform: translateY(-2px);
+}
+
+.form-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.form-card h2 {
+    color: var(--gold-light);
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.form-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    background: #0c0c0c;
+    border: 1px solid #333;
+    border-radius: 9px;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+}
+
+textarea {
+    min-height: 145px;
+    resize: vertical;
+}
+
+select option {
+    background: #111;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg,var(--gold),var(--gold-light));
+    color: #17130a;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(214,180,91,.15);
+}
+
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.message {
+    display: none;
+    margin-top: 18px;
+    padding: 13px;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.message.success {
+    display: block;
+    color: #8ee5ad;
+    background: rgba(35,150,80,.12);
+    border: 1px solid rgba(35,150,80,.3);
+}
+
+.message.error {
+    display: block;
+    color: #ff9292;
+    background: rgba(200,50,50,.1);
+    border: 1px solid rgba(200,50,50,.3);
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 0 5%;
+        height: 65px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .container {
+        margin: 35px auto;
+    }
+
+    .heading h1 {
+        font-size: 26px;
+    }
+
+    .contact-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 23px;
+    }
+
+    .whatsapp-btn {
+        display: block;
+        text-align: center;
+    }
+
+    .form-card {
+        padding: 22px 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">OSEN</div>
+    <a href="javascript:history.back()" class="back-btn">العودة</a>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>دعم العملاء</h1>
+        <p>نحن هنا لمساعدتك والإجابة عن جميع استفساراتك.</p>
+    </div>
+
+    <section class="contact-card">
+        <div class="contact-info">
+            <h2>تواصل معنا عبر واتساب</h2>
+            <p>تحدث مباشرة مع فريق دعم OSEN English Academy.</p>
+        </div>
+
+        <a
+            href="https://wa.me/201140728073?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%85%D9%86%20%D8%AF%D8%B9%D9%85%20OSEN%20English%20Academy"
+            target="_blank"
+            class="whatsapp-btn">
+            تواصل عبر واتساب
+        </a>
+    </section>
+
+    <section class="form-card">
+
+        <h2>اترك لنا رسالة</h2>
+        <p class="form-description">
+            اكتب مشكلتك أو استفسارك وسيقوم فريق الدعم بمراجعته والرد عليك.
+        </p>
+
+        <form id="supportForm">
+
+            <div class="form-group">
+                <label for="studentName">الاسم</label>
+                <input
+                    type="text"
+                    id="studentName"
+                    name="name"
+                    placeholder="اكتب اسمك"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentEmail">البريد الإلكتروني</label>
+                <input
+                    type="email"
+                    id="studentEmail"
+                    name="email"
+                    placeholder="example@email.com"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">نوع الرسالة</label>
+                <select id="subject" name="subject" required>
+                    <option value="">اختر نوع المشكلة</option>
+                    <option value="مشكلة في تسجيل الدخول">مشكلة في تسجيل الدخول</option>
+                    <option value="مشكلة في الكورسات والمحاضرات">مشكلة في الكورسات والمحاضرات</option>
+                    <option value="مشكلة في الاختبارات">مشكلة في الاختبارات</option>
+                    <option value="مشكلة في الدفع والاشتراك">مشكلة في الدفع والاشتراك</option>
+                    <option value="استفسار عام">استفسار عام</option>
+                    <option value="أخرى">أخرى</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="details">تفاصيل الرسالة</label>
+                <textarea
+                    id="details"
+                    name="message"
+                    placeholder="اشرح لنا المشكلة بالتفصيل..."
+                    required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                إرسال الرسالة
+            </button>
+
+            <div id="formMessage" class="message"></div>
+
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    جميع الحقوق محفوظة © OSEN English Academy
+</footer>
+
+<script>
+const API_BASE_URL = "https://osen-backend.vercel.app";
+
+const supportForm = document.getElementById("supportForm");
+const submitBtn = document.getElementById("submitBtn");
+const formMessage = document.getElementById("formMessage");
+
+supportForm.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "جارٍ إرسال الرسالة...";
+    formMessage.className = "message";
+    formMessage.textContent = "";
+
+    const data = {
+        name: document.getElementById("studentName").value.trim(),
+        email: document.getElementById("studentEmail").value.trim(),
+        subject: document.getElementById("subject").value,
+        message: document.getElementById("details").value.trim()
+    };
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/api/support`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "تعذر إرسال الرسالة.");
+        }
+
+        formMessage.textContent = "تم إرسال رسالتك بنجاح، شكرًا لتواصلك معنا.";
+        formMessage.className = "message success";
+
+        supportForm.reset();
+
+    } catch (error) {
+        formMessage.textContent =
+            error.message === "Failed to fetch"
+            ? "خدمة إرسال الرسائل لم يتم ربطها بالباك إند بعد."
+            : error.message;
+
+        formMessage.className = "message error";
+
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إرسال الرسالة";
+    }
+});
+</script>
+
+</body>
+</html>
