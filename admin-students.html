@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSEN | جميع الطلاب</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--gold:#d6b45b;--gold2:#f1d88d;--bg:#090909;--panel:#11110f;--panel2:#171612;--line:#302b20;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:'Cairo',sans-serif}
+a{text-decoration:none;color:inherit}
+.topbar{min-height:76px;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#101010;border-bottom:1px solid #4a3b20;position:sticky;top:0;z-index:10}
+.logo{font-size:28px;font-weight:900;letter-spacing:2px;color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#ddd;margin-top:-7px}
+.top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:#ccc}
+.admin{border:1px solid #4b3b20;border-radius:25px;padding:6px 12px;color:var(--gold)}
+.btn{font-family:inherit;border:1px solid #55462b;border-radius:8px;padding:9px 14px;background:#1b1812;color:var(--gold);font-size:12px;font-weight:800;cursor:pointer}
+.btn.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17120a;border:0}
+.container{width:min(1150px,92%);margin:30px auto}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.heading h1{font-size:25px;margin:0 0 5px}
+.heading p{font-size:12px;color:#999;margin:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:17px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat span{display:block;color:#999;font-size:11px}
+.stat strong{display:block;color:var(--gold);font-size:25px;margin-top:5px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.search{flex:1;min-width:220px;max-width:480px;background:#090909;border:1px solid #443a28;border-radius:9px;padding:12px 14px;color:#fff;font:inherit;font-size:12px;outline:none}
+.search:focus{border-color:var(--gold)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{text-align:right;padding:12px 10px;border-bottom:1px solid #292929;font-size:12px;vertical-align:middle}
+th{color:var(--gold);font-weight:800;white-space:nowrap}
+td{color:#ddd}
+.muted{color:#999}
+.badge{display:inline-block;border:1px solid #55462b;background:#211d15;color:var(--gold2);border-radius:20px;padding:4px 9px;font-size:10px;white-space:nowrap}
+.details-row td{background:#0c0c0b;padding:15px}
+.details-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.detail{background:#15140f;border:1px solid #302b20;border-radius:8px;padding:10px}
+.detail span{display:block;color:#999;font-size:10px;margin-bottom:4px}
+.detail strong{font-size:12px;overflow-wrap:anywhere}
+.empty,.loading{text-align:center;color:#999;padding:25px;font-size:12px}
+.message{display:none;padding:12px;border-radius:8px;margin-bottom:14px;font-size:12px;line-height:1.8}
+.message.error{display:block;background:#351b1b;color:#ffbaba}
+.message.success{display:block;background:#1c3022;color:#a5e4b1}
+.pagination{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.page-info{color:#aaa;font-size:11px}
+footer{text-align:center;color:#666;font-size:11px;padding:25px;border-top:1px solid #222;margin-top:35px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.details-grid{grid-template-columns:1fr 1fr}.container{margin:20px auto}.heading h1{font-size:21px}}
+@media(max-width:450px){.stats,.details-grid{grid-template-columns:1fr}.topbar{padding:12px 4%}.logo{font-size:23px}.top-actions{gap:7px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="logo" href="admin.html">OSEN<small>ENGLISH ACADEMY</small></a>
+<div class="top-actions">
+<span>إدارة الطلاب</span>
+<span class="admin" id="adminName">جاري التحقق...</span>
+<a href="admin.html" class="btn">العودة للوحة الإدارة</a>
+<button class="btn" onclick="logout()">تسجيل الخروج</button>
+</div>
+</header>
+
+<main class="container" id="pageContent" style="display:none">
+<section class="heading">
+<div>
+<h1>جميع الطلاب المسجلين</h1>
+<p>عرض حسابات الطلاب في المنصة، سواء اشتركوا في كورسات أم لا.</p>
+</div>
+<button class="btn primary" onclick="loadStudents()">تحديث القائمة ↻</button>
+</section>
+
+<div id="message" class="message"></div>
+
+<section class="stats">
+<div class="stat"><span>إجمالي الطلاب المطابقين للبحث</span><strong id="totalCount">0</strong></div>
+<div class="stat"><span>رقم الصفحة الحالية</span><strong id="currentPage">1</strong></div>
+<div class="stat"><span>عدد الصفحات</span><strong id="totalPages">1</strong></div>
+</section>
+
+<section class="panel">
+<div class="toolbar">
+<input id="searchInput" class="search" type="search" placeholder="ابحث بالاسم أو البريد أو رقم الهاتف أو المرحلة..." autocomplete="off">
+<span class="badge" id="resultsLabel">50 طالبًا في الصفحة</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>الاسم</th>
+<th>البريد الإلكتروني</th>
+<th>رقم الهاتف</th>
+<th>المرحلة الدراسية</th>
+<th>تاريخ التسجيل</th>
+<th>التفاصيل</th>
+</tr>
+</thead>
+<tbody id="studentsTable">
+<tr><td colspan="6" class="loading">جاري تحميل الطلاب...</td></tr>
+</tbody>
+</table>
+</div>
+<div class="pagination">
+<button class="btn" id="prevButton" onclick="changePage(-1)" disabled>السابق</button>
+<span class="page-info" id="pageInfo">صفحة 1 من 1</span>
+<button class="btn" id="nextButton" onclick="changePage(1)" disabled>التالي</button>
+</div>
+</section>
+</main>
+
+<div id="accessMessage" class="container">
+<section class="panel">
+<h2>جاري التحقق من صلاحية الدخول...</h2>
+<p class="muted">يرجى الانتظار.</p>
+</section>
+</div>
+
+<footer>© 2026 OSEN English Academy — إدارة الطلاب</footer>
+
+<script>
+const API_BASE_URL = "https://osen-backend.vercel.app";
+const token = localStorage.getItem("osenToken");
+const LIMIT = 50;
+let currentPage = 1;
+let totalPages = 1;
+let searchTimer = null;
+let expandedStudentId = null;
+
+function authHeaders(){
+    return {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+    };
+}
+
+async function apiRequest(path){
+    const response = await fetch(API_BASE_URL + path, {
+        method: "GET",
+        headers: authHeaders()
+    });
+    const data = await response.json().catch(() => ({}));
+    if(!response.ok){
+        throw new Error(data.message || "حدث خطأ أثناء الاتصال بالسيرفر");
+    }
+    return data;
+}
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+function formatDate(value){
+    if(!value) return "—";
+    const date = new Date(value);
+    if(Number.isNaN(date.getTime())) return "—";
+    return date.toLocaleDateString("ar-EG", {
+        year:"numeric",
+        month:"long",
+        day:"numeric"
+    });
+}
+
+function showMessage(message, type="error"){
+    const box = document.getElementById("message");
+    box.className = "message " + type;
+    box.textContent = message;
+}
+
+function hideMessage(){
+    const box = document.getElementById("message");
+    box.className = "message";
+    box.textContent = "";
+}
+
+function logout(){
+    localStorage.removeItem("osenToken");
+    localStorage.removeItem("osenUser");
+    window.location.href = "account.html";
+}
+
+async function verifyAdmin(){
+    if(!token){
+        window.location.replace("account.html");
+        return;
+    }
+
+    try{
+        const data = await apiRequest("/api/auth/me");
+        const user = data.user;
+
+        if(!user || user.role !== "admin"){
+            document.getElementById("accessMessage").innerHTML =
+                '<section class="panel"><h2>غير مسموح بالدخول</h2><p class="muted">هذه الصفحة مخصصة للمدير فقط.</p><a class="btn" href="dashboard.html">العودة</a></section>';
+            return;
+        }
+
+        document.getElementById("adminName").textContent =
+            user.name || "مدير الأكاديمية";
+        document.getElementById("accessMessage").style.display = "none";
+        document.getElementById("pageContent").style.display = "block";
+        await loadStudents();
+
+    }catch(error){
+        document.getElementById("accessMessage").innerHTML =
+            '<section class="panel"><h2>تعذر التحقق من الحساب</h2><p class="muted">' +
+            escapeHTML(error.message) +
+            '</p><a class="btn" href="account.html">تسجيل الدخول</a></section>';
+    }
+}
+
+async function loadStudents(){
+    hideMessage();
+
+    const table = document.getElementById("studentsTable");
+    table.innerHTML = '<tr><td colspan="6" class="loading">جاري تحميل الطلاب...</td></tr>';
+
+    const search = document.getElementById("searchInput").value.trim();
+    const params = new URLSearchParams({
+        page: String(currentPage),
+        limit: String(LIMIT),
+        search
+    });
+
+    try{
+        const data = await apiRequest("/api/auth/students?" + params.toString());
+        const students = Array.isArray(data.students) ? data.students : [];
+
+        totalPages = Math.max(Number(data.totalPages) || 1, 1);
+
+        document.getElementById("totalCount").textContent =
+            (Number(data.total) || 0).toLocaleString("ar-EG");
+        document.getElementById("currentPage").textContent =
+            currentPage.toLocaleString("ar-EG");
+        document.getElementById("totalPages").textContent =
+            totalPages.toLocaleString("ar-EG");
+        document.getElementById("resultsLabel").textContent =
+            students.length.toLocaleString("ar-EG") + " طالب في الصفحة";
+        document.getElementById("pageInfo").textContent =
+            "صفحة " + currentPage.toLocaleString("ar-EG") +
+            " من " + totalPages.toLocaleString("ar-EG");
+
+        document.getElementById("prevButton").disabled = currentPage <= 1;
+        document.getElementById("nextButton").disabled = currentPage >= totalPages;
+
+        if(!students.length){
+            table.innerHTML = '<tr><td colspan="6" class="empty">لا يوجد طلاب مطابقون للبحث.</td></tr>';
+            return;
+        }
+
+        table.innerHTML = students.map(student => {
+            const id = escapeHTML(student._id);
+            return `
+                <tr>
+                    <td>${escapeHTML(student.name || "—")}</td>
+                    <td>${escapeHTML(student.email || "—")}</td>
+                    <td>${escapeHTML(student.phone || "—")}</td>
+                    <td><span class="badge">${escapeHTML(student.grade || "غير محدد")}</span></td>
+                    <td>${formatDate(student.createdAt)}</td>
+                    <td><button class="btn" onclick="toggleDetails('${id}')">عرض التفاصيل</button></td>
+                </tr>
+                ${expandedStudentId === String(student._id) ? renderDetailsRow(student) : ""}
+            `;
+        }).join("");
+
+    }catch(error){
+        table.innerHTML = '<tr><td colspan="6" class="empty">تعذر تحميل بيانات الطلاب.</td></tr>';
+        showMessage(error.message);
+    }
+}
+
+function renderDetailsRow(student){
+    return `
+        <tr class="details-row">
+            <td colspan="6">
+                <div class="details-grid">
+                    <div class="detail"><span>الاسم بالكامل</span><strong>${escapeHTML(student.name || "—")}</strong></div>
+                    <div class="detail"><span>البريد الإلكتروني</span><strong>${escapeHTML(student.email || "—")}</strong></div>
+                    <div class="detail"><span>رقم الهاتف</span><strong>${escapeHTML(student.phone || "—")}</strong></div>
+                    <div class="detail"><span>المرحلة الدراسية</span><strong>${escapeHTML(student.grade || "غير محدد")}</strong></div>
+                    <div class="detail"><span>تاريخ إنشاء الحساب</span><strong>${formatDate(student.createdAt)}</strong></div>
+                    <div class="detail"><span>معرّف الحساب</span><strong>${escapeHTML(student._id || "—")}</strong></div>
+                </div>
+            </td>
+        </tr>
+    `;
+}
+
+function toggleDetails(id){
+    expandedStudentId = expandedStudentId === id ? null : id;
+    loadStudents();
+}
+
+function changePage(direction){
+    const next = currentPage + direction;
+    if(next < 1 || next > totalPages) return;
+    currentPage = next;
+    expandedStudentId = null;
+    loadStudents();
+}
+
+document.getElementById("searchInput").addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+        currentPage = 1;
+        expandedStudentId = null;
+        loadStudents();
+    }, 350);
+});
+
+verifyAdmin();
+</script>
+</body>
+</html>
