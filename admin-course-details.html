@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSEN | بيانات الكورس</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{
+    --gold:#d6ad55;
+    --gold2:#f0d58d;
+    --bg:#090909;
+    --panel:#151515;
+    --panel2:#1b1a17;
+    --muted:#aaa;
+    --line:#2c2c2c;
+    --green:#4fc58b;
+    --red:#e87979;
+    --orange:#e5b45e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:'Cairo',sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(214,173,85,.35);padding:14px 5%}
+.header-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:19px;font-weight:900;color:var(--gold2);letter-spacing:1px}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#aaa;font-weight:600}
+.header-actions{display:flex;gap:9px;flex-wrap:wrap}
+button,a{font-family:inherit}
+.btn{border:1px solid var(--gold);background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130a;padding:9px 16px;border-radius:9px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.secondary{background:#171717;color:var(--gold2);border-color:#4b4028}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.container{width:min(1200px,92%);margin:28px auto 60px}
+.page-heading{margin-bottom:22px}
+.page-heading h1{font-size:27px;margin:0 0 5px;color:var(--gold2)}
+.page-heading p{margin:0;color:var(--muted);font-size:14px}
+.panel{background:linear-gradient(145deg,#171717,#111);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 10px 35px #0004}
+.course-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.course-title{font-size:23px;font-weight:900;color:var(--gold2);margin:0 0 7px}
+.course-meta{display:flex;gap:8px;flex-wrap:wrap;color:#bbb;font-size:13px}
+.pill{border:1px solid #51452c;background:#211d14;color:var(--gold2);padding:4px 10px;border-radius:30px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}
+.stat{background:#121212;border:1px solid var(--line);border-radius:13px;padding:17px;text-align:center}
+.stat strong{display:block;color:var(--gold2);font-size:29px;line-height:1.4}
+.stat span{font-size:13px;color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 15px}
+.section-title h2{font-size:19px;margin:0;color:var(--gold2)}
+.search{width:min(330px,100%);background:#0c0c0c;border:1px solid #393939;color:#fff;border-radius:9px;padding:10px 12px;font:inherit;outline:none}
+.search:focus{border-color:var(--gold)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{padding:12px 13px;text-align:right;border-bottom:1px solid #292929;font-size:13px;vertical-align:middle}
+th{background:#201c13;color:var(--gold2);font-weight:800;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#ffffff06}
+.student-name{font-weight:800;color:#fff}
+.subtext{display:block;color:#999;font-size:11px;direction:ltr;text-align:right}
+.status{display:inline-block;border-radius:30px;padding:3px 9px;font-size:11px;font-weight:800;background:#153225;color:#70d5a2}
+.status.pending{background:#332918;color:#f0c16c}
+.status.rejected{background:#351d1d;color:#ef9696}
+.status.neutral{background:#252525;color:#bbb}
+.mini{background:#211d14;color:var(--gold2);border:1px solid #594a2d;border-radius:7px;padding:6px 10px;cursor:pointer;font:inherit;font-size:12px;font-weight:700}
+.mini:hover{background:#302719}
+.details-row{display:none}
+.details-row.open{display:table-row}
+.details-cell{background:#101010;padding:16px!important}
+.student-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:15px}
+.detail-box{background:#191919;border:1px solid #303030;border-radius:9px;padding:10px}
+.detail-box span{display:block;color:#999;font-size:11px}
+.detail-box strong{font-size:13px;overflow-wrap:anywhere}
+.exam-heading{color:var(--gold2);font-size:14px;font-weight:800;margin:14px 0 8px}
+.exam-list{display:grid;gap:8px}
+.exam-card{border:1px solid #303030;background:#171717;border-radius:9px;padding:11px;display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:10px;align-items:center;font-size:12px}
+.exam-card b{color:#fff}
+.exam-card span{color:#aaa}
+.exam-card strong{color:var(--gold2)}
+.empty,.loading,.error{padding:28px;text-align:center;color:var(--muted)}
+.error{color:#f19b9b}
+.note{font-size:12px;color:#999;margin-top:12px}
+#accessMessage{max-width:650px;margin:70px auto;text-align:center}
+footer{text-align:center;color:#777;font-size:12px;padding:25px;border-top:1px solid #222}
+@media(max-width:700px){
+    header{padding:12px 4%}
+    .container{width:94%;margin-top:20px}
+    .page-heading h1{font-size:22px}
+    .stats{grid-template-columns:1fr}
+    .stat{padding:12px}
+    .stat strong{font-size:24px}
+    .section-title{align-items:stretch;flex-direction:column}
+    .search{width:100%}
+    .student-details{grid-template-columns:1fr}
+    .exam-card{grid-template-columns:1fr 1fr}
+    .panel{padding:14px}
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="header-inner">
+        <div class="brand">OSEN <small>ENGLISH ACADEMY</small></div>
+        <div class="header-actions">
+            <a class="btn secondary" href="admin.html">العودة للوحة التحكم</a>
+            <button class="btn" onclick="logout()">تسجيل الخروج</button>
+        </div>
+    </div>
+</header>
+
+<div id="accessMessage" class="panel">
+    <h2 style="color:var(--gold2)">جاري التحقق من صلاحية الدخول...</h2>
+    <p style="color:var(--muted)">يرجى الانتظار.</p>
+</div>
+
+<main class="container" id="adminContent" style="display:none">
+    <div class="page-heading">
+        <h1>بيانات الكورس</h1>
+        <p>متابعة الطلاب المشتركين ودرجاتهم في اختبارات هذا الكورس.</p>
+    </div>
+
+    <section class="panel">
+        <div class="course-top">
+            <div>
+                <h2 class="course-title" id="courseTitle">جاري تحميل بيانات الكورس...</h2>
+                <div class="course-meta" id="courseMeta"></div>
+            </div>
+            <button class="btn secondary" onclick="loadCourseDetails()">↻ تحديث البيانات</button>
+        </div>
+        <div class="stats">
+            <div class="stat"><strong id="studentsCount">—</strong><span>الطلاب المشتركون</span></div>
+            <div class="stat"><strong id="examsCount">—</strong><span>اختبارات الكورس</span></div>
+            <div class="stat"><strong id="attemptsCount">—</strong><span>إجمالي المحاولات</span></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-title">
+            <h2>الطلاب المشتركين</h2>
+            <input id="studentSearch" class="search" type="search" placeholder="ابحث باسم الطالب أو بريده أو هاتفه..." oninput="renderStudents()">
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الطالب</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>رقم الهاتف</th>
+                        <th>المرحلة</th>
+                        <th>تاريخ الاشتراك</th>
+                        <th>المحاولات</th>
+                        <th>البيانات والدرجات</th>
+                    </tr>
+                </thead>
+                <tbody id="studentsTable">
+                    <tr><td colspan="7" class="loading">جاري تحميل الطلاب...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="note">تظهر هنا الاشتراكات المعتمدة فقط. اضغط على «عرض التفاصيل» لمشاهدة محاولات الطالب ودرجاته.</p>
+    </section>
+</main>
+
+<footer>© 2026 OSEN English Academy — بيانات الكورس</footer>
+
+<script>
+const API_BASE_URL = "https://osen-backend.vercel.app";
+const token = localStorage.getItem("osenToken");
+const params = new URLSearchParams(window.location.search);
+const courseId = params.get("id");
+let courseData = null;
+let studentsData = [];
+
+function authHeaders(){
+    return {
+        "Content-Type":"application/json",
+        "Authorization":"Bearer " + token
+    };
+}
+
+async function apiRequest(path, options = {}){
+    const response = await fetch(API_BASE_URL + path, {
+        ...options,
+        headers:{...authHeaders(), ...(options.headers || {})}
+    });
+    const data = await response.json().catch(() => ({}));
+    if(!response.ok) throw new Error(data.message || "حدث خطأ أثناء الاتصال بالسيرفر");
+    return data;
+}
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    }[char]));
+}
+
+function formatDate(value){
+    if(!value) return "—";
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("ar-EG");
+}
+
+function attemptStatus(status){
+    if(status === "graded") return '<span class="status">تم التصحيح</span>';
+    if(status === "pending_review") return '<span class="status pending">بانتظار التصحيح</span>';
+    if(status === "in_progress") return '<span class="status neutral">لم يكتمل</span>';
+    return '<span class="status neutral">غير معروف</span>';
+}
+
+function scoreText(attempt){
+    if(attempt.status !== "graded") return "لم تُعتمد بعد";
+    return `${escapeHTML(attempt.totalScore)} / ${escapeHTML(attempt.maxScore)}`;
+}
+
+function logout(){
+    localStorage.removeItem("osenToken");
+    localStorage.removeItem("osenUser");
+    window.location.replace("account.html");
+}
+
+async function verifyAdmin(){
+    if(!token){
+        window.location.replace("account.html");
+        return;
+    }
+    if(!courseId){
+        document.getElementById("accessMessage").innerHTML =
+            '<h2 class="error">لم يتم تحديد الكورس</h2><p>ارجع إلى لوحة التحكم وافتح بيانات الكورس من الزر الموجود بجانبه.</p><a class="btn" href="admin.html">العودة للوحة التحكم</a>';
+        return;
+    }
+    try{
+        const data = await apiRequest("/api/auth/me");
+        const user = data.user;
+        if(!user || user.role !== "admin"){
+            document.getElementById("accessMessage").innerHTML =
+                '<h2 class="error">غير مسموح بالدخول</h2><p>هذه الصفحة مخصصة لمدير الأكاديمية فقط.</p><button class="btn" onclick="logout()">تسجيل الخروج</button>';
+            return;
+        }
+        document.getElementById("accessMessage").style.display = "none";
+        document.getElementById("adminContent").style.display = "block";
+        await loadCourseDetails();
+    }catch(error){
+        document.getElementById("accessMessage").innerHTML =
+            `<h2 class="error">تعذر التحقق من الحساب</h2><p>${escapeHTML(error.message)}</p><button class="btn" onclick="logout()">العودة لتسجيل الدخول</button>`;
+    }
+}
+
+async function loadCourseDetails(){
+    const table = document.getElementById("studentsTable");
+    table.innerHTML = '<tr><td colspan="7" class="loading">جاري تحميل بيانات الكورس والطلاب...</td></tr>';
+    try{
+        const data = await apiRequest(`/api/enrollments/admin/course/${encodeURIComponent(courseId)}/details`);
+        courseData = data.course || {};
+        studentsData = Array.isArray(data.students) ? data.students : [];
+
+        document.getElementById("courseTitle").textContent = courseData.title || "كورس بدون اسم";
+        document.getElementById("courseMeta").innerHTML = `
+            <span class="pill">${escapeHTML(courseData.grade || "المرحلة غير محددة")}</span>
+            <span class="pill">${courseData.isFree || Number(courseData.price) === 0 ? "مجاني" : escapeHTML(courseData.price) + " جنيه"}</span>
+            <span class="pill">${courseData.isPublished ? "منشور" : "مسودة"}</span>
+        `;
+        document.getElementById("studentsCount").textContent = data.studentsCount ?? studentsData.length;
+        document.getElementById("examsCount").textContent = data.examsCount ?? (Array.isArray(data.exams) ? data.exams.length : 0);
+
+        const attemptsTotal = studentsData.reduce((sum, item) => sum + (Array.isArray(item.attempts) ? item.attempts.length : 0), 0);
+        document.getElementById("attemptsCount").textContent = attemptsTotal;
+
+        renderStudents();
+    }catch(error){
+        document.getElementById("courseTitle").textContent = "تعذر تحميل بيانات الكورس";
+        table.innerHTML = `<tr><td colspan="7" class="error">${escapeHTML(error.message)}</td></tr>`;
+    }
+}
+
+function renderStudents(){
+    const table = document.getElementById("studentsTable");
+    const query = (document.getElementById("studentSearch").value || "").trim().toLowerCase();
+
+    const filtered = studentsData.filter(item => {
+        const student = item.student || {};
+        return [student.name, student.email, student.phone, student.grade]
+            .some(value => String(value || "").toLowerCase().includes(query));
+    });
+
+    if(!filtered.length){
+        table.innerHTML = `<tr><td colspan="7" class="empty">${studentsData.length ? "لا توجد نتائج مطابقة للبحث." : "لا يوجد طلاب مشتركون في هذا الكورس حتى الآن."}</td></tr>`;
+        return;
+    }
+
+    table.innerHTML = filtered.map(item => {
+        const student = item.student || {};
+        const attempts = Array.isArray(item.attempts) ? item.attempts : [];
+        const rowId = "student-" + String(student._id || item.enrollmentId).replace(/[^a-zA-Z0-9_-]/g, "");
+        return `
+            <tr>
+                <td><span class="student-name">${escapeHTML(student.name || "بدون اسم")}</span></td>
+                <td>${escapeHTML(student.email || "—")}</td>
+                <td dir="ltr">${escapeHTML(student.phone || "—")}</td>
+                <td>${escapeHTML(student.grade || "—")}</td>
+                <td>${formatDate(item.enrolledAt)}</td>
+                <td>${attempts.length}</td>
+                <td><button class="mini" onclick="toggleStudentDetails('${rowId}', this)">عرض التفاصيل</button></td>
+            </tr>
+            <tr class="details-row" id="${rowId}">
+                <td colspan="7" class="details-cell">
+                    <div class="student-details">
+                        <div class="detail-box"><span>اسم الطالب</span><strong>${escapeHTML(student.name || "—")}</strong></div>
+                        <div class="detail-box"><span>البريد الإلكتروني</span><strong>${escapeHTML(student.email || "—")}</strong></div>
+                        <div class="detail-box"><span>رقم الهاتف</span><strong dir="ltr">${escapeHTML(student.phone || "—")}</strong></div>
+                        <div class="detail-box"><span>المرحلة الدراسية</span><strong>${escapeHTML(student.grade || "—")}</strong></div>
+                        <div class="detail-box"><span>تاريخ إنشاء الحساب</span><strong>${formatDate(student.createdAt)}</strong></div>
+                        <div class="detail-box"><span>تاريخ الاشتراك</span><strong>${formatDate(item.enrolledAt)}</strong></div>
+                    </div>
+                    <div class="exam-heading">درجات ومحاولات اختبارات الكورس</div>
+                    ${renderAttempts(attempts)}
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
+function renderAttempts(attempts){
+    if(!attempts.length){
+        return '<div class="empty">لم يسجل هذا الطالب أي محاولات في اختبارات الكورس حتى الآن.</div>';
+    }
+
+    return `<div class="exam-list">${attempts.map(attempt => `
+        <div class="exam-card">
+            <div><b>${escapeHTML(attempt.exam?.title || "اختبار غير متاح")}</b><br><span>${formatDate(attempt.submittedAt)}</span></div>
+            <div><span>الدرجة</span><br><strong>${scoreText(attempt)}</strong></div>
+            <div><span>الحالة</span><br>${attemptStatus(attempt.status)}</div>
+            <div><span>تاريخ التصحيح</span><br><b>${formatDate(attempt.gradedAt)}</b></div>
+        </div>
+    `).join("")}</div>`;
+}
+
+function toggleStudentDetails(rowId, button){
+    const row = document.getElementById(rowId);
+    if(!row) return;
+    const isOpen = row.classList.toggle("open");
+    button.textContent = isOpen ? "إخفاء التفاصيل" : "عرض التفاصيل";
+}
+
+verifyAdmin();
+</script>
+</body>
+</html>
