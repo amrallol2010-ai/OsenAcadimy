@@ -813,9 +813,6 @@ async function loadDashboard() {
         document.getElementById("avatar").textContent =
             name.trim().charAt(0) || "ط";
 
-        document.getElementById("lessonsCount").textContent = "—";
-        document.getElementById("examsCount").textContent = "—";
-        document.getElementById("averageScore").textContent = "—";
 
         renderCourses(enrollments);
 
