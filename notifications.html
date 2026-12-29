@@ -13,6 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -41,12 +42,13 @@
             backdrop-filter: blur(12px);
         }
 
-        .logo {
-            color: #f1d88d;
-            font-size: 23px;
-            font-weight: 800;
+        .brand {
+         
             text-decoration: none;
-        }
+           display: flex;
+           align-items: center;
+          }
+        .brand strong { font:800 31px "Playfair Display",serif; letter-spacing:3px; color:var(--gold); }
 
         .back-btn {
             color: #f1d88d;
@@ -260,7 +262,9 @@
 <body>
 
 <header>
-    <a href="dashboard.html" class="logo">OSEN</a>
+    <a href="dashboard.html" class="brand">
+        <strong>OSEN</strong>
+    </a>
 
     <a href="dashboard.html" class="back-btn">
         <i class="fas fa-arrow-right"></i>
