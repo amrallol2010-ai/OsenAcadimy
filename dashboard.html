@@ -624,9 +624,6 @@ footer{
 
     </section>
 
-    <div class="notice" id="dashboardNotice">
-        يتم تحميل بيانات حسابك واشتراكاتك من قاعدة البيانات.
-    </div>
 
 </main>
 
@@ -806,8 +803,7 @@ async function loadDashboard() {
 
         renderCourses(enrollments);
 
-        document.getElementById("dashboardNotice").textContent =
-            "تم تحميل بيانات حسابك واشتراكاتك بنجاح. ستظهر نسب التقدم ونتائج الاختبارات بعد ربط سجلات الدروس والاختبارات.";
+
 
     } catch (error) {
 
