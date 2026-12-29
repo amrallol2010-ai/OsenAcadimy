@@ -47,13 +47,24 @@ header {
     z-index: 10;
 }
 
-.logo {
-    font: 800 27px 'Playfair Display', serif;
-    letter-spacing: 2px;
-    color: var(--gold);
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s ease;
 }
 
-.logo span { color: #fff; }
+.brand strong {
+    font-family: "Playfair Display", serif;
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-decoration: none;
+}
+
 
 .header-left {
     display: flex;
@@ -541,7 +552,9 @@ footer {
 <body>
 
 <header>
-    <a class="logo" href="index.html">OSEN</a>
+    <a class="brand" href="index.html">
+        <srong>OSEN</srong>
+    </a>
 
     <div class="header-left">
         <a class="back-link" id="backCourse" href="courses.html">
